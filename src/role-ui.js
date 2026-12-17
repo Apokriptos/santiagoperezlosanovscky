@@ -1,11 +1,24 @@
 import { escape as e, media, video, bindMediaPlayback } from './components.js';
-import { surface, headerPlate, button, roleIcon, mediaFrame, carouselArrow, indexTabs } from './ui.js';
+import { surface, headerPlate, button, icon, roleIcon, mediaFrame, carouselArrow, indexTabs } from './ui.js';
 import { iconAssets } from './ui-icons.js';
 
 export function roleCard(role) {
   const glyph=iconAssets[role.id]?.includes('/roles/')?roleIcon(role.id):'';
   const accent=/^#[0-9a-f]{6}$/i.test(role.accentColor||'')?role.accentColor:'#3F78A8';
   return surface(`<span class="role-card__icon" style="--role-accent:${accent}" aria-hidden="true">${glyph}</span><div class="role-card__content">${headerPlate(role.title,{level:3,className:'role-card__header'})}<p class="role-card__description">${e(role.subtitle)}</p>${button('View role',{href:'#games/roles/'+role.id,arrowHousing:true,className:'role-card__cta',attributes:{'aria-label':'View '+role.title+' role'}})}</div>`,{tag:'article',accent:true,className:'role-card'});
+}
+
+// Inked Storyboard: real approach and experience records, no empty evidence panel.
+export function roleStoryboard(role,study,{comingSoon=false}={}) {
+  const title=role.detailTitle||role.title, number=i=>String(i+1).padStart(2,'0');
+  const header=`<header class="role-storyboard__header"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="#games">Games</a><span aria-hidden="true">/</span><a href="#games/roles">Roles</a><span aria-hidden="true">/</span><span aria-current="page">${e(title)}</span></nav><div class="role-storyboard__mast"><div><h1>${e(title)}</h1><p class="role-storyboard__positioning">${e(role.positioning||role.subtitle||'')}</p></div><span class="role-storyboard__stamp" aria-hidden="true">Design<br>field<br>notes</span></div></header>`;
+  const intro=`<div class="role-storyboard__intro"><h2>Role <span aria-hidden="true">//</span></h2><p>${e(role.summary||role.subtitle||'')}</p></div>`;
+  const approach=role.approach||[], experience=role.experience||[];
+  const frames=approach.map((item,i)=>`<li class="role-storyboard__frame"><span class="role-storyboard__number" aria-hidden="true">${number(i)}</span>${typeof item==='string'?`<p>${e(item)}</p>`:`<h3>${e(item.title)}</h3>${item.body?`<p>${e(item.body)}</p>`:''}`}</li>`).join('');
+  const records=experience.map((item,i)=>`<li class="role-storyboard__record"><span class="role-storyboard__ref" aria-hidden="true">${number(i)}</span><div><h3>${e(item.title)}</h3>${item.body?`<p>${e(item.body)}</p>`:''}${item.projectId?`<a class="role-project-link" href="#games/projects/${e(item.projectId)}">View project ${icon('external-link')}</a>`:''}</div></li>`).join('');
+  const configuredPractice=(role.practiceMedia||[]).some(item=>item?.src);
+  const feature=`<section class="role-storyboard__case role-case-study-card"><div><p class="role-storyboard__case-label">Featured case study</p><h2>${e(study?.title||'Featured case study forthcoming')}</h2></div>${study?button('View case study',{href:'#games/case-studies/'+study.id,className:'role-storyboard__case-button',attributes:{'aria-label':(comingSoon?'Case study preview: ':'View case study: ')+study.title}}):button('Coming soon',{disabled:true,className:'role-storyboard__case-button'})}</section>`;
+  return `<article class="role-storyboard">${header}${intro}<section class="role-storyboard__section role-storyboard__method"><h2>How I work</h2>${role.approachIntro?`<p class="role-storyboard__approach-intro">${e(role.approachIntro)}</p>`:''}${frames?`<ol class="role-storyboard__frames">${frames}</ol>`:'<p class="role-storyboard__pending">Approach forthcoming.</p>'}</section><section class="role-storyboard__section role-storyboard__experience"><h2>Where I’ve applied it</h2>${records?`<ol class="role-storyboard__records">${records}</ol>`:'<p class="role-storyboard__pending">Selected experience forthcoming.</p>'}</section>${configuredPractice?rolePractice(role.practiceMedia):''}${feature}</article>`;
 }
 
 export function roleDetailPanel(title,content,{className=''}={}) {

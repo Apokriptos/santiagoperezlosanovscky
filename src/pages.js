@@ -1,7 +1,7 @@
 import { overviewEditorial } from './overview-ui.js';
 import { aboutComposition } from './about-ui.js';
 import { caseStudyStep } from './case-ui.js';
-import { roleCard, roleDetailPanel, rolePractice, roleCaseStudyCard, roleOverviewDialog } from './role-ui.js';
+import { roleCard, roleStoryboard, roleOverviewDialog } from './role-ui.js';
 import { projectSelector, projectDetailPanel } from './project-ui.js';
 import { pageTitle, sectionTitle, surface, button, headerPlate, carouselArrow, indexTabs, mediaFrame } from './ui.js';
 import { icon, roleIcon, iconAssets } from './ui-icons.js';
@@ -44,10 +44,8 @@ function projects(project) {
 function roles(role) {
   const roleHeader=(title,detail=false)=>`<header class="roles-header"><nav class="breadcrumb" aria-label="Breadcrumb">${link('#games','Games')}<span>/</span>${detail?`${link(route('roles'),'Roles')}<span>/</span>`:''}<span>${e(detail?title:'Areas of work')}</span></nav>${pageTitle(title)}${detail?`<p class="roles-positioning">${e(role.positioning||role.subtitle)}</p>`:`<p>${e(config.copy.roles)}</p>${button('Watch overview',{iconName:'play',attributes:{'data-role-overview':'true','aria-haspopup':'dialog','aria-controls':'roles-overview-dialog'}})}`}</header>`;
   if(!role) return `<div class="roles-overview-header">${roleHeader('AREAS OF WORK')}</div><section class="roles-overview-section">${sectionTitle('My Roles',{tone:'black'})}<div class="role-cards roles-overview__grid">${Roles.map(roleCard).join('')}</div></section>${roleOverviewDialog(config.overviewVideos.roles)}`;
-  const experience=role.experience.length?`<ul class="role-detail-panel__list">${role.experience.map(item=>`<li><strong>${e(item.title)}</strong>${item.body?` — ${e(item.body)}`:''}${item.projectId?` ${link(route('projects',item.projectId),'View project','role-project-link')}`:''}</li>`).join('')}</ul>`:'<p class="role-content-pending">Selected experience forthcoming. Concrete project examples will be supplied here.</p>';
-  const approach=`${role.approachIntro?`<p class="role-approach-intro">${e(role.approachIntro)}</p>`:''}<ul class="role-detail-panel__list">${role.approach.map(item=>typeof item==='string'?`<li>${e(item)}</li>`:`<li><strong>${e(item.title)}</strong>${item.body?` ${e(item.body)}`:''}</li>`).join('')}</ul>`;
   const study=CaseStudies.find(item=>item.id===role.featuredCaseStudy);
-  return `${roleHeader(role.detailTitle||role.title,true)}<div class="role-detail-grid">${roleDetailPanel('My Approach',approach,{className:'approach-panel'})}${roleDetailPanel('Selected Experience',experience,{className:'selected-experience'})}${rolePractice(role.practiceMedia)}${roleDetailPanel('Role & Experience',`<p>${e(role.summary)}</p>`,{className:'role-summary'})}</div>${roleCaseStudyCard(study)}`;
+  return roleStoryboard(role,study,{comingSoon:config.caseStudies?.comingSoon});
 }
 
 function caseIndexCard(study) {
