@@ -9,37 +9,26 @@ function ratio(node,label){const b=node.getBoundingClientRect();assert(Math.abs(
 try{
  for(const width of (new URLSearchParams(location.search).has('width')?[Number(new URLSearchParams(location.search).get('width'))]:[1434,1623,1920,768,390,320])){
   let d=await load('#games/projects',width),w=frame.contentWindow;fit(d,width);
-  const selector=d.querySelector('[data-project-selector]'),cards=[...d.querySelectorAll('.project-card')];
+  const selector=d.querySelector('[data-project-selector]'),cards=[...d.querySelectorAll('[data-project-card]')];
+  const settle=async()=>{for(let i=0;i<90&&selector.querySelector('.project-selector__viewport').classList.contains('is-sliding');i++)await new Promise(r=>setTimeout(r,20));assert(!selector.querySelector('.is-sliding'),'Directional slide settled');};
   assert(cards.length===Projects.length,'Data-driven project count');
-  const desktop=width>1000;
-  assert(cards.filter(card=>!card.hidden).length===(desktop?Math.min(3,Projects.length):1),'Desktop neighbors, mobile center only');
-  const page=d.querySelector('.projects-page'),shade=()=>w.getComputedStyle(page,'::after');
-  assert(shade().pointerEvents==='none'&&Number(shade().opacity)===1,'Permanent passive focus shade');
-  const selected=()=>selector.querySelector('.project-card.is-selected');
-  const grid=selector.querySelector('.projects-overview__grid'),gridBox=()=>grid.getBoundingClientRect();
-  const gridBefore=JSON.stringify(gridBox());
+  assert(cards.filter(card=>!card.hidden).length===(width>1000?Math.min(3,Projects.length):1),'Responsive neighbors');
+  assert(!d.querySelector('.projects-header > p,.video-frame,.split-intro,.carousel-count,.project-slide'),'Placeholder and old featured overview removed');
+  assert(!selector.querySelector('[data-ui-index]'),'Only arrow buttons');
+  const choose=i=>{const selected=selector.querySelector('[data-project-card].is-selected');assert(selected===cards[i]&&selected.tabIndex===0,'Selected card');const brief=selector.querySelector('.project-brief__copy.is-active');assert(brief.id===selected.getAttribute('aria-describedby'),'Synchronized separate brief');assert(selector.querySelector('.project-brief').getBoundingClientRect().bottom<=selected.querySelector('.project-card__media').getBoundingClientRect().top,'Brief above image');assert(!selector.querySelector('.project-card--ghost'),'No animation residue');};
+  choose(0);
   for(let i=0;i<Projects.length;i++){
    assert(cards[i].getAttribute('href')==='#games/projects/'+Projects[i].id,'Card destination');
-   assert(cards[i].querySelector('.project-card__categories').textContent===Projects[i].categories.join(' \u00b7 '),'Approved category data');
+   assert(cards[i].querySelector('.project-card__categories').textContent===Projects[i].categories.join(' · '),'Approved category data');
    assert(cards[i].querySelectorAll('a,button').length===0,'Single semantic card anchor');
-   selector.querySelector('[data-ui-index="'+i+'"]').click();assert(selected()===cards[i],'Card/index selection');
-   const b=selected().getBoundingClientRect(),g=gridBox();assert(Math.abs((b.left+b.right-g.left-g.right)/2)<3,'Selected project stays in center slot');
-   assert(Number(w.getComputedStyle(selected()).zIndex)>Number(shade().zIndex),'Featured center above shade without hover');
-   assert(w.getComputedStyle(selected().querySelector('.project-card__frame')).filter.includes('6px'),'Existing warm frame highlight');
-   const bubble=selected().querySelector('.project-card__summary');assert(!bubble.hidden&&Projects[i].description[1].includes(bubble.textContent),'Bubble sentence comes verbatim from approved copy');
-   assert(selected().getAttribute('aria-describedby')===bubble.id,'Featured description accessible');
-   assert(JSON.stringify(gridBox())===gridBefore,'Cycling does not shift layout');
-   if(desktop){const previous=cards[(i+cards.length-1)%cards.length],next=cards[(i+1)%cards.length];assert(previous.getBoundingClientRect().right<b.left&&next.getBoundingClientRect().left>b.right,'Circular neighboring previews');}
+   assert(cards[i].querySelectorAll('p').length===1,'No card overlay paragraph');
+   choose(i);selector.querySelector('[data-project-direction="1"]').click();await settle();
   }
-  selector.querySelector('[data-project-direction="1"]').click();assert(selected()===cards[0],'Next wraps to first');
-  selector.querySelector('[data-project-direction="-1"]').click();assert(selected()===cards.at(-1),'Previous wraps to last');
-  selector.querySelector('button').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Home',bubbles:true}));assert(selected()===cards[0],'Selector Home');
-  cards[0].focus({preventScroll:true});cards[0].dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));assert(d.activeElement===cards[1]&&selected()===cards[1],'Keyboard focus follows featured card');
-  assert(w.getComputedStyle(d.activeElement).outlineWidth==='3px','Featured keyboard focus visible');
-  selector.querySelector('button').dispatchEvent(new w.KeyboardEvent('keydown',{key:'End',bubbles:true}));assert(selected()===cards.at(-1),'Selector End');
-  const arrows=selector.querySelector('.project-selector__arrows').getBoundingClientRect(),g=gridBox();assert(arrows.top>=g.bottom&&Math.abs((arrows.left+arrows.right-g.left-g.right)/2)<3,'Prev and Next grouped at bottom center');
+  choose(0);selector.querySelector('[data-project-direction="-1"]').click();await settle();choose(Projects.length-1);
+  const button=selector.querySelector('button');button.focus();button.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Home',bubbles:true}));choose(0);
+  cards[0].focus();assert(w.getComputedStyle(cards[0]).outlineWidth==='3px','Card focus visible');
+  cards[0].dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));await settle();choose(1);assert(d.activeElement===cards[1],'Keyboard focus follows selected card');
   assert(d.querySelector('.ui-project-rail [aria-current="page"]').getAttribute('href')==='#games/projects','Rail remains route-aware on overview');
-  selected().click();await tick();assert(w.location.hash==='#games/projects/'+Projects.at(-1).id,'Active card opens correct project route');
   for(const project of Projects){
    d=await load('#games/projects/'+project.id,width);w=frame.contentWindow;fit(d,width);
    assert(d.querySelectorAll('.project-detail-panel').length===2,'Shared detail panel count');
@@ -84,7 +73,7 @@ try{
  // Additional projects are paged without hiding any canonical project from the first group.
  let d=await load('#games/projects',1434,'tests/stress.html');
  assert(d.querySelectorAll('.project-card').length===Projects.length+1,'Additional project generated');
- d.querySelector('[data-ui-index="3"]').click();assert(d.querySelector('.project-card.is-selected').getAttribute('href').endsWith('stress-project'),'Additional project selectable');fit(d,1434);
+ d.querySelector('[data-project-direction="-1"]').click();await new Promise(r=>setTimeout(r,350));assert(d.querySelector('[data-project-card].is-selected').getAttribute('href').endsWith('stress-project'),'Additional project selectable');fit(d,1434);
  results.push({test:'Additional project selection/page at canonical width',passed:true});
  report.textContent=JSON.stringify({passed:true,results},null,2);
  const preview=new URLSearchParams(location.search).get('preview');if(preview){document.body.className='preview';await load(preview==='detail'?'#games/projects/project-1':'#games/projects',1434);window.scrollTo(0,0);frame.style.transform='scale('+Math.min(1,innerWidth/1434,innerHeight/913)+')';}

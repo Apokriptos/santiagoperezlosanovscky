@@ -177,12 +177,14 @@ try {
   const selector=doc().querySelector('[data-project-selector]');
   assert(!doc().querySelector('.video-frame,.split-intro,.carousel-count'),'Obsolete Projects overview removed');
   assert(selector.querySelectorAll('.project-card:not([hidden])').length===(frame.contentWindow.innerWidth>1000?Math.min(3,Projects.length):1),'Visible project center and responsive neighbors');
-  const chosen=i=>assert(selector.querySelector('.is-selected').getAttribute('href')==='#games/projects/'+Projects[i].id && selector.querySelector('[data-ui-index="'+i+'"]').getAttribute('aria-pressed')==='true','Project selection synchronized');
-  selector.querySelector('[data-project-direction="1"]').click();chosen(1);
-  selector.querySelector('[data-project-direction="-1"]').click();chosen(0);
-  selector.querySelector('[data-ui-index="2"]').click();chosen(2);
-  selector.querySelector('button').dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true}));chosen(1);
-  results.push({test:'Three-card Projects selection: arrows, numbered index, keyboard and route context',passed:true});
+  const chosen=i=>assert(selector.querySelector('[data-project-card].is-selected').getAttribute('href')==='#games/projects/'+Projects[i].id && selector.querySelector('.project-brief__copy.is-active').id===selector.querySelector('[data-project-card].is-selected').getAttribute('aria-describedby'),'Project and external brief synchronized');
+  const settle=()=>new Promise(r=>setTimeout(r,340));
+  assert(!selector.querySelector('[data-ui-index]') && !doc().querySelector('.projects-header > p'),'Only arrows and no placeholder intro');
+  selector.querySelector('[data-project-direction="1"]').click();await settle();chosen(1);
+  selector.querySelector('[data-project-direction="-1"]').click();await settle();chosen(0);
+  selector.querySelector('[data-project-direction="-1"]').click();await settle();chosen(2);
+  selector.querySelector('button').dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true}));await settle();chosen(1);
+  results.push({test:'Three-card Projects selection: directional arrows, external brief, keyboard and route context',passed:true});
   for (const project of Projects) {
     await load('#games/projects/'+project.id);
     const gallery=doc().querySelector('[data-project-gallery]');

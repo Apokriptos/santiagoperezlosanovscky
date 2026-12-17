@@ -26,7 +26,7 @@ const splitIntro = (title, copy, family) => `<div class="split-intro"><div>${hea
 
 const projectIcon = name => icon(name,{className:'project-ui-icon'});
 function projects(project) {
-  const projectHeader=(title,detail=false)=>`<header class="projects-header"><nav class="breadcrumb" aria-label="Breadcrumb">${link('#games','Games')}<span>/</span>${detail?`${link(route('projects'),'Projects')}<span>/</span>`:''}<span>${e(detail?title:'Projects')}</span></nav>${pageTitle(title,{slash:!detail})}${detail?'':`<p>${e(config.copy.projects)}</p>`}</header>`;
+  const projectHeader=(title,detail=false)=>`<header class="projects-header"><nav class="breadcrumb" aria-label="Breadcrumb">${link('#games','Games')}<span>/</span>${detail?`${link(route('projects'),'Projects')}<span>/</span>`:''}<span>${e(detail?title:'Projects')}</span></nav>${pageTitle(title,{slash:!detail})}</header>`;
   if (!project) return `${projectHeader('GAME PROJECTS')}${projectSelector(Projects)}`;
   const related=project.caseStudies.map(id=>CaseStudies.find(study=>study.id===id)).filter(Boolean);
   const prose=`<div class="project-prose">${(project.description||[project.longDescription]).map(text=>`<p>${e(text)}</p>`).join('')}</div>`;

@@ -30,8 +30,9 @@ assert.ok(!projectGallery([]).includes('class="gallery-thumbnails"'),'Empty gall
 assert.ok(!projectGallery([example,{src:'media/other.png'}]).includes('class="gallery-thumbnails"'),'Partial derivatives keep numbered fallback');
 assert.ok(!projectGallery([{...example,thumbnail:'javascript:alert(1)'}]).includes('src="javascript:'),'Unsafe thumbnail URL is never rendered as a source');
 assert.ok(projectCard({...Projects[0],title:'<unsafe>'}).includes('&lt;unsafe&gt;'));
-const describedCard=projectCard({...Projects[0],description:['Detail copy remains here.','A <brief> sentence. A second sentence.']},{selected:true});
+const describedCard=projectSelector([{...Projects[0],description:['Detail copy remains here.','A <brief> sentence. A second sentence.']}]);
 assert.ok(describedCard.includes('A &lt;brief&gt; sentence.')&&!describedCard.includes('A second sentence.'),'One escaped sentence from existing copy');
+assert.ok(index.includes('class="project-brief"')&&!index.includes('project-card__summary')&&!index.includes('data-ui-index=')&&!index.includes('Project introduction forthcoming.'),'Separate brief, no overlay, numbered controls or placeholder intro');
 assert.ok(projectSelector([Projects[0]]).includes('disabled'),'Single-project controls remain disabled');
 assert.equal((projectSelector([]).match(/data-project-card=/g)||[]).length,0,'Empty project set remains supported');
 assert.equal((projectSelector([...Projects,{...Projects[0],id:'fourth'}]).match(/data-project-card=/g)||[]).length,4);
