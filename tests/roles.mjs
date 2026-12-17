@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { Roles, CaseStudies, Projects } from '../src/data.js';
+import { Roles, CaseStudies, Projects,config } from '../src/data.js';
+import {stat} from 'node:fs/promises';
 import { resolveRoute } from '../src/router.js';
 import { renderPage } from '../src/pages.js';
 import { roleCard,rolePractice,roleCaseStudyCard,roleDetailPanel } from '../src/role-ui.js';
@@ -8,6 +9,10 @@ assert.ok(ownership);
 assert.equal(ownership.subtitle,'Connecting vision, priorities, scope and delivery across design, production and multidisciplinary teams.');
 assert.equal(resolveRoute('#games/roles/product-ownership').item,ownership);
 const index=renderPage(resolveRoute('#games/roles'));
+assert.equal(config.overviewVideos.roles.src,'media/portfolio-reel-web.mp4');
+assert.ok((await stat(new URL('../'+config.overviewVideos.roles.src,import.meta.url))).size<100000000,'Playable web reel below regular GitHub file limit');
+assert.ok((await stat(new URL('../'+config.overviewVideos.roles.poster,import.meta.url))).size>0,'Portfolio reel poster exists');
+assert.ok(index.includes('roles-overview-dialog')&&!index.includes('data-project-background'),'Reel is in the expanded dialog only');
 assert.equal((index.match(/role-card__content/g)||[]).length,Roles.length);
 for(const role of Roles){
  const card=roleCard(role);assert.equal((card.match(/<a /g)||[]).length,1);

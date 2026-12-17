@@ -4,7 +4,7 @@ export const config = {
   name: 'Santiago Pérez Losanovscky',
   introduction: 'Professional introduction forthcoming. Explore the portfolio structure by area of work, project, or case study.',
   studioUrl: 'https://apokriptos.github.io/aobscuragames/',
-  overviewVideos: { projects: null, roles: null, 'case-studies': null },
+  overviewVideos: { projects: null, roles: { src:'media/portfolio-reel-web.mp4', poster:'media/portfolio-reel-poster.jpg' }, 'case-studies': null },
   portrait: {src:'assets/ui/identity/about-portrait-v1.png',alt:'Santiago Pérez Losanovscky, resting his cheek on his tattooed hand against a charcoal background.'},
   // Preview styling only. Case routes stay available while the interface is developed.
   caseStudies: { comingSoon: true, label: 'Coming soon!' },
