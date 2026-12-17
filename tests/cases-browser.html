@@ -17,7 +17,7 @@ try{
   assert(w.getComputedStyle(cross).filter.includes('grayscale(1)'),'Cross-link grey paint');
   if(width>=1434){global.focus();assert(w.getComputedStyle(global).outlineWidth==='3px'&&w.getComputedStyle(global).outlineColor==='rgb(255, 249, 237)','Visible Coming soon focus on dark rail');}
   cross.click();await tick();assert(d.querySelector('.case-cover-layout'),'Cross-link still enters development cover');assert(d.querySelector('.case-preview-status').textContent.includes('Coming soon!'),'Development status visible');
-  d=await load('#games/roles/technical-game-design',width,'tests/stress.html?role-ui=1');coming(d.querySelector('.role-case-study-card a'));fit(d,width);
+  d=await load('#games/roles/technical-game-design',width,'tests/stress.html?role-ui=1');coming(d.querySelector('.role-case-study-card a'));assert(d.documentElement.scrollWidth<=width,'Fixture role horizontal overflow');
   d=await load('#games/case-studies/case-1/step-1',width);w=frame.contentWindow;fit(d,width);
   assert(d.querySelector('.case-study-step-shell')&&d.querySelector('.case-study-step-panel'),'Approved chapter primitives');
   assert(!d.querySelector('.step-question,.step-actions,.evidence figcaption,.evidence video,.evidence iframe,.evidence button'),'Removed strips/captions/carousel/video');
