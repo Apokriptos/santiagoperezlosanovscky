@@ -27,11 +27,12 @@ function render() {
     document.querySelector('#context-select')?.addEventListener('change',event=>location.hash=event.target.value);
     document.querySelector('.games-shell').classList.toggle('debug',new URLSearchParams(location.search).has('debug'));
     bindComponents(app);
-    bindProjectSelector(app);
     bindRoleUI(app);
     bindAboutUI(app);
     applyCaseAvailability(app);
   }
+  // Always release selection media/listeners, including when exiting Games.
+  bindProjectSelector(app);
   document.title=`${r.item?.title || navigation.find(n=>n.id===r.section)?.title || (r.branch==='books' ? 'Books' : 'Portfolio')} — ${config.name}`;
   if (!initial) { document.querySelector('#main')?.focus({preventScroll:true}); window.scrollTo(0,0); }
   initial=false;
