@@ -1,4 +1,4 @@
-import {escape as e,media} from './components.js';
+import {escape as e,media,video} from './components.js';
 import {pageTitle,surface,headerPlate,mediaFrame,button} from './ui.js';
 
 export function caseStudyStepRail(study,step) {
@@ -15,8 +15,8 @@ export function caseStudyStepPanel(step) {
 
 export function caseStudyStep(study,step) {
   const index=study.steps.indexOf(step),number=String(step.number??index+1).padStart(2,'0');
-  const evidence=step.evidenceImage?.src?step.evidenceImage:(step.media||[]).find(item=>item?.src&&!['video','embed'].includes(item.type));
-  const visual=evidence?media(evidence,'Case study evidence'):'<div class="case-study-evidence-pending"><strong>Evidence coming soon.</strong><p>A real supporting image will be added here.</p></div>';
+  const evidence=step.evidenceImage?.src?step.evidenceImage:(step.media||[]).find(item=>item?.src);
+  const visual=evidence?(['video','embed'].includes(evidence.type)?video(evidence,'Case study evidence'):media(evidence,'Case study evidence')):'<div class="case-study-evidence-pending"><strong>Evidence coming soon.</strong><p>A real supporting image will be added here.</p></div>';
   const header=`<header class="case-study-header"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="#games">Games</a><span>/</span><a href="#games/case-studies">Case Studies</a><span>/</span><span>${e(study.title)}</span></nav>${pageTitle(study.title)}<p class="case-study-disciplines">${e(study.disciplines?.join(' · ')||study.subtitle)}</p></header>`;
   const content=`${headerPlate(number+' '+step.title,{className:'case-study-step-shell__header'})}<div class="case-study-step-shell__content"><div class="evidence">${mediaFrame(visual,{label:'Step evidence',className:'project-media-panel case-study-evidence-panel',accent:false})}</div>${caseStudyStepPanel(step)}</div><footer class="case-study-step-shell__footer">${button('Case cover',{href:'#games/case-studies/'+study.id,compact:true,className:'case-cover-link'})}${caseStudyStepRail(study,step)}</footer>`;
   return `<div class="case-step-layout">${header}${surface(content,{accent:true,className:'case-study-step-shell'})}</div>`;

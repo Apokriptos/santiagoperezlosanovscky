@@ -152,7 +152,7 @@ try {
     assert(doc().querySelectorAll('.step-nav a').length===count,'Timeline count');
     const active=doc().querySelector('.step-nav [aria-current="step"]'), rail=active.parentElement, a=active.getBoundingClientRect(), r=rail.getBoundingClientRect();
     assert(a.left>=r.left-1 && a.right<=r.right+1,'Current timeline entry visible '+count+' '+JSON.stringify({active:a.toJSON(),rail:r.toJSON()}));
-    if(count===12) assert(rail.scrollWidth>rail.clientWidth,'Large timeline scrolls only horizontally');
+    if(count===12) assert(rail.scrollWidth<=rail.clientWidth,'Large timeline wraps without horizontal scrolling');
     active.focus();active.dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true}));
     assert(doc().activeElement===rail.querySelectorAll('a')[count-2],'Timeline keyboard focus');
   }
