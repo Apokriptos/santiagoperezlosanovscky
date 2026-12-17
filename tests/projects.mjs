@@ -4,6 +4,7 @@ import { renderPage } from '../src/pages.js';
 import { resolveRoute } from '../src/router.js';
 import { projectCard, projectSelector, projectDetailPanel } from '../src/project-ui.js';
 import { projectGallery } from '../src/components.js';
+import {projectBackgroundMarkup,backgroundToggleMarkup} from '../src/project-background.js';
 import { stat } from 'node:fs/promises';
 const index=renderPage(resolveRoute('#games/projects'));
 assert.equal((index.match(/data-project-card=/g)||[]).length,Projects.length);
@@ -37,4 +38,18 @@ assert.ok(projectSelector([Projects[0]]).includes('disabled'),'Single-project co
 assert.equal((projectSelector([]).match(/data-project-card=/g)||[]).length,0,'Empty project set remains supported');
 assert.equal((projectSelector([...Projects,{...Projects[0],id:'fourth'}]).match(/data-project-card=/g)||[]).length,4);
 assert.ok(projectDetailPanel('A & B','<p>Trusted slot</p>').includes('A &amp; B'));
+for(const project of Projects){
+ const background=project.backgroundMedia;
+ assert.ok(background.src!==project.video.src,'Dedicated short loop, not showcase');
+ assert.ok((await stat(new URL('../'+background.src,import.meta.url))).size<850000,'Small selected-game loop');
+ assert.ok((await stat(new URL('../'+background.poster,import.meta.url))).size<100000,'Small still fallback');
+}
+const safeClip={backgroundMedia:{src:'https://example.com/clip.mp4',poster:'https://example.com/still.jpg'}};
+const bg=projectBackgroundMarkup([safeClip,safeClip]);
+assert.equal((bg.match(/<video /g)||[]).length,1,'Exactly one background player');
+assert.ok(bg.includes('muted playsinline loop preload="none"')&&!bg.includes('<video src='),'Decorative muted loop starts only on selection');
+assert.ok(bg.includes('aria-hidden="true"')&&backgroundToggleMarkup([safeClip]).includes('data-background-toggle'));
+assert.equal(projectBackgroundMarkup([{backgroundMedia:{src:'javascript:alert(1)'}}]),'','Unsafe background URL rejected');
+assert.equal(projectBackgroundMarkup([{}]),'','Missing asset keeps paper');
+
 console.log('Projects contracts: shared cards/panels, dynamic counts, semantic single links, safe labels, actual category/build data and approved removals passed.');

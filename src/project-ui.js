@@ -1,5 +1,6 @@
 import { escape as e, assetUrl } from './components.js';
 import { surface, button, headerPlate, carouselArrow } from './ui.js';
+import { projectBackgroundMarkup, backgroundToggleMarkup, bindProjectBackground } from './project-background.js';
 
 function projectSummary(project) {
   const approvedCopy=project.description?.[1]||project.description?.[0]||project.shortDescription||'';
@@ -19,7 +20,7 @@ export function projectDetailPanel(title,body,{className='',footer=''}={}) {
 
 export function projectSelector(projects) {
   const briefs=projects.map((p,i)=>`<div class="project-brief__panel${i===0?' is-active':''}" data-project-brief="${i}" aria-hidden="${i!==0}"><span class="project-brief__label">Project brief</span><p class="project-brief__copy${i===0?' is-active':''}" id="project-summary-${e(p.id)}">${e(projectSummary(p))}</p></div>`).join('');
-  return `<section class="project-selector" data-project-selector aria-label="Project selection" aria-roledescription="carousel">${projects.length?`<div class="project-brief">${briefs}</div>`:''}<div class="project-selector__viewport"><div class="projects-overview__grid">${projects.map((p,i)=>projectCard(p,{selected:i===0,index:i})).join('')}</div></div><div class="project-selector__controls"><div class="project-selector__arrows">${carouselArrow('previous',{label:'Previous project selection',disabled:projects.length<2,attributes:{'data-project-direction':-1}})}${carouselArrow('next',{label:'Next project selection',disabled:projects.length<2,attributes:{'data-project-direction':1}})}</div></div><p class="project-selection-status" aria-live="polite" aria-atomic="true">${e(projects[0]?.title||'Projects forthcoming')}</p></section>`;
+  return `${projectBackgroundMarkup(projects)}<section class="project-selector" data-project-selector aria-label="Project selection" aria-roledescription="carousel">${projects.length?`<div class="project-brief">${briefs}</div>`:''}<div class="project-selector__viewport"><div class="projects-overview__grid">${projects.map((p,i)=>projectCard(p,{selected:i===0,index:i})).join('')}</div></div><div class="project-selector__controls"><div class="project-selector__arrows">${carouselArrow('previous',{label:'Previous project selection',disabled:projects.length<2,attributes:{'data-project-direction':-1}})}${carouselArrow('next',{label:'Next project selection',disabled:projects.length<2,attributes:{'data-project-direction':1}})}</div>${backgroundToggleMarkup(projects)}</div><p class="project-selection-status" aria-live="polite" aria-atomic="true">${e(projects[0]?.title||'Projects forthcoming')}</p></section>`;
 }
 
 let selectionCleanups=[];
@@ -29,6 +30,7 @@ export function bindProjectSelector(root) {
     const cards=[...node.querySelectorAll('[data-project-card]')],briefs=[...node.querySelectorAll('[data-project-brief]')];
     const viewport=node.querySelector('.project-selector__viewport');
     if(!cards.length)return;
+    const background=bindProjectBackground(node);
     const desktop=matchMedia('(min-width:1001px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
     let current=0,requested=0,pendingDirection=1,focusRequested=false,animations=[],ghosts=[],busy=false,token=0;
     const wrap=i=>(i%cards.length+cards.length)%cards.length;
@@ -49,6 +51,7 @@ export function bindProjectSelector(root) {
         if(i===current)card.setAttribute('aria-describedby',description.id);else card.removeAttribute('aria-describedby');
       });
       node.querySelector('.project-selection-status').textContent=cards[current].querySelector('h2').textContent;
+      background.select(current);
       if(focusCard)cards[current].focus({preventScroll:true});
     }
     const animate=(element,from,to,opacityFrom=1,opacityTo=1)=>element.animate([
@@ -97,7 +100,7 @@ export function bindProjectSelector(root) {
     }
     node.addEventListener('click',event=>{const b=event.target.closest('[data-project-direction]');if(b&&!b.disabled){const dir=Number(b.dataset.projectDirection);request(requested+dir,dir);}});
     node.addEventListener('keydown',event=>{
-      if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+      if(event.target.closest('[data-background-toggle]')||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
       event.preventDefault();const focus=!!event.target.closest('[data-project-card]');
       if(event.key==='Home'||event.key==='End')request(event.key==='Home'?0:cards.length-1,0,focus);
       else{const dir=event.key==='ArrowRight'?1:-1;request(requested+dir,dir,focus);}
@@ -106,6 +109,6 @@ export function bindProjectSelector(root) {
     const resize=()=>{if(!node.isConnected)return;const width=viewport.clientWidth;if(width===lastWidth&&lastDesktop===desktop.matches)return;lastWidth=width;lastDesktop=desktop.matches;const shouldFocus=!!document.activeElement?.closest('[data-project-card]')&&node.contains(document.activeElement);clearMotion();apply(requested,shouldFocus);};
     const motionChange=()=>{if(reduced.matches){const shouldFocus=!!document.activeElement?.closest('[data-project-card]')&&node.contains(document.activeElement);clearMotion();apply(requested,shouldFocus);}};
     const observer=new ResizeObserver(resize);observer.observe(viewport);desktop.addEventListener('change',resize);reduced.addEventListener('change',motionChange);
-    selectionCleanups.push(()=>{observer.disconnect();desktop.removeEventListener('change',resize);reduced.removeEventListener('change',motionChange);clearMotion();});apply(0);
+    selectionCleanups.push(()=>{background.dispose();observer.disconnect();desktop.removeEventListener('change',resize);reduced.removeEventListener('change',motionChange);clearMotion();});apply(0);
   });
 }

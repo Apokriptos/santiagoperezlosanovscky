@@ -47,9 +47,9 @@ export const Roles = [
   approach: ['Approach and implementation notes forthcoming.'], featuredCaseStudy: null,
 }));
 const projectSources = [
-  { title: 'Hollow Graves', folder: 'hollow-graves', thumbnailFolder: 'media/hollow-graves/gallery-thumbnails', cover: 'MainPic.png', video: 'Hollowgravesshowcasenew.mp4', shots: ['ScreenShot00000.png','ScreenShot00001.png','ScreenShot00002.png','ScreenShot00003.png','ScreenShot00005.png','ScreenShot00006.png'] },
-  { title: 'Reditus Umbrae', folder: 'reditus-umbrae', cover: 'ScreenShot00001.png', video: 'Reditusumbraeshowcasenew.mp4', shots: ['ScreenShot00001.png','ScreenShot00002.png','ScreenShot00003.png','ScreenShot00004.png','ScreenShot00005.png','ScreenShot00006.png'] },
-  { title: 'Dreadwoods', folder: 'dreadwoods', cover: 'DW_SS11.png', video: 'Dreadwoods - Video - Final.mp4', shots: ['DW_SS11.png','DW_SS2.png','DW_SS9.png','DW_SS24.png','ScreenShot00007.png','ScreenShot00000.png'] },
+  { title: 'Hollow Graves', folder: 'hollow-graves', thumbnailFolder: 'media/hollow-graves/gallery-thumbnails', cover: 'MainPic.png', video: 'Hollowgravesshowcasenew.mp4', background: { video: 'background-loop.mp4', poster: 'background-poster.jpg' }, shots: ['ScreenShot00000.png','ScreenShot00001.png','ScreenShot00002.png','ScreenShot00003.png','ScreenShot00005.png','ScreenShot00006.png'] },
+  { title: 'Reditus Umbrae', folder: 'reditus-umbrae', cover: 'ScreenShot00001.png', video: 'Reditusumbraeshowcasenew.mp4', background: { video: 'background-loop.mp4', poster: 'background-poster.jpg' }, shots: ['ScreenShot00001.png','ScreenShot00002.png','ScreenShot00003.png','ScreenShot00004.png','ScreenShot00005.png','ScreenShot00006.png'] },
+  { title: 'Dreadwoods', folder: 'dreadwoods', cover: 'DW_SS11.png', video: 'Dreadwoods - Video - Final.mp4', background: { video: 'background-loop.mp4', poster: 'background-poster.jpg' }, shots: ['DW_SS11.png','DW_SS2.png','DW_SS9.png','DW_SS24.png','ScreenShot00007.png','ScreenShot00000.png'] },
 ];
 export const Projects = projectSources.map((source, i) => ({
   id: `project-${i + 1}`, title: source.title,
@@ -58,6 +58,8 @@ export const Projects = projectSources.map((source, i) => ({
   roles: [], tags: ['Content forthcoming'], thumbnail: `media/${source.folder}/${source.cover}`,
   heroMedia: { src: `media/${source.folder}/${source.cover}`, alt: `${source.title} — project artwork` },
   video: { src: `media/${source.folder}/${source.video}`, poster: `media/${source.folder}/${source.cover}` },
+  // Dedicated short decorative loops: never autoplay full project showcases.
+  ...(source.background?{backgroundMedia:{src:`media/${source.folder}/${source.background.video}`,poster:source.background.poster?`media/${source.folder}/${source.background.poster}`:null}}:{}),
   // Other projects keep numbered selectors until their derivatives are prepared.
   gallery: source.shots.map((file, index) => ({ src: `media/${source.folder}/${file}`, alt: `${source.title} — gameplay screenshot ${index + 1}`, ...(source.thumbnailFolder?{thumbnail:`${source.thumbnailFolder}/${file.replace(/\.[^.]+$/,'.webp')}`}:{}) })),
   buildStatus: 'Build availability forthcoming.', buildUrl: null, buildProvider: null,
