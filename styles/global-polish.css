@@ -45,7 +45,7 @@
 .roles-page .role-card h3.ui-header-plate { font:italic clamp(21px,1.8vw,29px)/1.05 var(--ui-font-display); height:auto; min-height:58px; }
 .roles-page .role-card__header .ui-plate { clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%); --ui-plate-padding:8px 12px; }
 .roles-page .role-card .role-card__description { font-size:15px; line-height:1.4; }
-.roles-page .role-card .role-card__cta { align-self:flex-end; margin-top:auto; width:fit-content; min-height:44px; font-size:13px; padding-left:12px; text-transform:uppercase; }
+.roles-page .role-card .role-card__cta { align-self:center; margin-top:auto; width:fit-content; min-height:44px; font-size:13px; padding-left:12px; text-transform:uppercase; }
 .roles-page .role-card .role-card__cta .ui-btn__arrow { min-width:38px; }
 .roles-page .role-card:has(a:focus-visible) { transform:translateY(-2px); filter:drop-shadow(var(--ui-shadow-elevated)) drop-shadow(var(--ui-shadow-ambient)); }
 .roles-page .role-card:has(a:focus-visible) .role-card__cta { background:var(--ui-red); color:var(--ui-surface); }
