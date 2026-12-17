@@ -5,12 +5,12 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 roles = {
- 'technical-game-design': ('Technical Game Design', '<path d="M7 7h10c2 0 3 1.5 3.5 3.5l1.3 6.5c.4 2-1.7 3.2-3.1 1.8L16 16H8l-2.7 2.8c-1.4 1.4-3.5.2-3.1-1.8l1.3-6.5C4 8.5 5 7 7 7Z"/><path d="M7 10v5m-2.5-2.5h5"/><circle cx="15.5" cy="11" r=".8" fill="currentColor" stroke="none"/><circle cx="18" cy="13.5" r=".8" fill="currentColor" stroke="none"/>'),
- 'level-design': ('Level Design', '<path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5M12 12v10"/>'),
- 'gameplay-development': ('Gameplay Development', '<path d="m4 3 3 1 10 10-3 3L4 7Zm12 13 5 5M12 18l6-6M20 3l-3 1-4 4 3 3 4-4ZM8 13l-5 5 3 3 5-5M3 21l3-3"/>'),
- 'creative-leadership': ('Creative Leadership', '<circle cx="12" cy="5.5" r="2.5"/><circle cx="4.8" cy="8" r="1.8"/><circle cx="19.2" cy="8" r="1.8"/><path d="M7 21v-5a5 5 0 0 1 10 0v5ZM2 20v-4a3.5 3.5 0 0 1 3.5-3.5M22 20v-4a3.5 3.5 0 0 0-3.5-3.5"/>'),
- 'technical-animation': ('Technical Animation', '<circle cx="15" cy="3.5" r="2" fill="currentColor" stroke="none"/><path d="m8 8 4-2 4 5 4-2M12 6l-2 7 5 3-1 6M10 13l-3 6H3M8 8l-3 4"/>'),
- 'product-ownership': ('Product Ownership', '<path d="M8 4H3v18h18V4h-5"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M7 10h6M7 14h4m2 4 2 2 5-5"/>'),
+ 'technical-game-design': ('Technical Game Design', '<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M7.1 5.2h9.8c2.5 0 4.2 1.8 4.8 4.4l1.1 6.1c.5 2.8-2.1 4.3-4.1 2.4l-3.2-3H8.5l-3.2 3c-2 1.9-4.6.4-4.1-2.4l1.1-6.1c.5-2.6 2.3-4.4 4.8-4.4Zm-.9 3.2v2.1H4.1v2h2.1v2.1h2v-2.1h2.1v-2H8.2V8.4Zm10.3.1a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm2.9 3a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"/>'),
+ 'level-design': ('Level Design', '<g fill="none" stroke-width="1.9" stroke-linejoin="miter" stroke-linecap="square"><path d="M3 12.5 9 9l6 3.5v6L9 22l-6-3.5v-6Zm0 0L9 16l6-3.5M9 16v6"/><path d="M9 9V5.5L15 2l6 3.5v6L15 15v-2.5M9 5.5 15 9l6-3.5M15 9v3.5"/></g><path d="m9 5.5 6-3.5 6 3.5-6 3.5Z" fill="currentColor" stroke="none"/>'),
+ 'gameplay-development': ('Gameplay Development', '<path fill="none" stroke-linecap="square" stroke-linejoin="miter" d="m7.4 5.5-5.2 6.5 5.2 6.5m9.2-13 5.2 6.5-5.2 6.5"/><path fill="currentColor" stroke="none" d="M13.4 4.5 8.9 12h3.4l-1.7 7.5 5.1-8.8h-3.6l1.3-6.2Z"/>'),
+ 'creative-leadership': ('Creative Leadership', '<path d="M9.5 2.4a10 10 0 0 0-7.1 7.1m0 5a10 10 0 0 0 7.1 7.1m5 0a10 10 0 0 0 7.1-7.1m0-5a10 10 0 0 0-7.1-7.1" stroke-width="2.25" stroke-linecap="square"/><path fill="currentColor" fill-rule="evenodd" stroke="none" d="m17.8 6.2-3.6 8-8 3.6 3.6-8 8-3.6ZM12 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/>'),
+ 'technical-animation': ('Technical Animation', '<g stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m4.2 7.5 5 2.7 5.1-3 4.5 1.3M9.2 10.2l1.2 4.3 5.6 2.8 2.2 3.1m-7.8-5.9-4.7 3.1-2.7 3.2"/></g><g fill="currentColor" stroke="none"><circle cx="9.4" cy="5.2" r="2.6"/><circle cx="4.2" cy="7.5" r="1.5"/><circle cx="9.2" cy="10.2" r="1.6"/><circle cx="10.4" cy="14.5" r="1.65"/><circle cx="16" cy="17.3" r="1.45"/><circle cx="5.7" cy="17.6" r="1.45"/><path d="m19.2 5.7 2.8 2.8-2.8 2.8-2.8-2.8Z"/></g>'),
+ 'product-ownership': ('Product Ownership', '<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M8.2 2.8h7.6l.8 2H21V22H3V4.8h4.4l.8-2ZM5.3 7.1v12.6h13.4V7.1h-3.6l-.8-2H9.7l-.8 2H5.3Z"/><path d="m7.1 10.3 1.2 1.2 2-2.3m-3.2 6.6 1.2 1.2 2-2.3m2.6-4.3H17m-4.1 5.5H17" stroke-width="1.85" stroke-linecap="square" stroke-linejoin="miter"/>'),
 }
 # Arrow/download/info/folder paths normalize the existing projectIcon vocabulary.
 # Navigation aliases share the same files rather than creating duplicate glyphs.
