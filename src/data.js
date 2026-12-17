@@ -23,7 +23,7 @@ export const config = {
     source: 'documentation/cv-technical-game-designer.pdf',
     summary: 'Game and systems designer with 7+ years of experience across gameplay, systems and level design, mobile and VR production, product ownership, and design leadership.',
   },
-  contact: { email: 'santiagolovsky@gmail.com', linkedin: 'https://www.linkedin.com/in/santiago-perez-losanovscky-a91877172/', instagram: 'https://www.instagram.com/capi.gamedev/' },
+  contact: { email: 'santiagolovsky@gmail.com', linkedin: 'https://www.linkedin.com/in/santiago-p%C3%A9rez-losanovscky-a91877172/', instagram: 'https://www.instagram.com/capi.gamedev/' },
   about: {
     biography: 'Professional biography forthcoming.', focus: 'Focus statement forthcoming.',
     currently: 'Current work forthcoming.', trajectory: [], skills: [], location: null, languages: [],

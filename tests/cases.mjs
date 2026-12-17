@@ -16,4 +16,6 @@ const fixture={...CaseStudies[0].steps[0],body:['Fixture paragraph one.','Fixtur
 const html=caseStudyStep(CaseStudies[0],fixture);
 assert.equal((html.match(/<img /g)||[]).length,1);
 assert.ok(html.includes('Fixture paragraph one.')&&html.includes('Fixture takeaway.'));
+const videoFixture=caseStudyStep(CaseStudies[0],{...fixture,evidenceImage:null,media:[{src:'https://example.com/unit-fixture.mp4',type:'video'}]});
+assert.ok(videoFixture.includes('video-start')&&videoFixture.includes('data-kind="video"'),'Evidence reuses passive video playback component');
 console.log('Case chapter contracts: separate data-driven rails, single static evidence image, explanatory content/key points, removed legacy strips/captions and open preview routes passed.');
