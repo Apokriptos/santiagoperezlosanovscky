@@ -27,6 +27,8 @@
     // Test-only explanatory content and an existing image for layout plumbing.
     Object.assign(CaseStudies[0].steps[0],{body:['Fixture explanation paragraph. This text exercises the reading panel and is not published case analysis.','Fixture second paragraph. Real reasoning and evidence will be supplied separately.'],keyPoints:['Fixture key point one.','Fixture key point two.'],media:[Projects[0].gallery[0],Projects[0].gallery[1]],captions:['Must not appear under the evidence image.']});
   }
+  if(params.has('case-video')) Object.assign(CaseStudies[0].steps[0],{body:['Fixture video explanation. This exercises existing video controls without publishing case content.','The supporting media remains centered inside the Evidence panel.'],media:[{...Projects[0].video,type:'video'}]});
+  if(params.has('case-long')) CaseStudies[0].steps[0].body=Array.from({length:20},(_,i)=>`Fixture paragraph ${i+1}. Long explanations remain completely readable, without truncation, clipping or overlap with the step index. `.repeat(3));
   if(params.has('role-ui')) {
     // Test-only playback/evidence plumbing. These are not production role claims/media.
     config.overviewVideos.roles=Projects[0].video;
