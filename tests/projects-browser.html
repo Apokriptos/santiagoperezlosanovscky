@@ -48,11 +48,29 @@ try{
    ratio(d.querySelector('.video-frame'),'video');ratio(d.querySelector('.selected-image .media'),'screenshot');
    assert(w.getComputedStyle(d.querySelector('.project-media-panel .ui-media-frame__viewport')).borderTopLeftRadius==='11px','Media softened inside angular frame');
    const gallery=d.querySelector('[data-project-gallery]');
-   assert(!gallery.querySelector('.gallery-count,.gallery-thumbnails,.carousel-controls'),'No old gallery controls');
+   assert(!gallery.querySelector('.gallery-count,.carousel-controls'),'No old gallery controls');
+   const thumbnails=project.gallery.length>0&&project.gallery.every(item=>item.thumbnail);
+   assert(!!gallery.querySelector('.gallery-thumbnails')===thumbnails,'Prepared-thumbnail opt-in, numbered fallback otherwise');
    assert(gallery.querySelectorAll('[data-gallery-index]').length===project.gallery.length,'Real screenshot count');
    gallery.querySelector('[data-gallery-direction="-1"]').click();assert(gallery.querySelector('[data-gallery-index="'+(project.gallery.length-1)+'"]').getAttribute('aria-pressed')==='true','Gallery wrap');
    for(let i=0;i<project.gallery.length;i++){gallery.querySelector('[data-gallery-index="'+i+'"]').click();assert(gallery.querySelector('.selected-image img').src.endsWith(project.gallery[i].src),'Real screenshot selected');}
    const button=gallery.querySelector('button');button.focus();assert(w.getComputedStyle(button).outlineWidth==='3px','Gallery focus visible');button.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Home',bubbles:true}));assert(gallery.querySelector('[data-gallery-index="0"]').getAttribute('aria-pressed')==='true','Gallery Home');
+   if(thumbnails){
+    const rail=gallery.querySelector('.gallery-thumbnails'),first=rail.querySelector('button'),last=rail.querySelector('button:last-child'),stage=gallery.querySelector('.ui-media-frame__viewport'),geometry=()=>JSON.stringify(stage.getBoundingClientRect());
+    const stageBefore=geometry();first.focus({preventScroll:true});const pageBefore=[w.scrollX,w.scrollY];
+    first.dispatchEvent(new w.KeyboardEvent('keydown',{key:'End',bubbles:true}));await tick();
+    assert(d.activeElement===last&&last.tabIndex===0&&first.tabIndex===-1,'Roving keyboard focus follows selected thumbnail');
+    assert(last.matches(':focus-visible')&&w.getComputedStyle(last).outlineWidth==='3px','Strong thumbnail keyboard focus');
+    assert(last.getAttribute('aria-pressed')==='true','End selects final screenshot');
+    const r=rail.getBoundingClientRect(),b=last.getBoundingClientRect();assert(b.left>=r.left&&b.right<=r.right&&b.top>=r.top&&b.bottom<=r.bottom,'Final thumbnail revealed within strip');
+    assert(geometry()===stageBefore&&w.scrollX===pageBefore[0]&&w.scrollY===pageBefore[1],'Keyboard selection preserves stage and page position');
+    const stageBox=stage.getBoundingClientRect();assert(width>1000?r.left>stageBox.right:r.top>stageBox.bottom,'Thumbnail placement beside desktop stage, below mobile');
+    assert([...rail.querySelectorAll('button')].every(n=>n.offsetWidth>=44&&n.offsetHeight>=44),'Minimum 44px thumbnail targets');
+    assert([...rail.querySelectorAll('img')].every((n,i)=>n.src.endsWith(project.gallery[i].thumbnail)),'Strip uses only prepared small derivatives');
+    assert(gallery.querySelector('.gallery-caption').textContent===(project.gallery.at(-1).caption||project.gallery.at(-1).alt),'Caption follows selected screenshot');
+    last.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Home',bubbles:true}));assert(d.activeElement===first,'Home restores first thumbnail focus');
+    first.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));assert(d.activeElement===rail.querySelectorAll('button')[1],'Arrow key moves thumbnail focus');
+   }
    const panel=gallery.querySelector('.project-media-panel').getBoundingClientRect();for(const [cls,edge]of [['prev','left'],['next','right']]){const a=gallery.querySelector('.ui-carousel-arrow--'+cls).getBoundingClientRect();assert(a.left<=panel[edge]&&a.right>=panel[edge],'Gallery side arrow '+edge);assert(Math.abs((a.top+a.bottom-panel.top-panel.bottom)/2)<2,'Gallery centered arrow');}
    const caseLink=d.querySelector('.project-case-link');assert(caseLink.getAttribute('href')==='#games/case-studies/'+project.caseStudies[0],'Real case link');
   }

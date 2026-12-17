@@ -35,8 +35,10 @@ export function carousel(items, render, label) {
 }
 export function projectGallery(items) {
   const controls=carouselArrow('previous',{label:'Previous project image',disabled:items.length<2,attributes:{'data-gallery-direction':-1}})+carouselArrow('next',{label:'Next project image',disabled:items.length<2,attributes:{'data-gallery-direction':1}});
-  const index=indexTabs(items.map((item,i)=>({label:String(i+1),active:i===0})),{label:'Project screenshot index'}).replaceAll('data-ui-index','data-gallery-index');
-  return `<div class="project-media-panel__gallery" data-project-gallery data-items="${escape(JSON.stringify(items))}" aria-label="Project images" aria-roledescription="carousel">${mediaFrame(`<div class="selected-image">${media(items[0],'Project image')}</div>`,{label:'Project screenshot',className:'project-media-panel ui-project-media-frame',controls})}${index}<p class="gallery-announcement project-selection-status" aria-live="polite" aria-atomic="true">${escape(items[0]?.alt||'Gallery forthcoming')}</p></div>`;
+  // Opt in only when every screenshot has a prepared, lightweight derivative.
+  const thumbnails=items.length>0&&items.every(item=>typeof item.thumbnail==='string'&&item.thumbnail.trim());
+  const index=thumbnails?`<nav class="gallery-thumbnails" aria-label="Project screenshot thumbnails">${items.map((item,i)=>`<button type="button" class="gallery-thumbnail" data-gallery-index="${i}" aria-label="Show ${escape(item.alt||`screenshot ${i+1}`)}" aria-pressed="${i===0}" tabindex="${i===0?0:-1}"><img src="${escape(assetUrl(item.thumbnail))}" alt="" width="256" height="144" loading="lazy" decoding="async"><span>Image ${String(i+1).padStart(2,'0')}</span></button>`).join('')}</nav>`:indexTabs(items.map((item,i)=>({label:String(i+1),active:i===0})),{label:'Project screenshot index'}).replaceAll('data-ui-index','data-gallery-index');
+  return `<div class="project-media-panel__gallery${thumbnails?' project-media-panel__gallery--thumbnails':''}" data-project-gallery data-items="${escape(JSON.stringify(items))}" aria-label="Project images" aria-roledescription="carousel">${mediaFrame(`<div class="selected-image">${media(items[0],'Project image')}</div>`,{label:'Project screenshot',className:'project-media-panel ui-project-media-frame',controls})}${thumbnails?`<div class="gallery-thumbnail-rail">${index}</div><p class="gallery-caption">${escape(items[0].caption||items[0].alt||'Project image')}</p>`:index}<p class="gallery-announcement project-selection-status" aria-live="polite" aria-atomic="true">${escape(items[0]?.caption||items[0]?.alt||'Gallery forthcoming')}</p></div>`;
 }
 export function caseCarousel(items, render) {
   return `<section class="case-carousel" aria-label="Featured case studies" aria-roledescription="carousel">
@@ -115,18 +117,23 @@ export function bindComponents(root) {
   });
   root.querySelectorAll('[data-project-gallery]').forEach(node=>{
     const items=JSON.parse(node.dataset.items), buttons=[...node.querySelectorAll('[data-gallery-index]')];let current=0;
-    function select(index) {
+    const rail=node.querySelector('.gallery-thumbnails');
+    function select(index,focus=false) {
       if(!items.length)return;
       current=(index+items.length)%items.length;
       const image=node.querySelector('.selected-image img');
       if(image){image.src=assetUrl(items[current].src);image.alt=items[current].alt || 'Project image';}
       const count=node.querySelector('.gallery-count');if(count)count.textContent=`${current+1} / ${items.length}`;
-      const announcement=node.querySelector('.gallery-announcement');if(announcement)announcement.textContent=items[current].alt || `Image ${current+1}`;
-      buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===current)));
-      const active=buttons[current], rail=node.querySelector('.gallery-thumbnails');
+      const caption=items[current].caption || items[current].alt || `Image ${current+1}`;
+      const announcement=node.querySelector('.gallery-announcement');if(announcement)announcement.textContent=caption;
+      const visibleCaption=node.querySelector('.gallery-caption');if(visibleCaption)visibleCaption.textContent=caption;
+      buttons.forEach((button,i)=>{button.setAttribute('aria-pressed',String(i===current));if(rail)button.tabIndex=i===current?0:-1;});
+      const active=buttons[current];
+      if(focus)active?.focus({preventScroll:true});
       if(rail){const a=active.getBoundingClientRect(),r=rail.getBoundingClientRect();
-      rail.scrollTop+=Math.min(0,a.top-r.top)+Math.max(0,a.bottom-r.bottom);
-      rail.scrollLeft+=Math.min(0,a.left-r.left)+Math.max(0,a.right-r.right);}
+      // Include the focus outline, and scroll only the local strip, never the page.
+      rail.scrollTop+=Math.min(0,a.top-r.top-6)+Math.max(0,a.bottom-r.bottom+6);
+      rail.scrollLeft+=Math.min(0,a.left-r.left-6)+Math.max(0,a.right-r.right+6);}
     }
     node.addEventListener('click',event=>{
       const button=event.target.closest('button');if(!button)return;
@@ -134,8 +141,9 @@ export function bindComponents(root) {
       if(button.hasAttribute('data-gallery-direction'))select(current+Number(button.dataset.galleryDirection));
     });
     node.addEventListener('keydown',event=>{
-      if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
-      event.preventDefault();select(event.key==='Home'?0:event.key==='End'?items.length-1:current+(event.key==='ArrowRight'?1:-1));
+      const thumbnail=rail&&event.target.closest('[data-gallery-index]');
+      if(!['ArrowLeft','ArrowRight','Home','End',...(thumbnail?['ArrowUp','ArrowDown']:[])].includes(event.key))return;
+      event.preventDefault();select(event.key==='Home'?0:event.key==='End'?items.length-1:current+(['ArrowRight','ArrowDown'].includes(event.key)?1:-1),!!thumbnail);
     });
   });
   root.querySelectorAll('img').forEach(img => img.addEventListener('error', () => { img.parentElement.innerHTML = placeholder('Image unavailable'); }, {once:true}));

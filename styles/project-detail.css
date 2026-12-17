@@ -140,3 +140,23 @@
  .projects-page.index-page::after,.projects-page.index-page .project-card,.projects-page.index-page .project-card::before { transition:none; }
  .projects-page.index-page .project-card:is(:hover,:focus-visible) { transform:rotate(var(--project-angle)); }
 }
+
+/* Prepared screenshot derivatives opt into the shared visual selector. The
+   local rail scrolls independently; selection never resizes the 16:9 stage. */
+.projects-page .project-media-panel__gallery--thumbnails { width:100%; display:grid; grid-template-columns:minmax(0,1fr) 112px; align-items:start; gap:8px 12px; }
+.gallery-thumbnail-rail { width:100%; position:relative; align-self:stretch; min-width:0; min-height:0; }
+.gallery-thumbnails { position:absolute; inset:0; display:flex; flex-direction:column; gap:8px; padding:6px; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scroll-padding:6px; }
+.projects-page.detail-page .gallery-thumbnail { flex:none; min-width:44px; min-height:44px; width:100%; display:grid; gap:3px; padding:3px; border:2px solid var(--ui-black); background:var(--ui-black); color:var(--ui-surface); cursor:pointer; }
+.gallery-thumbnail img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; }
+.gallery-thumbnail span { font:700 10px/1.3 var(--ui-font-body); text-align:center; padding:2px 0; }
+.projects-page.detail-page .gallery-thumbnail[aria-pressed='true'] { border-color:var(--ui-red); background:var(--ui-red); }
+.projects-page.detail-page .gallery-thumbnail:focus-visible { outline:3px solid var(--ui-black); outline-offset:2px; box-shadow:0 0 0 2px var(--ui-surface); }
+.projects-page .gallery-caption { grid-column:1/-1; width:100%; min-height:2.8em; margin:0; font-size:12px; line-height:1.4; overflow-wrap:anywhere; }
+@media(hover:hover) and (pointer:fine) { .projects-page.detail-page .gallery-thumbnail:hover { border-color:var(--ui-red); } }
+@media(max-width:1000px) {
+ .projects-page .project-media-panel__gallery--thumbnails { grid-template-columns:minmax(0,1fr); gap:8px; }
+ .gallery-thumbnail-rail { position:static; }
+ .gallery-thumbnails { position:static; flex-direction:row; }
+ .projects-page.detail-page .gallery-thumbnail { width:100px; }
+ .gallery-thumbnail span { font-size:10px; }
+}

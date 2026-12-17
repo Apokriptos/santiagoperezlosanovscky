@@ -3,6 +3,8 @@ import { Projects } from '../src/data.js';
 import { renderPage } from '../src/pages.js';
 import { resolveRoute } from '../src/router.js';
 import { projectCard, projectSelector, projectDetailPanel } from '../src/project-ui.js';
+import { projectGallery } from '../src/components.js';
+import { stat } from 'node:fs/promises';
 const index=renderPage(resolveRoute('#games/projects'));
 assert.equal((index.match(/data-project-card=/g)||[]).length,Projects.length);
 assert.ok(!index.includes('video-start')&&!index.includes('carousel-count')&&!index.includes('Watch overview'));
@@ -15,9 +17,18 @@ for(const project of Projects){
  assert.ok(page.includes('project-detail-panel'));
  assert.ok(page.includes('ui-header-plate'));
  assert.ok(page.includes('ui-carousel-arrow--prev'));
- assert.ok(!page.includes('gallery-thumbnails')&&!page.includes('gallery-count'));
+ assert.equal(page.includes('class="gallery-thumbnails"'),project.gallery.length>0&&project.gallery.every(item=>item.thumbnail));
+ assert.ok(!page.includes('gallery-count'));
  assert.ok(page.includes(project.buildUrl.replaceAll('&','&amp;')));
+ for(const item of project.gallery.filter(item=>item.thumbnail))assert.ok((await stat(new URL('../'+item.thumbnail,import.meta.url))).size<12000,'Lightweight thumbnail exists');
 }
+const example={src:'media/example.png',thumbnail:'media/example.webp',alt:'<Screenshot & label>',caption:'A <caption>'};
+const visualGallery=projectGallery(Array.from({length:9},()=>example));
+assert.equal((visualGallery.match(/data-gallery-index=/g)||[]).length,9,'No fixed screenshot limit');
+assert.ok(visualGallery.includes('Show &lt;Screenshot &amp; label&gt;')&&visualGallery.includes('A &lt;caption&gt;'),'Escape captions and labels');
+assert.ok(!projectGallery([]).includes('class="gallery-thumbnails"'),'Empty gallery fallback');
+assert.ok(!projectGallery([example,{src:'media/other.png'}]).includes('class="gallery-thumbnails"'),'Partial derivatives keep numbered fallback');
+assert.ok(!projectGallery([{...example,thumbnail:'javascript:alert(1)'}]).includes('src="javascript:'),'Unsafe thumbnail URL is never rendered as a source');
 assert.ok(projectCard({...Projects[0],title:'<unsafe>'}).includes('&lt;unsafe&gt;'));
 assert.equal((projectSelector([...Projects,{...Projects[0],id:'fourth'}]).match(/data-project-card=/g)||[]).length,4);
 assert.ok(projectDetailPanel('A & B','<p>Trusted slot</p>').includes('A &amp; B'));
