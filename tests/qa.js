@@ -65,31 +65,24 @@ try {
   assert(!doc().querySelector('.right-rail'),'Overview must not have a contextual rail');
   const mainArtwork=getComputedStyle(doc().querySelector('main')).backgroundImage;
   assert(mainArtwork.includes('polished_background_final.png') && !mainArtwork.includes('gradient') && !mainArtwork.includes('paper-hd'),'Restored approved cream Games background');
-  assert(getComputedStyle(doc().querySelector('.overview-role-card .ui-surface__body')).color==='rgb(25, 25, 24)','Dark foreground retained on cream panels');
+  assert(getComputedStyle(doc().querySelector('.redline-sheet')).color==='rgb(25, 25, 24)','Dark foreground retained on cream editorial panel');
   assert(!doc().querySelector('video') && !doc().querySelector('iframe'),'Overview does not initialize project videos');
   const portraitBounds=doc().querySelector('.overview-portrait').getBoundingClientRect();
   assert(Math.abs(portraitBounds.right-1434)<1 && Math.abs(portraitBounds.top)<1 && Math.abs(portraitBounds.bottom-913)<1,'Overview portrait fills top/right/bottom edges '+JSON.stringify(portraitBounds.toJSON()));
-  const roleLinks=[...doc().querySelectorAll('.overview-roles .cards a')];
-  assert(roleLinks.length===config.overview.featuredRoleIds.length,'Curated roles from config');
-  for (const id of config.overview.featuredRoleIds) {
-    assert(roleLinks.some(a=>a.getAttribute('href')===`#games/roles/${id}`),'Role destination '+id);
+  const roleLinks=[...doc().querySelectorAll('.redline-disciplines > a')];
+  assert(roleLinks.length===Roles.length,'All six roles from data');
+  for (const role of Roles) {
+    assert(roleLinks.some(a=>a.getAttribute('href')===`#games/roles/${role.id}`),'Role destination '+role.id);
   }
-  const overviewCarousel=doc().querySelector('.overview-projects .carousel');
-  overviewCarousel.querySelector('[data-direction="1"]').click();
-  assert(overviewCarousel.querySelector('[data-slide="1"]').getAttribute('aria-pressed')==='true','Overview next');
-  const projectLink=overviewCarousel.querySelector('.slide:not([hidden]) a');
-  assert(projectLink.getAttribute('href')===`#games/projects/${Projects[1].id}`,'Overview selected project link');
-  overviewCarousel.querySelector('[data-direction="-1"]').click();
-  assert(overviewCarousel.querySelector('[data-slide="0"]').getAttribute('aria-pressed')==='true','Overview previous');
-  overviewCarousel.querySelector('[data-slide="2"]').click();
-  assert(overviewCarousel.querySelector('[data-slide="2"]').getAttribute('aria-pressed')==='true','Overview pagination');
-  overviewCarousel.querySelector('button').dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true}));
-  assert(overviewCarousel.querySelector('[data-slide="1"]').getAttribute('aria-pressed')==='true','Overview keyboard');
-  projectLink.click();await pause();assert(doc().querySelector('h1').textContent===Projects[1].title,'Overview project route');
+  const projectLinks=[...doc().querySelectorAll('.redline-projects > a')];
+  assert(projectLinks.length===Projects.length,'All projects from data');
+  Projects.forEach(project=>assert(projectLinks.some(a=>a.getAttribute('href')===`#games/projects/${project.id}`),'Project destination '+project.id));
+  for(const family of ['roles','projects','about','cv','contact'])assert(doc().querySelector('.redline-sheet a[href="#games/'+family+'"]'),'Overview '+family+' link');
+  projectLinks[1].click();await pause();assert(doc().querySelector('h1').textContent===Projects[1].title,'Overview project route');
   await load('#games');
-  doc().querySelector('.overview-roles .cards a').click();await pause();
-  assert(doc().querySelector('h1').textContent===(Roles.find(r=>r.id===config.overview.featuredRoleIds[0]).detailTitle||Roles.find(r=>r.id===config.overview.featuredRoleIds[0]).title),'Overview role route');
-  results.push({test:'Overview config-driven roles, role/project links, carousel arrows/pagination/keyboard, no contextual rail',passed:true});
+  doc().querySelector('.redline-disciplines > a').click();await pause();
+  assert(doc().querySelector('h1').textContent===(Roles[0].detailTitle||Roles[0].title),'Overview role route');
+  results.push({test:'Redline Editorial: direct data-driven roles and project links, career and CV/contact, no contextual rail',passed:true});
   for(const hash of routes) {
     await load(hash);
     assert(doc().querySelector('h1'),'Missing heading '+hash);
@@ -157,7 +150,7 @@ try {
     assert(doc().activeElement===rail.querySelectorAll('a')[count-2],'Timeline keyboard focus');
   }
   for(const count of [1,2,3]) {await load('#games/case-studies/case-1/stress-step-1',1434,913,`tests/stress.html?evidence=${count}`);singleScreen(count+' evidence items');assert(doc().querySelectorAll('.case-study-evidence-panel').length===1 && !doc().querySelector('.evidence figcaption'),'Single static evidence panel without caption');}
-  results.push({test:'Multi-card overview carousel, seven-case pagination/keyboard, 4/7/12-step covers and visible timelines, single-evidence chapter composition',passed:true});
+  results.push({test:'Seven-case pagination/keyboard, 4/7/12-step covers and visible timelines, single-evidence chapter composition',passed:true});
   for(const width of [1001,1200]) {await load('#games/case-studies',width);singleScreen('Case index at '+width);}
   await load('#games/case-studies/case-1/step-1',1434,600);assert(doc().querySelector('main').scrollHeight>doc().querySelector('main').clientHeight,'Short-height accessibility fallback allows content flow');
   for(const width of [320,360,390,768,1000,1200,1920]) {
