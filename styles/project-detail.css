@@ -111,34 +111,33 @@
 }
 @media(prefers-reduced-motion:reduce) { .project-card { transition:none; } .project-card:hover,.project-card:active { transform:rotate(var(--project-angle)); } }
 
-/* Projects focus mode: one central shade, with only the active card above it.
-   No ancestor of the cards creates an intervening stacking context. */
-.projects-page.index-page { position:relative; isolation:isolate; --project-focus-duration:calc(var(--ui-duration) * 1.5); }
-.projects-page.index-page::after { content:''; position:absolute; inset:0; z-index:2; background:rgb(20 8 4 / .55); opacity:0; pointer-events:none; transition:opacity var(--project-focus-duration) var(--ui-ease); }
-.projects-page.index-page .project-card { position:relative; transition:transform var(--project-focus-duration) var(--ui-ease),filter var(--project-focus-duration) var(--ui-ease); }
-.projects-page.index-page .project-card::before { content:''; position:absolute; inset:-32px; z-index:-1; pointer-events:none; background:radial-gradient(ellipse, rgb(255 227 185 / .22) 24%, rgb(188 17 24 / .22) 58%, transparent 76%); opacity:0; transition:opacity var(--project-focus-duration) var(--ui-ease); }
-.projects-page.index-page .project-card:focus-visible { z-index:3; transform:translateY(var(--project-focus-lift,-5px)) rotate(var(--project-angle)); filter:drop-shadow(0 4px 6px rgb(25 25 24 / .45)); outline:3px solid var(--ui-surface); outline-offset:5px; }
-.projects-page.index-page:has(.project-card:focus-visible)::after,
-.projects-page.index-page .project-card:focus-visible::before { opacity:1; }
-.projects-page.index-page .project-card:focus-visible .ui-surface__edge { background:var(--ui-surface); }
-.projects-page.index-page .project-card:focus-visible .project-card__frame { filter:drop-shadow(0 0 1px var(--ui-surface)) drop-shadow(0 0 6px rgb(188 17 24 / .65)) drop-shadow(var(--ui-shadow-compact)); }
-@media(hover:hover) and (pointer:fine) {
- .projects-page.index-page:not(:has(.project-card:focus-visible)):has(.project-card:hover)::after { opacity:1; }
- .projects-page.index-page:not(:has(.project-card:focus-visible)) .project-card:hover { z-index:3; transform:translateY(var(--project-focus-lift,-5px)) rotate(var(--project-angle)); filter:drop-shadow(0 4px 6px rgb(25 25 24 / .45)); outline:none; }
- .projects-page.index-page:not(:has(.project-card:focus-visible)) .project-card:hover::before { opacity:1; }
- .projects-page.index-page:not(:has(.project-card:focus-visible)) .project-card:hover .ui-surface__edge { background:var(--ui-surface); }
- .projects-page.index-page:not(:has(.project-card:focus-visible)) .project-card:hover .project-card__frame { filter:drop-shadow(0 0 1px var(--ui-surface)) drop-shadow(0 0 6px rgb(188 17 24 / .65)) drop-shadow(var(--ui-shadow-compact)); }
-}
-@media(hover:none), (pointer:coarse) {
- .projects-page.index-page .project-card:hover:not(:focus-visible) { transform:rotate(var(--project-angle)); filter:none; }
-}
-@media(max-width:700px) {
- .projects-page.index-page .project-card::before { inset:-12px; }
+/* A permanent featured center uses the approved focus shade and warm frame. */
+.projects-page.index-page { position:relative; isolation:isolate; }
+.projects-page.index-page::after { content:''; position:absolute; inset:0; z-index:2; background:rgb(20 8 4 / .48); pointer-events:none; }
+.projects-page.index-page .project-card { position:relative; grid-row:1; }
+.projects-page.index-page .project-card.is-selected { --project-angle:0deg; z-index:3; transform:translateY(-5px); filter:drop-shadow(0 4px 6px rgb(25 25 24 / .45)); }
+.projects-page.index-page .project-card.is-selected::before { content:''; position:absolute; inset:-22px; z-index:-1; pointer-events:none; background:radial-gradient(ellipse, rgb(255 227 185 / .22) 24%, rgb(188 17 24 / .22) 58%, transparent 76%); }
+.projects-page.index-page .project-card.is-selected .ui-surface__edge { background:var(--ui-surface); }
+.projects-page.index-page .project-card.is-selected .project-card__frame { filter:drop-shadow(0 0 1px var(--ui-surface)) drop-shadow(0 0 6px rgb(188 17 24 / .65)) drop-shadow(var(--ui-shadow-compact)); }
+.projects-page.index-page .project-card:not(.is-selected):is(:hover,:active) { transform:rotate(var(--project-angle)); filter:none; }
+.projects-page.index-page .project-card:focus-visible { outline:3px solid var(--ui-surface); outline-offset:5px; }
+.projects-page.index-page .project-card--long-title .project-card__title { font-size:20px; line-height:1.1; }
+.project-card__media { position:relative; }
+.projects-page .project-card__summary { position:absolute; top:14px; left:12px; right:12px; margin:0; padding:10px 12px; border:1px solid var(--ui-black); background:rgb(255 249 237 / .97); color:var(--ui-black); box-shadow:2px 3px 0 #19191855; font:13px/1.4 var(--ui-font-body); text-transform:none; letter-spacing:0; }
+.project-selector__controls { position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; gap:12px; padding-top:12px; border-top:1px solid var(--ui-rule); }
+.projects-page .project-selector__arrows { position:static; justify-content:center; gap:14px; pointer-events:auto; margin:0; }
+.projects-page .project-selector__arrows button { min-height:48px; }
+@media(max-width:1000px) {
+ .projects-page.index-page .projects-overview__grid { grid-template-columns:minmax(0,1fr); max-width:420px; width:100%; margin-inline:auto; padding:12px 8px 20px; }
+ .projects-page.index-page .project-card { --project-angle:0deg; }
+ .projects-page.index-page .project-card__media { height:auto; aspect-ratio:4/5; }
+ .projects-page.index-page .project-card__categories { min-height:88px; display:flex; align-items:center; }
+ .projects-page.index-page .project-selector { padding-inline:0; }
+ .projects-page.index-page .project-card.is-selected::before { inset:-10px; }
 }
 @media(prefers-reduced-motion:reduce) {
- .projects-page.index-page { --project-focus-lift:0px; }
- .projects-page.index-page::after,.projects-page.index-page .project-card,.projects-page.index-page .project-card::before { transition:none; }
- .projects-page.index-page .project-card:is(:hover,:focus-visible) { transform:rotate(var(--project-angle)); }
+ .projects-page.index-page .project-card { transition:none; }
+ .projects-page.index-page .project-card.is-selected { transform:none; }
 }
 
 /* Prepared screenshot derivatives opt into the shared visual selector. The

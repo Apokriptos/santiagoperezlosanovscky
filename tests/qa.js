@@ -183,7 +183,7 @@ try {
   await load('#games/projects');
   const selector=doc().querySelector('[data-project-selector]');
   assert(!doc().querySelector('.video-frame,.split-intro,.carousel-count'),'Obsolete Projects overview removed');
-  assert(selector.querySelectorAll('.project-card:not([hidden])').length===Projects.length,'All project cards visible');
+  assert(selector.querySelectorAll('.project-card:not([hidden])').length===(frame.contentWindow.innerWidth>1000?Math.min(3,Projects.length):1),'Visible project center and responsive neighbors');
   const chosen=i=>assert(selector.querySelector('.is-selected').getAttribute('href')==='#games/projects/'+Projects[i].id && selector.querySelector('[data-ui-index="'+i+'"]').getAttribute('aria-pressed')==='true','Project selection synchronized');
   selector.querySelector('[data-project-direction="1"]').click();chosen(1);
   selector.querySelector('[data-project-direction="-1"]').click();chosen(0);

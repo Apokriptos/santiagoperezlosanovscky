@@ -30,6 +30,10 @@ assert.ok(!projectGallery([]).includes('class="gallery-thumbnails"'),'Empty gall
 assert.ok(!projectGallery([example,{src:'media/other.png'}]).includes('class="gallery-thumbnails"'),'Partial derivatives keep numbered fallback');
 assert.ok(!projectGallery([{...example,thumbnail:'javascript:alert(1)'}]).includes('src="javascript:'),'Unsafe thumbnail URL is never rendered as a source');
 assert.ok(projectCard({...Projects[0],title:'<unsafe>'}).includes('&lt;unsafe&gt;'));
+const describedCard=projectCard({...Projects[0],description:['Detail copy remains here.','A <brief> sentence. A second sentence.']},{selected:true});
+assert.ok(describedCard.includes('A &lt;brief&gt; sentence.')&&!describedCard.includes('A second sentence.'),'One escaped sentence from existing copy');
+assert.ok(projectSelector([Projects[0]]).includes('disabled'),'Single-project controls remain disabled');
+assert.equal((projectSelector([]).match(/data-project-card=/g)||[]).length,0,'Empty project set remains supported');
 assert.equal((projectSelector([...Projects,{...Projects[0],id:'fourth'}]).match(/data-project-card=/g)||[]).length,4);
 assert.ok(projectDetailPanel('A & B','<p>Trusted slot</p>').includes('A &amp; B'));
 console.log('Projects contracts: shared cards/panels, dynamic counts, semantic single links, safe labels, actual category/build data and approved removals passed.');
