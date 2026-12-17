@@ -60,7 +60,9 @@ function desktopFrame(label) {
   desktopMeasurements.push({route:label,result:'PASS',columns:geometry(),clientHeight:main.clientHeight,scrollHeight:main.scrollHeight,overflowY:getComputedStyle(main).overflowY});
 }
 const routes=['#games','#games/projects','#games/roles','#games/case-studies','#games/about','#games/cv','#games/contact',...Projects.map(p=>`#games/projects/${p.id}`),...Roles.map(r=>`#games/roles/${r.id}`),...CaseStudies.flatMap(c=>[`#games/case-studies/${c.id}`,...c.steps.map(s=>`#games/case-studies/${c.id}/${s.id}`)])];
+const interactionsOnly=new URLSearchParams(location.search).get('phase')==='interactions';
 try {
+ if(!interactionsOnly) {
   await load('#games');
   assert(!doc().querySelector('.right-rail'),'Overview must not have a contextual rail');
   const mainArtwork=getComputedStyle(doc().querySelector('main')).backgroundImage;
@@ -164,6 +166,7 @@ try {
     for(const hash of routes) {await load(hash,width);noOverflow(width+' '+hash);if(width===1920 && !['#games/cv','#games/contact'].includes(hash))desktopFrame('1920px '+hash);}
     results.push({test:'Responsive routes',width,routes:routes.length,overflow:false});
   }
+ }
   for(const [family,items] of [['projects',Projects],['roles',Roles],['case-studies',CaseStudies]]) {
     await load(`#games/${family}`,1434,913,'tests/stress.html');
     assert(doc().querySelectorAll('.right-rail nav a').length===items.length+2,'Added record populates rail '+family);
@@ -174,7 +177,7 @@ try {
     const stepNav=doc().querySelector('.step-nav');
     assert(stepNav.querySelectorAll('a').length===12,'Arbitrary 12-step navigation');
     assert(stepNav.querySelector('[aria-current="step"]').textContent.includes('12'),'Last step active');
-    assert(stepNav.scrollWidth>stepNav.clientWidth,'Step navigation scrolls locally');
+    assert(stepNav.scrollWidth<=stepNav.clientWidth,'Step navigation wraps without local scrolling');
     const active=stepNav.querySelector('[aria-current="step"]').getBoundingClientRect(), rail=stepNav.getBoundingClientRect();
     assert(active.left>=rail.left-1 && active.right<=rail.right+1,'Active step revealed on deep link '+width+' '+JSON.stringify({active:active.toJSON(),rail:rail.toJSON()}));
     noOverflow('12 steps '+width);
@@ -200,7 +203,8 @@ try {
     gallery.querySelector('[data-gallery-direction="-1"]').click();imageSelected(3);
     gallery.querySelector('button').dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown',{key:'End',bubbles:true}));imageSelected(project.gallery.length-1);
     gallery.querySelector('button').dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));imageSelected(0);
-    assert(!gallery.querySelector('.gallery-count,.gallery-thumbnails,.carousel-controls'),'No removed gallery clutter');
+    assert(!gallery.querySelector('.gallery-count,.carousel-controls'),'No removed gallery clutter');
+    assert(!!gallery.querySelector('.gallery-thumbnails')===project.gallery.every(item=>item.thumbnail),'Prepared thumbnails or numbered fallback match data');
     assert(!doc().querySelector('.projects-header .subtitle'),'No title subtitle');
     assert(!doc().querySelector('.project-description .tags'),'No invented feature chips in The Game');
     assert(doc().querySelector('.project-prose').textContent.includes(project.description[0]),'Real descriptive copy');
@@ -265,5 +269,5 @@ try {
   await load('#games/projects');assert(JSON.stringify(geometry())==='[251,1049,134]','Final context geometry');
   await load('#games');assert(JSON.stringify(geometry())==='[251,1183]','Final overview geometry');
   results.push({test:'Final desktop geometry regression',passed:true});
-  report.textContent=JSON.stringify({passed:true,results},null,2);
-} catch(error) { report.textContent=JSON.stringify({passed:false,error:error.message,results},null,2);throw error; }
+  report.textContent=JSON.stringify({phase:interactionsOnly?'interactions':'full',passed:true,results},null,2);
+} catch(error) { report.textContent=JSON.stringify({phase:interactionsOnly?'interactions':'full',passed:false,error:error.message,results},null,2);throw error; }
