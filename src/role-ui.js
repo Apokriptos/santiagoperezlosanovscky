@@ -37,7 +37,7 @@ export function bindRoleUI(root) {
     opener.addEventListener('click',()=>{dialog.showModal();slot.querySelector('.video-start')?.click();dialog.querySelector('[data-role-overview-close]').focus();});
     dialog.querySelector('[data-role-overview-close]').addEventListener('click',()=>dialog.close());
     dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const box=dialog.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();});
-    dialog.addEventListener('close',()=>{slot.querySelectorAll('video').forEach(player=>player.pause());slot.innerHTML=initialMarkup;bindMediaPlayback(slot);if(opener.isConnected)opener.focus({preventScroll:true});});
+    dialog.addEventListener('close',()=>{slot.querySelectorAll('video').forEach(player=>{player.pause();player.removeAttribute('src');player.load();});slot.innerHTML=initialMarkup;bindMediaPlayback(slot);if(opener.isConnected)opener.focus({preventScroll:true});});
   }
   root.querySelectorAll('[data-role-practice]').forEach(node=>{
     const items=JSON.parse(node.dataset.items);let current=0;
