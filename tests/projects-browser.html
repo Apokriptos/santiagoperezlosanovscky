@@ -7,34 +7,39 @@ async function load(route,width,path=''){frame.width=width;frame.height=913;awai
 function fit(d,width){const main=d.querySelector('main');assert(d.documentElement.scrollWidth<=width && main.scrollWidth<=main.clientWidth,'Horizontal overflow '+width);if(width>=1434)assert(main.scrollHeight<=913,'Desktop scroll '+width+' '+main.scrollHeight);}
 function ratio(node,label){const b=node.getBoundingClientRect();assert(Math.abs(b.width/b.height-16/9)<.02,'Standard media ratio '+label);}
 try{
- for(const width of [1434,1623,1920,768,390,320]){
+ for(const width of (new URLSearchParams(location.search).has('width')?[Number(new URLSearchParams(location.search).get('width'))]:[1434,1623,1920,768,390,320])){
   let d=await load('#games/projects',width),w=frame.contentWindow;fit(d,width);
   const selector=d.querySelector('[data-project-selector]'),cards=[...d.querySelectorAll('.project-card')];
   assert(cards.length===Projects.length,'Data-driven project count');
-  assert(cards.every(card=>!card.hidden),'All three projects visible');
+  const desktop=width>1000;
+  assert(cards.filter(card=>!card.hidden).length===(desktop?Math.min(3,Projects.length):1),'Desktop neighbors, mobile center only');
   const page=d.querySelector('.projects-page'),shade=()=>w.getComputedStyle(page,'::after');
-  assert(shade().pointerEvents==='none'&&Number(shade().opacity)===0,'Focus shade rests transparent and never blocks input');
-  const dimensions=cards.map(card=>[card.offsetWidth,card.offsetHeight,card.offsetLeft,card.offsetTop]);
-  cards[1].focus();await tick();await new Promise(r=>setTimeout(r,220));
-  assert(cards[1].matches(':focus-visible'),'Keyboard-equivalent card focus');
-  assert(Number(shade().opacity)===1&&Number(w.getComputedStyle(cards[1]).zIndex)>Number(shade().zIndex),'Focused card rises above central shade');
-  assert(Number(w.getComputedStyle(cards[1],'::before').opacity)===1,'Local spotlight visible');
-  assert(w.getComputedStyle(cards[1].querySelector('.project-card__frame')).filter.includes('6px'),'Warm highlight follows clipped frame silhouette');
-  assert(w.getComputedStyle(cards[1]).outlineWidth==='3px','Visible focus outline');
-  assert(JSON.stringify(dimensions)===JSON.stringify(cards.map(card=>[card.offsetWidth,card.offsetHeight,card.offsetLeft,card.offsetTop])),'Focus does not reflow card geometry');
-  selector.querySelector('[data-ui-index="0"]').focus();await tick();await new Promise(r=>setTimeout(r,220));const pointerActive=w.matchMedia('(hover:hover) and (pointer:fine)').matches&&cards.some(card=>card.matches(':hover'));assert(Number(shade().opacity)===(pointerActive?1:0),'Focus shade clears unless a real pointer still hovers a card');
-  assert(!d.querySelector('.video-frame,.split-intro,.carousel-count,.project-slide'),'Old featured overview removed');
+  assert(shade().pointerEvents==='none'&&Number(shade().opacity)===1,'Permanent passive focus shade');
+  const selected=()=>selector.querySelector('.project-card.is-selected');
+  const grid=selector.querySelector('.projects-overview__grid'),gridBox=()=>grid.getBoundingClientRect();
+  const gridBefore=JSON.stringify(gridBox());
   for(let i=0;i<Projects.length;i++){
    assert(cards[i].getAttribute('href')==='#games/projects/'+Projects[i].id,'Card destination');
-   assert(cards[i].querySelector('.project-card__categories').textContent===Projects[i].categories.join(' · '),'Approved category data');
+   assert(cards[i].querySelector('.project-card__categories').textContent===Projects[i].categories.join(' \u00b7 '),'Approved category data');
    assert(cards[i].querySelectorAll('a,button').length===0,'Single semantic card anchor');
-   assert(cards[i].querySelectorAll('p').length===1,'No descriptive card paragraph');
-   selector.querySelector('[data-ui-index="'+i+'"]').click();assert(cards[i].classList.contains('is-selected'),'Card/index selection');
+   selector.querySelector('[data-ui-index="'+i+'"]').click();assert(selected()===cards[i],'Card/index selection');
+   const b=selected().getBoundingClientRect(),g=gridBox();assert(Math.abs((b.left+b.right-g.left-g.right)/2)<3,'Selected project stays in center slot');
+   assert(Number(w.getComputedStyle(selected()).zIndex)>Number(shade().zIndex),'Featured center above shade without hover');
+   assert(w.getComputedStyle(selected().querySelector('.project-card__frame')).filter.includes('6px'),'Existing warm frame highlight');
+   const bubble=selected().querySelector('.project-card__summary');assert(!bubble.hidden&&Projects[i].description[1].includes(bubble.textContent),'Bubble sentence comes verbatim from approved copy');
+   assert(selected().getAttribute('aria-describedby')===bubble.id,'Featured description accessible');
+   assert(JSON.stringify(gridBox())===gridBefore,'Cycling does not shift layout');
+   if(desktop){const previous=cards[(i+cards.length-1)%cards.length],next=cards[(i+1)%cards.length];assert(previous.getBoundingClientRect().right<b.left&&next.getBoundingClientRect().left>b.right,'Circular neighboring previews');}
   }
-  selector.querySelector('[data-project-direction="1"]').click();assert(cards[0].classList.contains('is-selected'),'Selector wraps');
-  selector.querySelector('button').dispatchEvent(new w.KeyboardEvent('keydown',{key:'End',bubbles:true}));assert(cards.at(-1).classList.contains('is-selected'),'Selector keyboard End');
+  selector.querySelector('[data-project-direction="1"]').click();assert(selected()===cards[0],'Next wraps to first');
+  selector.querySelector('[data-project-direction="-1"]').click();assert(selected()===cards.at(-1),'Previous wraps to last');
+  selector.querySelector('button').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Home',bubbles:true}));assert(selected()===cards[0],'Selector Home');
+  cards[0].focus({preventScroll:true});cards[0].dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));assert(d.activeElement===cards[1]&&selected()===cards[1],'Keyboard focus follows featured card');
+  assert(w.getComputedStyle(d.activeElement).outlineWidth==='3px','Featured keyboard focus visible');
+  selector.querySelector('button').dispatchEvent(new w.KeyboardEvent('keydown',{key:'End',bubbles:true}));assert(selected()===cards.at(-1),'Selector End');
+  const arrows=selector.querySelector('.project-selector__arrows').getBoundingClientRect(),g=gridBox();assert(arrows.top>=g.bottom&&Math.abs((arrows.left+arrows.right-g.left-g.right)/2)<3,'Prev and Next grouped at bottom center');
   assert(d.querySelector('.ui-project-rail [aria-current="page"]').getAttribute('href')==='#games/projects','Rail remains route-aware on overview');
-  cards[0].focus();assert(w.getComputedStyle(cards[0]).outlineWidth==='3px','Card focus visible');
+  selected().click();await tick();assert(w.location.hash==='#games/projects/'+Projects.at(-1).id,'Active card opens correct project route');
   for(const project of Projects){
    d=await load('#games/projects/'+project.id,width);w=frame.contentWindow;fit(d,width);
    assert(d.querySelectorAll('.project-detail-panel').length===2,'Shared detail panel count');
@@ -74,7 +79,7 @@ try{
    const panel=gallery.querySelector('.project-media-panel').getBoundingClientRect();for(const [cls,edge]of [['prev','left'],['next','right']]){const a=gallery.querySelector('.ui-carousel-arrow--'+cls).getBoundingClientRect();assert(a.left<=panel[edge]&&a.right>=panel[edge],'Gallery side arrow '+edge);assert(Math.abs((a.top+a.bottom-panel.top-panel.bottom)/2)<2,'Gallery centered arrow');}
    const caseLink=d.querySelector('.project-case-link');assert(caseLink.getAttribute('href')==='#games/case-studies/'+project.caseStudies[0],'Real case link');
   }
-  results.push({width,passed:true,allProjects:true,horizontalOverflow:false,desktopNoScroll:width>=1434,selectionGalleryKeyboard:true,media16by9:true,actualLinksAndCopy:true});
+  results.push({width,passed:true,allProjects:true,persistentCenter:true,circularNeighbors:true,approvedBubble:true,horizontalOverflow:false,desktopNoScroll:width>=1434,selectionGalleryKeyboard:true,media16by9:true,actualLinksAndCopy:true});
  }
  // Additional projects are paged without hiding any canonical project from the first group.
  let d=await load('#games/projects',1434,'tests/stress.html');
