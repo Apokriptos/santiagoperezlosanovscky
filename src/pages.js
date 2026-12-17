@@ -1,3 +1,4 @@
+import { overviewEditorial } from './overview-ui.js';
 import { aboutComposition } from './about-ui.js';
 import { caseStudyStep } from './case-ui.js';
 import { roleCard, roleDetailPanel, rolePractice, roleCaseStudyCard, roleOverviewDialog } from './role-ui.js';
@@ -15,17 +16,7 @@ const gallery = (items, label) => carousel(items, item => `<figure>${media(item,
 const caseCTA = id => id ? link(route('case-studies',id),titleOf(CaseStudies,id)+' →','button') : '<p class="status">Featured case study forthcoming.</p>';
 function overview() {
   const banner=config.overview?.authorBanner;
-  const selectedRoles = config.overview?.featuredRoleIds
-    ? config.overview.featuredRoleIds.map(id => Roles.find(role => role.id === id)).filter(Boolean)
-    : Roles;
-  const roles=selectedRoles.map(role=>surface(`<div class="overview-role-card__heading"><span class="overview-role-card__icon">${iconAssets[role.id]?roleIcon(role.id):''}</span><h3>${e(role.title)}</h3></div><p>${e(role.subtitle)}</p>${button('View role',{href:route('roles',role.id),compact:true,iconName:'arrow-right',className:'overview-role-card__cta'})}`,{tag:'article',accent:true,className:'overview-role-card'})).join('');
-  const slides=Projects.map((project,i)=>`<div class="slide" role="group" aria-label="${i+1} of ${Projects.length}" ${i?'hidden':''}>${surface(`<article class="project-slide">${mediaFrame(media(project.heroMedia || (project.thumbnail?{src:project.thumbnail,alt:project.title}:null),project.title),{label:project.title,className:'ui-project-media-frame',accent:false})}<div class="project-showcase__info"><p class="eyebrow">${e(project.subtitle)}</p><h3>${e(project.title)}</h3><p>${e(project.shortDescription)}</p>${tags(project.tags)}${button('View project',{href:route('projects',project.id),iconName:'arrow-right'})}</div></article>`,{accent:true,className:'overview-project-showcase'})}</div>`).join('');
-  const arrows=carouselArrow('previous',{label:'Previous featured projects',disabled:Projects.length<2,attributes:{'data-direction':-1}})+carouselArrow('next',{label:'Next featured projects',disabled:Projects.length<2,attributes:{'data-direction':1}});
-  const index=indexTabs(Projects.map((_,i)=>({label:String(i+1),active:i===0})),{label:'Featured project index',className:'overview-project-index'}).replaceAll('data-ui-index','data-slide');
-  return `<div class="overview-grid"><div class="overview-editorial">
-  <header class="overview__header"><nav class="breadcrumb" aria-label="Breadcrumb">${link('#games','Games')}<span>/</span><span>Overview</span></nav>${pageTitle('Overview')}<div class="overview-intro"><p class="eyebrow">${e(config.name)}</p><p>${e(config.introduction)}</p></div></header>
-  <section class="section overview-roles"><div class="section-heading">${sectionTitle('Roles')}${button('View all roles',{href:route('roles'),compact:true,iconName:'arrow-right'})}</div><div class="cards overview__roles-grid">${roles}</div></section>
-  <section class="section overview-projects"><div class="section-heading">${sectionTitle('Projects')}${button('View all projects',{href:route('projects'),compact:true,iconName:'arrow-right'})}</div><section class="carousel overview-carousel" aria-label="featured projects" aria-roledescription="carousel"><div class="overview-showcase-slides">${slides||placeholder('Projects forthcoming')}</div>${arrows}<p class="overview-announcement visually-hidden" aria-live="polite" aria-atomic="true">${e(Projects[0]?.title||'Projects forthcoming')}</p>${index}</section></section></div>
+  return `<div class="overview-grid">${overviewEditorial(config,Roles,Projects)}
   <aside class="overview-portrait portrait ui-identity-rail${banner?' overview-portrait--banner':''}" aria-label="Identity composition">${banner ? `<img src="${e(assetUrl(banner.src))}" alt="${e(banner.alt)}" width="${e(banner.width)}" height="${e(banner.height)}" decoding="async">` : config.portrait ? `<img src="${e(assetUrl(config.portrait.src))}" alt="${e(config.portrait.alt)}">` : `<div class="portrait-placeholder"><p class="eyebrow">Portrait / identity</p><div class="portrait-registration" aria-hidden="true"><span>+</span><span>+</span><span>+</span><span>+</span></div><div class="portrait-pending"><span class="print-slashes" aria-hidden="true">//</span><p>Portrait forthcoming</p></div><div class="portrait-caption"><p>${e(config.name)}</p><span class="eyebrow">Media forthcoming</span></div></div>`}</aside></div>`;
 }
 const emptyState = (title, body = 'Content forthcoming.') => `<div class="empty-state"><span class="empty-mark" aria-hidden="true">//</span><strong>${e(title)}</strong><p>${e(body)}</p></div>`;

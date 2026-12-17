@@ -37,8 +37,16 @@ assert.ok(renderPage(resolveRoute('#games')).includes('Data-driven role title'))
 selectedRole.title=originalTitle;
 Projects.push({...Projects[0],id:'extra-project',title:'Extra project'});
 assert.ok(renderPage(resolveRoute('#games')).includes('Extra project'));
-assert.ok(renderPage(resolveRoute('#games')).includes('data-slide="3"'));
+assert.ok(renderPage(resolveRoute('#games')).includes('href="#games/projects/extra-project"'));
 Projects.pop();
+const overview=renderPage(resolveRoute('#games'));
+assert.ok(overview.includes('redline-sheet'));
+assert.equal((overview.match(/class="redline-serial"/g)||[]).length,Roles.length);
+for(const role of Roles) assert.ok(overview.includes('href="#games/roles/'+role.id+'"'));
+for(const project of Projects) assert.ok(overview.includes('href="#games/projects/'+project.id+'"'));
+for(const href of ['#games/roles','#games/projects','#games/about','#games/cv','#games/contact']) assert.ok(overview.includes('href="'+href+'"'),href);
+assert.ok(overview.includes('redline-seal') && overview.includes('7+') && overview.includes('AOBSCURA GAMES') && overview.includes('IMAGE CAMPUS'));
+assert.ok(overview.includes('width="715" height="1671"'));
 // Configured links must be real actions; missing files remain deliberate empty states.
 const previousCv=config.cv.url;
 const previousPreview=config.cv.previewUrl;
