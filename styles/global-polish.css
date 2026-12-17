@@ -37,7 +37,7 @@
  .games-shell .ui-btn--primary:hover:not(:focus-visible):not(:disabled) { background:var(--ui-red); color:var(--ui-surface); }
 }
 /* Role cards: identity is color; interaction remains red. */
-.roles-page .role-card { --ui-surface-padding:10px; transition:transform var(--ui-duration) var(--ui-ease),filter var(--ui-duration) var(--ui-ease); }
+.roles-page .role-card { --ui-surface-padding:10px; }
 .roles-page .role-card > .ui-surface__edge > .ui-surface__body { display:grid; grid-template-columns:18% minmax(0,1fr); gap:12px; }
 .roles-page .role-card__icon { height:auto; min-height:100%; color:var(--ui-surface); background:repeating-linear-gradient(135deg,#0000 0 20px,#0000000f 20px 32px),var(--role-accent); clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 calc(100% - 12px),0 12px); }
 .roles-page .role-card__icon .ui-icon { width:80%; height:auto; aspect-ratio:1; max-width:70px; }
@@ -47,14 +47,7 @@
 .roles-page .role-card .role-card__description { font-size:15px; line-height:1.4; }
 .roles-page .role-card .role-card__cta { align-self:flex-end; margin-top:auto; width:fit-content; min-height:44px; font-size:13px; padding-left:12px; text-transform:uppercase; }
 .roles-page .role-card .role-card__cta .ui-btn__arrow { min-width:38px; }
-.roles-page .role-card:has(a:focus-visible) { transform:translateY(-2px); filter:drop-shadow(var(--ui-shadow-elevated)) drop-shadow(var(--ui-shadow-ambient)); }
-.roles-page .role-card:has(a:focus-visible) .role-card__cta { background:var(--ui-red); color:var(--ui-surface); }
-@media(hover:hover) and (pointer:fine) {
- .roles-page .role-card:hover { transform:translateY(-2px); filter:drop-shadow(var(--ui-shadow-elevated)) drop-shadow(var(--ui-shadow-ambient)); }
- .roles-page .role-card:hover .role-card__cta { background:var(--ui-red); color:var(--ui-surface); }
- .roles-page .role-card:has(a:hover) .role-card__icon { color:var(--ui-surface); }
- .roles-page .role-card:hover .role-card__icon { box-shadow:inset 0 0 0 2px #fff9ed33; }
-}
+.roles-page .role-card .role-card__cta:focus-visible { background:var(--ui-red); color:var(--ui-surface); }
 /* Desktop/laptop fitting uses component geometry, never page scaling or clipping. */
 @media(min-width:1001px) and (min-height:700px) {
  .games-shell .main-content { overflow:visible; }
@@ -252,6 +245,6 @@
  .roles-page .role-card { min-height:220px; }
 }
 @media(prefers-reduced-motion:reduce) {
- .games-shell .ui-btn .ui-icon,.games-shell .primary-nav a,.games-shell .ui-context-rail__label,.roles-page .role-card { transition:none; }
- .games-shell .ui-btn .ui-icon,.games-shell .primary-nav a,.games-shell .ui-context-rail__label,.roles-page .role-card:has(a:focus-visible),.roles-page .role-card:hover { transform:none !important; }
+ .games-shell .ui-btn .ui-icon,.games-shell .primary-nav a,.games-shell .ui-context-rail__label { transition:none; }
+ .games-shell .ui-btn .ui-icon,.games-shell .primary-nav a,.games-shell .ui-context-rail__label { transform:none !important; }
 }

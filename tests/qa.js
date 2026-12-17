@@ -176,15 +176,15 @@ try {
   await load('#games/projects');
   const selector=doc().querySelector('[data-project-selector]');
   assert(!doc().querySelector('.video-frame,.split-intro,.carousel-count'),'Obsolete Projects overview removed');
-  assert(selector.querySelectorAll('.project-card:not([hidden])').length===(frame.contentWindow.innerWidth>1000?Math.min(3,Projects.length):1),'Visible project center and responsive neighbors');
+  const cards=[...selector.querySelectorAll('[data-project-card]')];
+  assert(cards.length===Projects.length&&cards.every(c=>!c.hidden&&c.tabIndex===0),'All projects visible and keyboard reachable');
   const chosen=i=>assert(selector.querySelector('[data-project-card].is-selected').getAttribute('href')==='#games/projects/'+Projects[i].id && selector.querySelector('.project-brief__copy.is-active').id===selector.querySelector('[data-project-card].is-selected').getAttribute('aria-describedby'),'Project and external brief synchronized');
-  const settle=()=>new Promise(r=>setTimeout(r,340));
-  assert(!selector.querySelector('[data-ui-index]') && !doc().querySelector('.projects-header > p'),'Only arrows and no placeholder intro');
-  selector.querySelector('[data-project-direction="1"]').click();await settle();chosen(1);
-  selector.querySelector('[data-project-direction="-1"]').click();await settle();chosen(0);
-  selector.querySelector('[data-project-direction="-1"]').click();await settle();chosen(2);
-  selector.querySelector('button').dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true}));await settle();chosen(1);
-  results.push({test:'Three-card Projects selection: directional arrows, external brief, keyboard and route context',passed:true});
+  assert(!selector.querySelector('[data-ui-index],[data-project-direction]') && !doc().querySelector('.projects-header > p'),'No arrows, numbered controls or placeholder intro');
+  cards[1].dispatchEvent(new frame.contentWindow.PointerEvent('pointerenter',{pointerType:'mouse'}));chosen(1);
+  cards[0].focus();chosen(0);
+  cards[2].dispatchEvent(new frame.contentWindow.PointerEvent('pointerenter',{pointerType:'mouse'}));chosen(2);
+  cards[1].focus();chosen(1);
+  results.push({test:'Stationary Projects selection: hover, keyboard focus, external brief and route context',passed:true});
   for (const project of Projects) {
     await load('#games/projects/'+project.id);
     const gallery=doc().querySelector('[data-project-gallery]');

@@ -31,10 +31,7 @@
 .role-card__header .ui-plate { clip-path:none; transform:none; width:100%; display:flex; align-items:center; --ui-plate-padding:8px 10px; }
 .roles-page .role-card .role-card__description { font-size:13px; line-height:1.45; margin:0; }
 .roles-page .role-card .role-card__cta { margin-top:auto; width:100%; min-height:44px; text-align:left; font-size:12px; }
-.roles-page .role-card:has(a:focus-visible) { outline:3px solid var(--ui-red); outline-offset:4px; }
-.roles-page .role-card:hover { border:0; background:transparent; }
 .role-card__header .ui-plate__label { text-wrap:balance; }
-.roles-page .role-card:has(a:hover) .role-card__icon { color:var(--ui-red); }
 .roles-page .role-card .role-card__cta:hover { box-shadow:inset 0 0 0 1px var(--ui-red); }
 .roles-page .role-detail-panel__body { overflow-wrap:anywhere; }
 .roles-page .role-practice .ui-carousel-arrow:disabled { opacity:.3; cursor:default; }
