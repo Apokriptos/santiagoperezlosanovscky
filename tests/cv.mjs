@@ -7,6 +7,7 @@ const digest=createHash('sha256').update(pdf).digest('hex');
 assert.equal(digest,'8a6c45177929ce0a74bab9df271d4ea6624d1330a1fcecc7d418d0509dd95ff9','Current supplied PDF retained byte-for-byte');
 assert.equal(config.cv.source,config.cv.url,'Current PDF is authoritative');
 const html=await readFile(new URL('../'+config.cv.previewUrl,import.meta.url),'utf8');
+assert.doesNotMatch(html,/Open original PDF|<a\b[^>]*href=[^>]*\.pdf/i);
 assert.ok(html.includes('data-source-sha256="'+digest+'"'));
 assert.equal((html.match(/class="document-page"/g)||[]).length,2);
 assert.ok(html.includes('Aobscura Games (formerly Fin Del Mundo Games)'));
