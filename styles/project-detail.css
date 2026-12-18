@@ -255,3 +255,72 @@
 @media(max-width:1000px){
  .projects-page.index-page .project-selector__controls{border-top:0;padding:0 0 7px;margin:0 auto}
 }
+
+/* Night Press: only individual project routes opt in. Shared media handlers are unchanged. */
+.games-shell .projects-page.detail-page:has(>.night-press){padding:0!important;display:block;height:auto;min-height:100dvh}
+.night-press{position:relative;isolation:isolate;min-height:100dvh;padding:clamp(14px,1.7vw,26px);color:#fff1d8;background:#211815}
+.night-press__backdrop{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.night-press::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#120b0bb3,#120b0bee 79%,#180f0f)}
+.games-shell .projects-page.detail-page .night-press .project-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr) minmax(0,.78fr);gap:12px;max-width:none;margin:0;align-items:start}
+.night-press .projects-header{max-width:none;margin:0 0 12px;padding:0}
+.night-press .breadcrumb,.night-press .breadcrumb a{color:#f9dfb0}
+.night-press .breadcrumb{border-bottom:1px solid #925e4c;padding-bottom:7px}
+.night-press .ui-page-title{font-family:Impact,'Arial Narrow','Barlow Condensed','Franklin Gothic Medium',sans-serif;font-size:clamp(32px,4.3vw,72px);font-weight:700;font-style:italic}
+.night-press .ui-page-title .ui-plate{padding-block:5px 8px}
+.night-press :is(.project-video,.project-gallery,.project-description,.build-panel){--ui-cut:13px;--ui-surface-padding:0;min-width:0;width:100%}
+.night-press .project-video{grid-column:1/-1;--ui-cut:17px}
+.games-shell .projects-page.detail-page .night-press :is(.project-video,.project-gallery){display:block}
+.night-press .ui-surface>.ui-surface__edge{background:#5d382e}
+.night-press .ui-surface>.ui-surface__edge>.ui-surface__body{padding:0;background:#f9ebd0;color:#211815;min-width:0;gap:0}
+.night-press :is(.project-video,.project-gallery,.build-panel)>.ui-surface__edge>.ui-surface__body{background:#251914;color:#fff0d4}
+.night-press .ui-header-plate{display:block;margin:0;font:normal 700 clamp(20px,2vw,31px)/1.08 Impact,'Arial Narrow','Barlow Condensed','Franklin Gothic Medium',sans-serif;color:#fff0d4;background:#251915;border-bottom:2px solid #ad2623;padding:0}
+.night-press :is(.ui-header-plate,.ui-header-plate .ui-plate){max-width:none;clip-path:none}
+.night-press .ui-header-plate .ui-plate{display:block;padding:6px 10px;background:transparent;color:inherit;text-transform:uppercase}
+.night-press .project-video .ui-header-plate{background:#982421}
+.night-press .project-video .ui-project-media-frame,.night-press .project-gallery .ui-project-media-frame{width:100%;max-width:none;margin:0;border:0;box-shadow:none}
+.night-press .project-video .video-frame{width:100%;height:clamp(172px,25vh,325px);min-height:0;aspect-ratio:auto}
+.night-press .project-video .video-frame .video-poster{width:100%;height:100%;object-fit:cover;object-position:center 43%}
+.night-press .project-video .video-frame:has(video,iframe){height:auto;aspect-ratio:16/9}
+.night-press .project-video .video-frame :is(video,iframe){width:100%;height:100%;object-fit:contain}
+.games-shell .projects-page .night-press .project-video .video-start{inset:auto auto 11px 11px;margin:0;padding:8px 12px;background:#9c2723;color:#fff0d4;border:2px solid #1b1210;border-radius:0;box-shadow:3px 3px #1b1210}
+.night-press .project-description .project-prose{padding:9px 10px 2px;gap:7px;font-size:13px;line-height:1.33}
+.night-press .project-description .project-prose p{margin:0 0 7px}
+.night-press .project-case-actions{padding:0 10px 10px}
+.night-press .build-panel .project-detail-panel__content{padding:9px 10px}
+.night-press .build-overview{display:grid;gap:7px;padding:8px 9px}
+.night-press .build-panel :is(.project-provider,.project-detail-panel__status){color:#fff0d4}
+.night-press .distribution-note{margin:0 8px 8px;padding:7px;background:#f0ddbc;color:#231813;border-left:4px solid #a62724;font-size:12px;line-height:1.33}
+.night-press .project-gallery .project-media-panel__gallery{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:0;background:#211512}
+.night-press .project-gallery .project-media-panel__gallery>*{grid-area:auto}
+.night-press .project-gallery .selected-image{height:clamp(120px,17vh,225px);aspect-ratio:auto}
+.night-press .project-gallery .selected-image img{width:100%;height:100%;object-fit:cover}
+.night-press .project-gallery .gallery-thumbnail-rail{height:auto;min-height:0;max-height:none;padding:4px}
+.night-press .project-gallery .gallery-thumbnails{display:flex;overflow:auto;gap:3px;max-height:none;height:auto;scroll-snap-type:x proximity}
+.night-press .project-gallery .gallery-thumbnail{flex:0 0 max(43px,calc((100% - 15px)/6));width:auto;min-width:0;min-height:44px}
+.night-press .project-gallery .gallery-thumbnail img{width:100%;height:42px;object-fit:cover}
+.night-press .project-gallery .gallery-thumbnail span,.night-press .gallery-caption{display:none}
+.night-press .project-gallery .ui-index{padding:4px}
+@media(max-width:1000px){.games-shell .projects-page.detail-page .night-press .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.night-press .project-video .video-frame{height:clamp(170px,35vw,290px)}}
+@media(max-width:650px){.games-shell .projects-page.detail-page .night-press .project-grid{grid-template-columns:minmax(0,1fr)}.night-press{min-height:0;padding:12px 9px}.night-press .ui-page-title{font-size:clamp(27px,8vw,38px)}.night-press .project-video .video-frame,.night-press .project-gallery .selected-image{height:auto;aspect-ratio:16/9}}
+
+.night-press__backdrop img{display:block;width:100%;height:100%;object-fit:cover}.night-press__backdrop :not(img){display:none}
+/* Keep shell-owned frames, but let the short pre-play poster set the hero height. */
+.games-shell .projects-page.detail-page .night-press .ui-page-title{font-size:clamp(32px,4.3vw,72px)}
+.night-press .ui-project-media-frame>.ui-surface__edge{padding:0}
+.night-press .ui-project-media-frame>.ui-surface__edge>.ui-surface__body{height:auto}
+.night-press .ui-project-media-frame .ui-media-frame__viewport{aspect-ratio:auto;display:block;border-radius:0}
+.night-press .project-gallery .ui-media-frame__controls .ui-carousel-arrow--prev{left:3px}
+.night-press .project-gallery .ui-media-frame__controls .ui-carousel-arrow--next{right:3px}
+.night-press .project-gallery .gallery-thumbnail-rail{overflow:auto}
+.night-press .build-panel .project-detail-panel__status{background:#f0ddbc;color:#211815}
+.night-press .build-panel .project-detail-panel__status .ui-icon{color:#211815}
+.night-press .build-panel .project-provider{background:transparent;color:#fff0d4}
+@media(max-width:650px){.night-press{overflow-x:clip}.games-shell .projects-page.detail-page .night-press .ui-page-title{font-size:clamp(26px,8vw,38px);white-space:normal}}
+.night-press .project-gallery .gallery-thumbnails{position:static;inset:auto;flex-direction:row;padding:2px}
+.games-shell .projects-page.detail-page .night-press .gallery-thumbnail{width:auto;min-height:38px;padding:1px;flex:0 0 max(43px,calc((100% - 15px)/6))}
+.night-press .gallery-thumbnail img{height:36px}
+.games-shell .projects-page .night-press .project-build-link{min-height:44px;font:700 16px/1.12 Impact,'Arial Narrow','Barlow Condensed',sans-serif;gap:5px;padding:6px 0 6px 8px;white-space:nowrap;align-self:start}
+.night-press .project-build-link .ui-btn__arrow{min-width:31px;margin-block:-6px;padding:4px}
+.night-press .project-build-link>.ui-icon{width:16px;height:16px}
+.night-press .project-case-link .ui-btn__arrow{min-width:33px}
+.night-press .project-gallery .project-media-panel__gallery .media{aspect-ratio:auto}
