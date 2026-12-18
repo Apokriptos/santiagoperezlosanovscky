@@ -48,8 +48,8 @@ export const Roles = [
 }));
 const projectSources = [
   { title: 'Hollow Graves', folder: 'hollow-graves', thumbnailFolder: 'media/hollow-graves/gallery-thumbnails', cover: 'MainPic.png', video: 'Hollowgravesshowcasenew.mp4', background: { video: 'background-loop.mp4', poster: 'background-poster.jpg' }, shots: ['ScreenShot00000.png','ScreenShot00001.png','ScreenShot00002.png','ScreenShot00003.png','ScreenShot00005.png','ScreenShot00006.png'] },
-  { title: 'Reditus Umbrae', folder: 'reditus-umbrae', cover: 'ScreenShot00001.png', video: 'Reditusumbraeshowcasenew.mp4', background: { video: 'background-loop.mp4', poster: 'background-poster.jpg' }, shots: ['ScreenShot00001.png','ScreenShot00002.png','ScreenShot00003.png','ScreenShot00004.png','ScreenShot00005.png','ScreenShot00006.png'] },
-  { title: 'Dreadwoods', folder: 'dreadwoods', cover: 'DW_SS11.png', video: 'Dreadwoods - Video - Final.mp4', background: { video: 'background-loop.mp4', poster: 'background-poster.jpg' }, shots: ['DW_SS11.png','DW_SS2.png','DW_SS9.png','DW_SS24.png','ScreenShot00007.png','ScreenShot00000.png'] },
+  { title: 'Reditus Umbrae', folder: 'reditus-umbrae', thumbnailFolder: 'media/reditus-umbrae/gallery-thumbnails', cover: 'ScreenShot00001.png', video: 'Reditusumbraeshowcasenew.mp4', background: { video: 'background-loop.mp4', poster: 'background-poster.jpg' }, shots: ['ScreenShot00001.png','ScreenShot00002.png','ScreenShot00003.png','ScreenShot00004.png','ScreenShot00005.png','ScreenShot00006.png'] },
+  { title: 'Dreadwoods', folder: 'dreadwoods', thumbnailFolder: 'media/dreadwoods/gallery-thumbnails', cover: 'DW_SS11.png', video: 'Dreadwoods - Video - Final.mp4', background: { video: 'background-loop.mp4', poster: 'background-poster.jpg' }, shots: ['DW_SS11.png','DW_SS2.png','DW_SS9.png','DW_SS24.png','ScreenShot00007.png','ScreenShot00000.png'] },
 ];
 export const Projects = projectSources.map((source, i) => ({
   id: `project-${i + 1}`, title: source.title,

@@ -446,3 +446,17 @@
  .night-press .project-description .project-detail-panel__body{display:flex;flex:1 1 auto;flex-direction:column}
  .night-press .project-description .project-case-actions{margin-top:auto;padding-top:8px}
 }
+
+/* Keep dialog navigation separate from the media and the native close form. */
+.night-press .night-press__image-dialog .night-press__dialog-nav{
+ display:flex;align-items:center;justify-content:center;gap:12px;padding:4px 8px;border-top:1px solid #87534b
+}
+.games-shell .projects-page .night-press .night-press__image-dialog .night-press__dialog-nav button{
+ min-width:44px;min-height:44px;margin:0;font-size:20px
+}
+.night-press .night-press__image-dialog .night-press__dialog-count{min-width:5ch;text-align:center;font-variant-numeric:tabular-nums}
+/* Keep Night Press gallery media full width, including compact desktop heights.
+   The shared short-viewport rules continue to size unrelated media cards. */
+.games-shell .projects-page.detail-page .night-press .project-gallery .ui-project-media-frame{width:100%;max-width:none;justify-self:stretch}
+.games-shell .projects-page.detail-page .night-press .project-gallery .gallery-thumbnail{min-height:44px;flex-basis:max(44px,calc((100% - 15px)/6))}
+.night-press .project-gallery .gallery-thumbnail img{height:39px}

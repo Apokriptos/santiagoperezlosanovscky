@@ -18,8 +18,14 @@ for(const project of Projects){
  assert.ok(page.includes('project-detail-panel'));
  assert.ok(page.includes('ui-header-plate'));
  assert.ok(page.includes('ui-carousel-arrow--prev'));
+ assert.ok(project.gallery.length>0&&project.gallery.every(item=>item.thumbnail),'Every canonical project uses the same visual thumbnail dock');
  assert.equal(page.includes('class="gallery-thumbnails"'),project.gallery.length>0&&project.gallery.every(item=>item.thumbnail));
  assert.ok(!page.includes('gallery-count'));
+ assert.match(page,/data-project-image-maximize[^>]*aria-haspopup="dialog"/);
+ assert.match(page,/<dialog class="night-press__image-dialog"/);
+ assert.equal((page.match(/data-dialog-image-direction=/g)||[]).length,project.gallery.length>1?2:0);
+ assert.match(page,/data-dialog-image-count role="status"/);
+
  assert.ok(page.includes(project.buildUrl.replaceAll('&','&amp;')));
  for(const item of project.gallery.filter(item=>item.thumbnail))assert.ok((await stat(new URL('../'+item.thumbnail,import.meta.url))).size<12000,'Lightweight thumbnail exists');
 }
