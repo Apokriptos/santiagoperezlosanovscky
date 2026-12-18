@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {iconAsset,iconAssets,iconAliases,icon,roleIcon} from '../src/ui-icons.js';
+import {iconAsset,iconAssets,iconAliases,icon,roleIcon,hasRoleIcon} from '../src/ui-icons.js';
 import {pageTitle,sectionTitle,headerPlate,surface,button,carouselArrow,indexTabs,contextRail,mediaFrame} from '../src/ui.js';
 import {gamesShell} from '../src/shell.js';
 const index=JSON.parse(await readFile(new URL('../assets/ui/asset-index.json',import.meta.url)));
@@ -13,6 +13,17 @@ assert.ok(!icon('play').includes('<path'));
 assert.ok(icon('play').includes('aria-hidden="true"'));
 assert.throws(()=>icon('missing-icon'),RangeError);
 assert.throws(()=>roleIcon('folder'),RangeError);
+assert.equal(hasRoleIcon('folder'),false);
+const rolePNGs={'technical-game-design':'gamedesign.png','level-design':'leveldesign.png','gameplay-development':'dev.png','creative-leadership':'leadership.png','technical-animation':'animation.png','product-ownership':'productowner.png'};
+for(const [id,file] of Object.entries(rolePNGs)){
+ assert.ok(hasRoleIcon(id));
+ assert.ok(roleIcon(id).includes('assets/ui/icons/'+file));
+ const bytes=await readFile(new URL('../assets/ui/icons/'+file,import.meta.url));
+ assert.equal(bytes.subarray(1,4).toString(),'PNG');
+}
+assert.equal(iconAsset('gamepad'),iconAsset('technical-game-design'));
+assert.equal(iconAsset('controller'),iconAsset('technical-game-design'));
+
 assert.ok(roleIcon('product-ownership').includes('ui-role-icon'));
 assert.ok(pageTitle('<unsafe>').includes('&lt;unsafe&gt;'));
 assert.ok(!pageTitle('Title',{slash:false}).includes('ui-page-title--slash'));
