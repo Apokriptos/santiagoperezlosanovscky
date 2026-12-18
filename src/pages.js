@@ -26,19 +26,24 @@ const splitIntro = (title, copy, family) => `<div class="split-intro"><div>${hea
 
 const projectIcon = name => icon(name,{className:'project-ui-icon'});
 function projects(project) {
-  const projectHeader=(title,detail=false)=>`<header class="projects-header"><nav class="breadcrumb" aria-label="Breadcrumb">${link('#games','Games')}<span>/</span>${detail?`${link(route('projects'),'Projects')}<span>/</span>`:''}<span>${e(detail?title:'Projects')}</span></nav>${pageTitle(title,{slash:!detail})}</header>`;
+  const projectHeader=(title,detail=false)=>`<header class="projects-header"><nav class="breadcrumb" aria-label="Breadcrumb">${link('#games','Games')}<span>/</span>${detail?`${link(route('projects'),'Projects')}<span>/</span>`:''}<span>${e(detail?title:'Projects')}</span></nav>${pageTitle(title)}</header>`;
   if (!project) return `${projectHeader('GAME PROJECTS')}${projectSelector(Projects)}`;
   const related=project.caseStudies.map(id=>CaseStudies.find(study=>study.id===id)).filter(Boolean);
   const prose=`<div class="project-prose">${(project.description||[project.longDescription]).map(text=>`<p>${e(text)}</p>`).join('')}</div>`;
   const caseActions=related.length?`<div class="project-case-actions">${related.map(study=>button(study.title,{href:route('case-studies',study.id),arrowHousing:true,className:'project-case-link'})).join('')}</div>`:'';
   const build=`<div class="build-overview"><p class="project-detail-panel__status">${icon('controller')}<span>${e(project.buildStatus)}</span></p>${button('Download build',{href:project.buildUrl,disabled:!project.buildUrl,variant:'primary',iconName:'download',arrowHousing:true,className:'project-build-link',attributes:project.buildUrl?{'data-external-build':'true'}:{}}).replace('data-external-build="true"','target="_blank" rel="noopener noreferrer"')}${project.buildProvider?`<p class="project-provider">${icon('folder')}<span>${e(project.buildProvider)}</span></p>`:''}</div>`;
   const note=project.buildNote?`<div class="distribution-note">${icon('info')}<p>${project.buildUrl?'<strong>Evaluation build — not for redistribution.</strong> ':''}${e(project.buildNote)}</p></div>`:'';
-  return `${projectHeader(project.title,true)}<div class="project-grid">
-    <section class="project-video" aria-label="Gameplay video">${mediaFrame(video(project.video,'Gameplay').replace('class="video-start"','class="video-start ui-btn"'),{label:project.title+' gameplay',className:'project-media-panel ui-project-media-frame'})}</section>
+  const poster=project.backgroundMedia?.poster;
+  const gameVideo=mediaFrame(video(project.video,'Gameplay').replace('class="video-start"','class="video-start ui-btn"'),{label:project.title+' gameplay',className:'project-media-panel ui-project-media-frame'});
+  const videoPanel=surface(headerPlate('Gameplay')+gameVideo,{accent:true,className:'project-video',overlay:''});
+  const galleryPanel=surface(headerPlate('Gallery')+projectGallery(project.gallery),{accent:true,dark:true,className:'project-gallery'});
+  return `<div class="night-press">${poster?`<div class="night-press__backdrop" aria-hidden="true"><img src="${e(assetUrl(poster))}" alt="" decoding="async"></div>`:''}
+    ${projectHeader(project.title,true)}<div class="project-grid">
+    ${videoPanel}
     ${projectDetailPanel('The Game',prose+caseActions,{className:'project-description'})}
-    <section class="project-gallery" aria-label="Project gallery">${projectGallery(project.gallery)}</section>
+    ${galleryPanel}
     ${projectDetailPanel('Playable Build',build,{className:'build-panel',footer:note})}
-  </div>`;
+  </div></div>`;
 }
 
 function roles(role) {
