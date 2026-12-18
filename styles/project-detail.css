@@ -120,8 +120,12 @@
 /* The active title labels the separate brief, which remains above the stationary gallery. */
 .projects-page.index-page .projects-header { margin-bottom:10px; }
 .projects-page.index-page .project-selector { padding-top:5px; }
-.project-brief { position:relative; z-index:3; align-self:center; display:grid; grid-template-columns:minmax(0,1fr); width:min(100%,clamp(330px,40%,530px)); margin:0 auto 8px; }
-.project-brief__panel { position:relative; isolation:isolate; grid-area:1/1; align-self:end; visibility:hidden; background:var(--ui-surface); color:var(--ui-black); border:2px solid var(--ui-black); border-left:5px solid var(--ui-red); box-shadow:3px 3px 0 var(--ui-red-dark); padding:8px 13px 10px; }
+/* Reserve each brief above its card, even when hidden. Subgrid keeps each row aligned. */
+.project-selector__entry { display:grid; min-width:0; grid-template-rows:auto 1fr; row-gap:16px; }
+@supports (grid-template-rows:subgrid) {
+ .project-selector__entry { grid-row:span 2; grid-template-rows:subgrid; }
+}
+.project-brief__panel { position:relative; isolation:isolate; align-self:end; z-index:4; visibility:hidden; background:var(--ui-surface); color:var(--ui-black); border:2px solid var(--ui-black); border-left:5px solid var(--ui-red); box-shadow:3px 3px 0 var(--ui-red-dark); padding:8px 13px 10px; }
 .project-brief__panel.is-active { visibility:visible; }
 .project-brief__label { display:block; margin-bottom:3px; color:var(--ui-red); font:700 10px/1.2 monospace; text-transform:uppercase; letter-spacing:.12em; }
 .project-brief__copy { margin:0; color:var(--ui-black); font:14px/1.35 var(--ui-font-body); text-align:left; overflow-wrap:anywhere; }
@@ -171,7 +175,6 @@
  .projects-page.index-page .breadcrumb { margin-bottom:8px; }
  .projects-page.index-page .ui-page-title { font-size:clamp(24px,6.4vw,32px); }
  .projects-page.index-page .ui-page-title .ui-plate { --ui-plate-padding:6px 12px; }
- .projects-page.index-page .project-brief { width:min(100%,408px); margin-bottom:9px; }
  .projects-page.index-page .project-brief__panel { padding:7px 10px 8px; }
  .projects-page.index-page .project-brief__copy { font-size:12px; line-height:1.35; }
  .projects-page.index-page .projects-overview__grid { padding:5px 8px 12px; }
@@ -232,7 +235,7 @@
 .projects-page.index-page .project-card__title-band{justify-content:flex-start}
 .projects-page.index-page .project-card:focus-visible{outline:3px solid var(--ui-surface);outline-offset:5px}
 .projects-page.index-page .project-brief__label{letter-spacing:.075em}
-.projects-page.index-page:has(.project-card:nth-child(4)){height:auto;min-height:100dvh}
+.projects-page.index-page:has(.project-selector__entry:nth-child(4)){height:auto;min-height:100dvh}
 @media(max-width:1000px){
  .projects-page.index-page .projects-overview__grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:740px;gap:14px}
  .projects-page.index-page .project-card__media{aspect-ratio:4/3}

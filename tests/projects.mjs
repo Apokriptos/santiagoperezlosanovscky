@@ -33,7 +33,7 @@ assert.ok(!projectGallery([{...example,thumbnail:'javascript:alert(1)'}]).includ
 assert.ok(projectCard({...Projects[0],title:'<unsafe>'}).includes('&lt;unsafe&gt;'));
 const describedCard=projectSelector([{...Projects[0],description:['Detail copy remains here.','A <brief> sentence. A second sentence.']}]);
 assert.ok(describedCard.includes('A &lt;brief&gt; sentence.')&&!describedCard.includes('A second sentence.'),'One escaped sentence from existing copy');
-assert.ok(index.includes('class="project-brief"')&&!index.includes('project-card__summary')&&!index.includes('data-ui-index=')&&!index.includes('Project introduction forthcoming.'),'Separate brief, no overlay, numbered controls or placeholder intro');
+assert.ok(index.includes('class="project-selector__entry"')&&index.includes('data-project-brief=')&&!index.includes('project-card__summary')&&!index.includes('data-ui-index=')&&!index.includes('Project introduction forthcoming.'),'Separate brief, no overlay, numbered controls or placeholder intro');
 assert.ok(!projectSelector([Projects[0]]).includes('data-project-direction'),'Single-project overview has no carousel controls');
 assert.ok(!index.includes('data-project-direction')&&!index.includes('project-card__cta')&&!index.includes('tabindex="-1"'),'No overview arrows, inner CTA arrows or hidden tab stops');
 assert.equal((projectSelector([]).match(/data-project-card=/g)||[]).length,0,'Empty project set remains supported');

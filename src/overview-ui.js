@@ -15,7 +15,7 @@ export function overviewEditorial(config,roles,projects) {
   }).join('');
   return `<article class="overview-editorial redline-sheet" aria-label="Professional overview">
     <nav class="redline-breadcrumb" aria-label="Breadcrumb"><a href="#games">Games</a><span>/ Overview</span></nav>
-    <header class="redline-hero"><div><h1>Game Designer.<br>Systems Thinker<span>.</span></h1><p>${e(config.about?.focus||config.about?.biography||config.introduction)}</p></div>${experience?`<div class="redline-seal"><b>${e(experience)}</b><span>Years of<br>Experience</span></div>`:''}</header>
+    <header class="redline-hero"><div><h1>Game Designer.<br>Systems Thinker<span>.</span></h1><p>${e(config.about?.focus||config.about?.biography||config.introduction)}</p></div>${experience?`<div class="redline-hero-badges"><img class="redline-unreal-mark" src="${e(assetUrl('assets/ui/identity/unreal-engine-icon.svg'))}" alt="Unreal Engine" width="64" height="64"><div class="redline-seal"><b>${e(experience)}</b><span>Years of<br>Experience</span></div></div>`:''}</header>
     <section class="redline-section">${sectionHeading('01','Disciplines','All Roles','#games/roles')}<nav class="redline-disciplines" aria-label="Design disciplines">${disciplines}</nav></section>
     <section class="redline-section">${sectionHeading('02','Selected Work','All Projects','#games/projects')}<nav class="redline-projects" aria-label="Selected projects">${work}</nav></section>
     <section class="redline-section">${sectionHeading('03','Current Professional Work')}<div class="redline-jobs">${currentJobs.map(job=>`<article><h3>${e(job.title)}</h3><p>${e(job.role)}</p><span>${e(job.date)}</span></article>`).join('')}</div></section>
