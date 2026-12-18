@@ -50,19 +50,44 @@ export function bindRoleUI(root) {
   const sheet=root.querySelector('.role-storyboard__index');
   if(sheet){
     const nav=sheet.querySelector('[role="tablist"]'),tabs=[...nav.querySelectorAll('[role="tab"]')];
-    const compact=matchMedia('(max-width:720px)');
+    const compact=matchMedia('(max-width:720px)'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    let resizeMotion;
+    function cancelResize(){resizeMotion?.cancel();resizeMotion=undefined;}
     function orientation(){nav.setAttribute('aria-orientation',compact.matches?'horizontal':'vertical');}
     orientation();
     // Orientation only changes while this route is mounted. A delegated key handler also derives it at use.
     if(typeof ResizeObserver==='function'){
-      const observer=new ResizeObserver(()=>{if(!sheet.isConnected){observer.disconnect();return;}orientation();});
-      observer.observe(nav);
+      let width=sheet.getBoundingClientRect().width;
+      const observer=new ResizeObserver(()=>{
+        if(!sheet.isConnected){cancelResize();observer.disconnect();return;}
+        const nextWidth=sheet.getBoundingClientRect().width;
+        if(width!==nextWidth){width=nextWidth;cancelResize();}
+        orientation();
+      });
+      observer.observe(sheet);
     }
     function select(tab){
+      if(tab.getAttribute('aria-selected')==='true')return;
+      const animate=!reduced.matches&&typeof sheet.animate==='function';
+      const from=animate?sheet.getBoundingClientRect().height:0;
+      cancelResize();
       for(const control of tabs){
         const selected=control===tab,panel=sheet.querySelector('#'+control.getAttribute('aria-controls'));
         control.setAttribute('aria-selected',String(selected));control.tabIndex=selected?0:-1;panel.hidden=!selected;
       }
+      if(!animate)return;
+      const to=sheet.getBoundingClientRect().height;
+      if(Math.abs(to-from)<1)return;
+      // The effect owns the temporary height; finishing/cancelling restores natural flow.
+      const motion=sheet.animate([{height:from+'px',overflow:'clip'},{height:to+'px',overflow:'clip'}],{duration:220,easing:'cubic-bezier(.2,.7,.3,1)'});
+      resizeMotion=motion;
+      const stopForReducedMotion=()=>{if(reduced.matches&&resizeMotion===motion)cancelResize();};
+      reduced.addEventListener('change',stopForReducedMotion);
+      const cleanup=()=>{
+        reduced.removeEventListener('change',stopForReducedMotion);
+        if(resizeMotion===motion)resizeMotion=undefined;
+      };
+      motion.finished.then(cleanup,cleanup);
     }
     nav.addEventListener('click',event=>{const current=event.target.closest('[role="tab"]');if(current)select(current);});
     nav.addEventListener('keydown',event=>{

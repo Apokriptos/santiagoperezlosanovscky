@@ -52,3 +52,77 @@
 .games-shell .role-storyboard .role-storyboard__case h2{text-transform:none}
 .games-shell .role-storyboard .role-storyboard__case-button.is-coming-soon{filter:none;background:#211d1a;color:#fff2de;border-color:#211d1a;box-shadow:none}
 .games-shell .role-storyboard .role-storyboard__case-button.is-coming-soon:hover{background:#3b2a22;color:#fff2de}
+
+/* Role details: soften the approved side index without changing its data or navigation. */
+.role-storyboard{
+ --sb-heading:'Barlow Condensed','Arial Narrow','Aptos Narrow',Arial,sans-serif;
+ --sb-ink:#211b19;--sb-cream:#fff9ed;--sb-red:#a42128;--sb-rule:#dac9b3;
+ gap:14px;
+}
+.role-storyboard__header{border-top:0;border-bottom:1px solid #c3ad97;padding:6px 0 13px}
+.role-storyboard__header .breadcrumb{margin-bottom:11px;letter-spacing:.035em}
+.games-shell .roles-page.detail-page .role-storyboard__mast h1.ui-page-title{
+ font:500 clamp(31px,3.7vw,54px)/1.05 'Aptos','Trebuchet MS',Arial,sans-serif;letter-spacing:.005em;text-transform:none;
+ filter:none;white-space:normal;
+}
+.games-shell .roles-page.detail-page .role-storyboard__mast h1 .ui-plate{
+ padding:7px 19px 9px;clip-path:none;background:#231c1a;color:#fff4df;border-radius:18px;text-shadow:none;
+}
+.role-storyboard__positioning{letter-spacing:.025em;margin-top:8px!important}
+.role-storyboard__badge{
+ border:1px solid #281c17;border-bottom:3px solid #a42128;border-radius:19px;
+ background:#30231d;box-shadow:0 3px 0 #201815;
+}
+.role-storyboard__intro{
+ background:#fff8edee;border:1px solid #c4ab91;border-left:3px solid #a42128;
+ border-radius:12px;padding:10px 13px;
+}
+.role-storyboard__index{
+ grid-template-columns:minmax(168px,23%) minmax(0,1fr);gap:10px;padding:10px;
+ border:2px solid #544236;border-radius:20px;background:#efe3cf;
+ box-shadow:0 4px 0 #2b1d17,0 7px 17px #39231518;
+}
+.role-storyboard__tabs{
+ gap:6px;padding:7px;align-self:start;border:1px solid #d6bda3;
+ border-radius:15px;background:#e7d6bf;
+}
+.games-shell .role-storyboard__tabs button{
+ border-radius:12px;border:1px solid #baa28b;background:#fff7e8;color:#33251e;
+ padding:7px 10px;min-height:46px;font-weight:600;
+}
+.games-shell .role-storyboard__tabs button[aria-selected=true]{
+ color:#fff8eb;background:#a42128;border-color:#87212a;
+ box-shadow:0 2px 0 #711a1e;
+}
+.games-shell .role-storyboard__tabs button:not([aria-selected=true]):hover{background:#fffcf4;border-color:#9d4b3e}
+.role-storyboard__body{
+ border:1px solid #d7c2a7;border-radius:14px;padding:3px 12px;background:var(--sb-cream);
+}
+.role-storyboard :is(.role-storyboard__frame,.role-storyboard__record){padding:11px 2px;border-color:#ddccb5;align-items:start}
+.role-storyboard__number,.role-storyboard__ref{
+ border-radius:50%;background:#f4e6d2;border-color:#d5b99c;color:#8b2329;font-weight:600;
+}
+.role-storyboard :is(.role-storyboard__frame,.role-storyboard__record) h3{
+ font:600 18px/1.14 var(--ui-font-body);letter-spacing:-.018em;
+}
+.games-shell .role-storyboard .role-storyboard__case{
+ background:#fff5e6;border:1px solid #a38368;border-radius:15px;
+ box-shadow:0 3px 0 #bda48e;padding:10px 13px;
+}
+.games-shell .role-storyboard .role-storyboard__case h2{font:600 18px/1.18 var(--ui-font-body)}
+.games-shell .role-storyboard .role-storyboard__case-button{border-radius:10px;box-shadow:none;padding-inline:12px;font-weight:600}
+.games-shell .role-storyboard :is(a,button,[role="tabpanel"]):focus-visible{outline:3px solid #a42128;outline-offset:2px}
+@media(max-width:720px){
+ .role-storyboard__index{grid-template-columns:minmax(0,1fr);padding:7px;gap:7px;border-radius:17px}
+ .role-storyboard__tabs{padding:5px;border-radius:12px;gap:5px}
+ .games-shell .role-storyboard__tabs button{justify-content:center;min-height:46px;padding:6px 5px;gap:5px;text-align:center;font-size:12px}
+ .role-storyboard__tabs button svg{width:13px;height:13px}
+ .role-storyboard__body{padding-inline:8px;border-radius:11px}
+}
+@media(max-width:560px){
+ .games-shell .roles-page.detail-page .role-storyboard__mast h1.ui-page-title{font-size:clamp(24px,7.5vw,34px);overflow-wrap:normal}
+ .games-shell .roles-page.detail-page .role-storyboard__mast h1 .ui-plate{padding:6px 11px 8px;border-radius:12px}
+ .role-storyboard__badge{border-radius:13px}
+ .role-storyboard__intro{padding:9px 10px}
+ .role-storyboard :is(.role-storyboard__frame,.role-storyboard__record) h3{font-size:17px}
+}
