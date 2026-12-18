@@ -1,0 +1,90 @@
+/* Indexed Night Press project details; no overview, shared rail or route changes. */
+.night-press .project-sections{position:relative;min-width:0;display:grid;gap:14px;align-content:start;--section-paper:#f6ecda;--section-ink:#211715;--section-red:#b2182b}
+.night-press .project-sections [hidden]{display:none!important}
+.night-press .project-section-view{min-width:0}
+.night-press .project-section-view:focus-visible,.night-press .project-section-index button:focus-visible,.night-press .contrib-card h3 button:focus-visible,.night-press .practice-study a:focus-visible{outline:2px solid #ff7180;outline-offset:3px}
+.night-press .project-section-index{position:relative;isolation:isolate;margin-bottom:2px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #f3ead573;border-radius:5px 9px 5px 5px;background:#171415f4;box-shadow:3px 3px #7b151f}
+.night-press .project-section-index::before{content:'';height:1px;position:absolute;top:17px;left:16.6667%;right:16.6667%;background:#d0bea0;pointer-events:none;z-index:-1}
+.games-shell .projects-page.detail-page .night-press .project-section-index button{appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;background:none;border:0;border-radius:0;min-height:52px;margin:0;padding:8px 3px 6px;color:#e9ddcc;font:400 12px/1.04 'Arial Narrow',Arial,sans-serif;text-transform:uppercase;letter-spacing:.065em;cursor:pointer}
+.night-press .project-section-stop{width:19px;height:19px;flex:0 0 19px;display:grid;place-items:center;background:#1a1516;border:1px solid #e9ddcc;border-radius:50%;box-sizing:border-box;color:#fff3de;font:600 8px/1 Arial,sans-serif;letter-spacing:0}
+.night-press .project-section-index [aria-selected=true] .project-section-stop{background:#bc1d2f;border:2px solid #f9e8ce;box-shadow:0 0 0 2px #44131a}
+.night-press .project-section-index [aria-selected=true] .project-section-stop-label{color:white}
+.night-press .project-section-index button:hover .project-section-stop{background:#8e1b28}
+.night-press .project-section-index button[aria-selected=true]:hover .project-section-stop{background:#bc1d2f}
+.night-press .project-section-intro{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 19px 16px;color:#fff5e5;background:linear-gradient(110deg,#1a1514f5,#261f1cd9 60%,#131114c9);border:1px solid #f2eace63;border-left:4px solid #bc1d2f;border-radius:4px 9px 4px 4px}
+.night-press .project-section-label{margin:0;color:inherit;font:600 10px/1.2 Arial,sans-serif;text-transform:uppercase;letter-spacing:.16em}
+.night-press .project-section-label span{color:#ff616d;margin-right:4px}
+.night-press .project-section-intro h2{margin:4px 0;color:#fff5e5;font:italic 500 clamp(26px,3.2vw,46px)/1.03 'Arial Narrow',Arial,sans-serif;letter-spacing:-.045em}
+.night-press .project-section-intro p:not(.project-section-label){margin:0;color:#eadccd;font:400 14px/1.4 Arial,sans-serif}
+.night-press .contrib-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:13px 0 0}
+.night-press .contrib-card{display:grid;align-content:start;grid-template-rows:minmax(100%,auto);min-width:0;background:var(--section-paper);color:var(--section-ink);border:2px solid #211715;border-radius:5px 12px 4px 4px;box-shadow:2px 3px #bd2031;position:relative}
+.night-press .contrib-card:has([aria-expanded=true]),.night-press .contrib-card.is-expanded{grid-column:1/-1;grid-template-rows:auto auto}
+.night-press .contrib-card__body{display:flex;flex-direction:column;padding:12px 14px 10px;box-shadow:inset 0 0 26px #ad754a11;min-width:0}
+.night-press .contrib-card__header,.night-press .practice-decision header{display:flex;gap:8px;align-items:center;min-width:0}
+.night-press .contrib-num{flex:none;white-space:nowrap;color:#f8f0df;background:#241a17;border-radius:3px;padding:5px;font:600 10px/1 monospace}
+.night-press .contrib-card h3,.night-press .practice-decision h3{flex:1;color:var(--section-ink);margin:0;min-width:0;font:500 clamp(17px,1.45vw,22px)/1.09 'Arial Narrow',Arial,sans-serif;letter-spacing:-.025em}
+.games-shell .projects-page.detail-page .night-press .contrib-card h3 button{appearance:none;background:none;border:0;padding:0;color:inherit;cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;font:inherit;text-align:left}
+.night-press .contrib-card h3 button::after{content:'';position:absolute;inset:0}
+.night-press .contrib-card:has([aria-expanded=true]) h3 button::after{display:none}
+.night-press .contrib-card:has(button:hover){border-color:#901a29}
+.night-press .contrib-toggle-icon{flex:none;display:grid;place-items:center;width:24px;height:24px;border:1px solid #ad6f70;border-radius:50%;color:#9f1222;font:600 17px/1 Arial,sans-serif}
+.night-press .contrib-toggle-icon::before{content:'+'}
+.night-press [aria-expanded=true] .contrib-toggle-icon::before{content:'−'}
+.night-press .contrib-card p{margin:8px 0 9px;color:#30251e;font:400 13.5px/1.38 Arial,sans-serif}
+.night-press .contrib-card ul{display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;padding:8px 0 0;margin:auto 0 0;border-top:1px solid #6351444a}
+.night-press .contrib-card li{color:#543328;font:600 11px/1.3 Arial,sans-serif}
+.night-press .contrib-card li::before{content:'';display:inline-block;vertical-align:.15em;height:4px;width:4px;margin-right:6px;transform:rotate(45deg);background:#a91424}
+.night-press .contrib-card__detail{padding:14px;border-top:1px solid #6351444a;background:#efe3cf;border-radius:0 0 3px 3px}
+.night-press .contrib-card__detail.has-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(40%,355px));gap:16px;align-items:start}
+.night-press .contrib-card__detail .contrib-card__text p:first-child{margin-top:0}
+.night-press .project-section-figure{min-width:0;margin:0;color:inherit}
+.night-press .project-section-figure img{width:100%;display:block;aspect-ratio:16 / 9;object-fit:cover;border:1px solid #76564d;border-radius:4px}
+.night-press .project-section-figure figcaption{margin:4px 0 0;font:400 11px/1.3 Arial,sans-serif;color:inherit}
+.night-press .practice-intro>div{min-width:0}
+.night-press .practice-intro .project-section-figure{flex:0 1 200px;color:#eadccd}
+.night-press .practice-decisions{display:grid;gap:10px;margin:12px 0}
+.night-press .practice-decision{border:2px solid #211715;border-radius:5px 12px 5px 5px;background:var(--section-paper);color:var(--section-ink);box-shadow:2px 3px #bd2031;padding:10px 12px}
+.night-press .practice-decision dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 0}
+.night-press .practice-decision dl>div+div{border-left:1px solid #7a605c59;padding-left:12px}
+.night-press .practice-decision dt{color:#8b1b29;font:600 10px/1.2 Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em}
+.night-press .practice-decision dd{margin:3px 0 0;color:#372822;font:400 13px/1.35 Arial,sans-serif}
+.night-press .practice-decision dd p{margin:0}
+.night-press .practice-study,.night-press .project-section-empty{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:9px 13px;background:#191515ed;color:#f8efdf;border:1px solid #f2ead071;border-radius:5px 11px 5px 5px}
+.night-press .practice-study p:last-child{margin:4px 0 0;font:500 13px/1.25 Arial,sans-serif}
+.night-press .practice-study a{display:inline-flex;min-height:36px;align-items:center;gap:6px;padding:6px 10px;background:#f6ecda;color:#231815;border:1px solid #f8dec5;border-radius:3px 7px 3px 3px;font:600 11px/1.1 Arial,sans-serif;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.night-press .practice-study a:hover{background:#971c2b;color:white}
+@media(max-width:1100px){.night-press .contrib-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ .night-press .project-sections{gap:10px}.games-shell .projects-page.detail-page .night-press .project-section-index button{font-size:10px;letter-spacing:.025em}
+ .night-press .contrib-cards,.night-press .contrib-card__detail.has-image,.night-press .practice-decision dl{grid-template-columns:1fr;gap:8px}
+ .night-press .project-section-intro{padding:11px;align-items:start;flex-direction:column;gap:8px}
+ .night-press .practice-intro .project-section-figure{flex:auto;width:100%;max-width:250px}
+ .night-press .practice-decision dl>div+div{border-left:0;border-top:1px solid #7a605c59;padding:7px 0 0}
+ .night-press .practice-study{flex-wrap:wrap}
+}
+@media(forced-colors:active){.night-press .project-section-index [aria-selected=true] .project-section-stop{background:Highlight;color:HighlightText}}
+/* Practice: stacked editorial notes, alongside one contextual image. */
+.night-press .practice-body{display:grid;gap:12px;margin-top:12px}
+.night-press .practice-body.has-context{grid-template-columns:minmax(0,1.44fr) minmax(0,1fr)}
+.night-press .practice-body > :is(.practice-decisions,.project-section-empty){margin:0}
+.night-press .practice-context{display:flex;min-width:0;flex-direction:column;border:2px solid #75493f;border-radius:5px 12px 5px 5px;background:#211819;color:#f6ecda;box-shadow:2px 3px #9e1c2e;overflow:hidden}
+.night-press .practice-context h3{margin:0;background:#121011;color:#f8edda;padding:8px 13px;border-bottom:1px solid #a46d5b;font:italic 500 18px/1.12 'Arial Narrow',Arial,sans-serif}
+.night-press .practice-context figure{flex:1;display:flex;min-height:0;flex-direction:column;padding:6px}
+.night-press .practice-context img{min-height:135px;flex:1;object-fit:cover;aspect-ratio:16 / 9}
+.night-press .practice-context figcaption{padding:3px 4px 2px}
+.night-press .practice-decision{overflow:hidden;padding:0}
+.night-press .practice-decision header{padding:8px 11px;border-bottom:1px solid #b5917a;background:#ead7bc}
+.night-press .practice-decision dl{margin:0;padding:10px 12px}
+.night-press .contrib-card.is-active{grid-column:1/-1;grid-template-rows:auto auto}
+@media(max-width:760px){.night-press .practice-body.has-context{grid-template-columns:1fr}}
+
+/* Anchor the index at the bottom of the desktop section when content is short.
+   Taller content and expanded modules keep natural page scrolling. */
+@media(min-width:1101px){
+ .games-shell .projects-page.detail-page .night-press:has(.project-sections){display:flex;flex-direction:column}
+ .night-press .project-sections{flex:1 0 auto;display:flex;flex-direction:column}
+ .night-press .project-section-index{margin-top:auto}
+}
+@media(min-width:1101px){
+ .night-press .practice-context img{max-height:32dvh}
+}
