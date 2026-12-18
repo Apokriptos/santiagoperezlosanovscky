@@ -37,8 +37,7 @@ with pdfplumber.open(source) as pdf:
 
 html = '''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Santiago Pérez Losanovscky — Technical Game Designer CV</title>
-<style>*{box-sizing:border-box}body{margin:0;padding:16px;background:#e5e1d9;color:#171717;font:14px/1.5 Arial,sans-serif}main{max-width:900px;margin:auto}.document-page{margin:0 0 16px;background:#fff;box-shadow:0 2px 10px #0002}.document-page svg{display:block;width:100%;height:auto}text{user-select:text;cursor:text}text::selection{fill:transparent;background:#db262650}nav{max-width:900px;margin:0 auto 14px}a{color:#222;text-underline-offset:3px}a:focus-visible{outline:3px solid #bf1118;outline-offset:3px}@media(max-width:450px){body{padding:8px}}@media print{body{padding:0;background:#fff}nav{display:none}.document-page{margin:0;box-shadow:none;break-after:page}}</style>
-<nav aria-label="CV document"><a href="cv-technical-game-designer.pdf" target="_blank" rel="noopener noreferrer">Open original PDF</a></nav>
+<style>*{box-sizing:border-box}body{margin:0;padding:16px;background:#e5e1d9;color:#171717;font:14px/1.5 Arial,sans-serif}main{max-width:900px;margin:auto}.document-page{margin:0 0 16px;background:#fff;box-shadow:0 2px 10px #0002}.document-page svg{display:block;width:100%;height:auto}text{user-select:text;cursor:text}text::selection{fill:transparent;background:#db262650}@media(max-width:450px){body{padding:8px}}@media print{body{padding:0;background:#fff}.document-page{margin:0;box-shadow:none;break-after:page}}</style>
 '''+f'<main data-source-sha256="{digest}" data-page-count="{count}">'+''.join(pages)+'</main></html>\n'
 destination.write_text(html, encoding='utf-8')
 assert source.read_bytes() == before, 'Supplied PDF must remain unchanged'
