@@ -418,3 +418,31 @@
 .night-press .night-press__image-dialog h2{font:400 24px/1.1 'Barlow Condensed','Arial Narrow',Arial,sans-serif;margin:0;color:#fff0d4}
 .night-press .night-press__image-dialog img{display:block;width:100%;height:min(78dvh,56vw);min-height:0;object-fit:contain;background:#150d0b}
 @media(max-width:650px){.night-press .night-press__maximize{min-height:44px}.night-press .night-press__image-dialog img{height:min(78dvh,72vw)}}
+
+/* Night Press desktop: one content-driven row, no fixed card heights. */
+@media(min-width:1001px){
+ .night-press .project-grid>:is(.project-description,.project-gallery,.build-panel){align-self:stretch}
+ .night-press .project-grid>:is(.project-description,.project-gallery,.build-panel)>.ui-surface__edge,
+ .night-press .project-grid>:is(.project-description,.project-gallery,.build-panel)>.ui-surface__edge>.ui-surface__body{height:100%;min-height:0}
+ .night-press .project-grid>.project-gallery>.ui-surface__edge>.ui-surface__body{display:flex;flex-direction:column}
+ .night-press .project-gallery .night-press__gallery-bar{flex:none}
+ .night-press .project-gallery .project-media-panel__gallery{
+  flex:1 1 auto;min-width:0;min-height:0;grid-template-rows:minmax(122px,1fr) auto auto;align-content:stretch;align-items:stretch
+ }
+ .night-press .project-gallery .project-media-panel__gallery>.ui-project-media-frame{
+  display:grid;grid-template-rows:minmax(0,1fr);min-height:0;height:auto;align-self:stretch
+ }
+ .night-press .project-gallery .ui-project-media-frame>.ui-surface__edge,
+ .night-press .project-gallery .ui-project-media-frame>.ui-surface__edge>.ui-surface__body,
+ .night-press .project-gallery .ui-project-media-frame .ui-media-frame__viewport{
+  width:100%;height:100%;min-height:0;aspect-ratio:auto
+ }
+ .night-press .project-gallery .selected-image,.night-press .project-gallery .selected-image .media{height:100%;min-height:0;aspect-ratio:auto}
+ .night-press .project-gallery .selected-image{position:relative}
+ .night-press .project-gallery .selected-image img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+ .night-press .project-gallery .project-media-panel__gallery>.ui-media-frame__controls{position:absolute;inset:0}
+ .night-press .project-gallery .project-media-panel__gallery>.ui-index{margin:0}
+ .night-press .build-panel .project-detail-panel__footer{margin-top:auto}
+ .night-press .project-description .project-detail-panel__body{display:flex;flex:1 1 auto;flex-direction:column}
+ .night-press .project-description .project-case-actions{margin-top:auto;padding-top:8px}
+}
