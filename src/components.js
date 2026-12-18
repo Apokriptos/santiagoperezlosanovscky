@@ -48,23 +48,6 @@ export function caseCarousel(items, render) {
 }
 let caseObserver;
 export function bindComponents(root) {
-  root.querySelectorAll('[data-project-image-maximize]').forEach(button=>{
-    const gallery=button.closest('.project-gallery'),dialog=gallery?.querySelector('#'+button.getAttribute('aria-controls'));
-    if(!dialog)return;
-    const image=dialog.querySelector('img');
-    button.addEventListener('click',()=>{
-      const selected=gallery.querySelector('.selected-image img');
-      if(!selected?.src || dialog.open)return;
-      image.src=selected.currentSrc||selected.src;
-      image.alt=selected.alt;
-      dialog.showModal();
-    });
-    dialog.addEventListener('close',()=>{
-      image.removeAttribute('src');
-      if(button.isConnected)button.focus({preventScroll:true});
-    });
-  });
-
   caseObserver?.disconnect();
   root.querySelectorAll('.case-carousel').forEach(node => {
     const track=node.querySelector('.case-track'), cards=[...track.querySelectorAll('.case-index-card')];
@@ -135,11 +118,42 @@ export function bindComponents(root) {
   root.querySelectorAll('[data-project-gallery]').forEach(node=>{
     const items=JSON.parse(node.dataset.items), buttons=[...node.querySelectorAll('[data-gallery-index]')];let current=0;
     const rail=node.querySelector('.gallery-thumbnails');
+    const opener=node.closest('.project-gallery')?.querySelector('[data-project-image-maximize]');
+    const dialog=opener?.getAttribute('aria-controls')&&node.closest('.project-gallery').querySelector('#'+opener.getAttribute('aria-controls'));
+    const modalImage=dialog?.querySelector('img'),modalCount=dialog?.querySelector('[data-dialog-image-count]');
+    function renderDialogImage(){
+      const item=items[current];
+      modalImage.src=assetUrl(item.src);
+      modalImage.alt=item.alt||'Project image';
+      if(modalCount)modalCount.textContent=`${current+1} / ${items.length}`;
+    }
+    if(dialog&&modalImage){
+      opener.addEventListener('click',()=>{
+        if(!items[current]?.src||dialog.open)return;
+        renderDialogImage();
+        dialog.showModal();
+      });
+      dialog.addEventListener('click',event=>{
+        const control=event.target.closest('[data-dialog-image-direction]');
+        if(control&&dialog.open)select(current+Number(control.dataset.dialogImageDirection));
+      });
+      dialog.addEventListener('keydown',event=>{
+        if(items.length<2||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||!['ArrowLeft','ArrowRight'].includes(event.key))return;
+        event.preventDefault();
+        select(current+(event.key==='ArrowLeft'?-1:1));
+      });
+      dialog.addEventListener('close',()=>{
+        if(dialog.open)return;
+        modalImage.removeAttribute('src');
+        if(opener.isConnected)opener.focus({preventScroll:true});
+      });
+    }
     function select(index,focus=false) {
       if(!items.length)return;
       current=(index+items.length)%items.length;
       const image=node.querySelector('.selected-image img');
       if(image){image.src=assetUrl(items[current].src);image.alt=items[current].alt || 'Project image';}
+      if(dialog?.open&&modalImage)renderDialogImage();
       const count=node.querySelector('.gallery-count');if(count)count.textContent=`${current+1} / ${items.length}`;
       const caption=items[current].caption || items[current].alt || `Image ${current+1}`;
       const announcement=node.querySelector('.gallery-announcement');if(announcement)announcement.textContent=caption;
