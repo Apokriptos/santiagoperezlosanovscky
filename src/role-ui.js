@@ -8,17 +8,20 @@ export function roleCard(role) {
   return surface(`<span class="role-card__icon" style="--role-accent:${accent}" aria-hidden="true">${glyph}</span><div class="role-card__content">${headerPlate(role.title,{level:3,className:'role-card__header'})}<p class="role-card__description">${e(role.subtitle)}</p>${button('View role',{href:'#games/roles/'+role.id,arrowHousing:true,className:'role-card__cta',attributes:{'aria-label':'View '+role.title+' role'}})}</div>`,{tag:'article',accent:true,className:'role-card'});
 }
 
-// Inked Storyboard: real approach and experience records, no empty evidence panel.
+// Redline Index: two accessible views of the existing role data.
 export function roleStoryboard(role,study,{comingSoon=false}={}) {
   const title=role.detailTitle||role.title, number=i=>String(i+1).padStart(2,'0');
-  const header=`<header class="role-storyboard__header"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="#games">Games</a><span aria-hidden="true">/</span><a href="#games/roles">Roles</a><span aria-hidden="true">/</span><span aria-current="page">${e(title)}</span></nav><div class="role-storyboard__mast"><div><h1>${e(title)}</h1><p class="role-storyboard__positioning">${e(role.positioning||role.subtitle||'')}</p></div><span class="role-storyboard__stamp" aria-hidden="true">Design<br>field<br>notes</span></div></header>`;
-  const intro=`<div class="role-storyboard__intro"><h2>Role <span aria-hidden="true">//</span></h2><p>${e(role.summary||role.subtitle||'')}</p></div>`;
+  const header=`<header class="role-storyboard__header"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="#games">Games</a><span aria-hidden="true">/</span><a href="#games/roles">Roles</a><span aria-hidden="true">/</span><span aria-current="page">${e(title)}</span></nav><div class="role-storyboard__mast"><div><h1>${e(title)}</h1><p class="role-storyboard__positioning">${e(role.positioning||role.subtitle||'')}</p></div><span class="role-storyboard__badge" aria-hidden="true">${iconAssets[role.id]?.includes('/roles/')?roleIcon(role.id):''}</span></div></header>`;
+  const intro=`<div class="role-storyboard__intro"><p>${e(role.summary||role.subtitle||'')}</p></div>`;
   const approach=role.approach||[], experience=role.experience||[];
   const frames=approach.map((item,i)=>`<li class="role-storyboard__frame"><span class="role-storyboard__number" aria-hidden="true">${number(i)}</span>${typeof item==='string'?`<p>${e(item)}</p>`:`<h3>${e(item.title)}</h3>${item.body?`<p>${e(item.body)}</p>`:''}`}</li>`).join('');
   const records=experience.map((item,i)=>`<li class="role-storyboard__record"><span class="role-storyboard__ref" aria-hidden="true">${number(i)}</span><div><h3>${e(item.title)}</h3>${item.body?`<p>${e(item.body)}</p>`:''}${item.projectId?`<a class="role-project-link" href="#games/projects/${e(item.projectId)}">View project ${icon('external-link')}</a>`:''}</div></li>`).join('');
   const configuredPractice=(role.practiceMedia||[]).some(item=>item?.src);
-  const feature=`<section class="role-storyboard__case role-case-study-card"><div><p class="role-storyboard__case-label">Featured case study</p><h2>${e(study?.title||'Featured case study forthcoming')}</h2></div>${study?button('View case study',{href:'#games/case-studies/'+study.id,className:'role-storyboard__case-button',attributes:{'aria-label':(comingSoon?'Case study preview: ':'View case study: ')+study.title}}):button('Coming soon',{disabled:true,className:'role-storyboard__case-button'})}</section>`;
-  return `<article class="role-storyboard">${header}${intro}<section class="role-storyboard__section role-storyboard__method"><h2>How I work</h2>${role.approachIntro?`<p class="role-storyboard__approach-intro">${e(role.approachIntro)}</p>`:''}${frames?`<ol class="role-storyboard__frames">${frames}</ol>`:'<p class="role-storyboard__pending">Approach forthcoming.</p>'}</section><section class="role-storyboard__section role-storyboard__experience"><h2>Where I’ve applied it</h2>${records?`<ol class="role-storyboard__records">${records}</ol>`:'<p class="role-storyboard__pending">Selected experience forthcoming.</p>'}</section>${configuredPractice?rolePractice(role.practiceMedia):''}${feature}</article>`;
+  const feature=`<section class="role-storyboard__case role-case-study-card"><div><p class="role-storyboard__case-label">Featured case study</p><h2>${e(study?.title||'Featured case study forthcoming')}</h2></div>${study?button(comingSoon?'Coming soon · Preview':'View case study',{href:'#games/case-studies/'+study.id,className:'role-storyboard__case-button',attributes:{'aria-label':(comingSoon?'Case study preview: ':'View case study: ')+study.title}}):button('Coming soon',{disabled:true,className:'role-storyboard__case-button'})}</section>`;
+  const tabs=`<div class="role-storyboard__tabs" role="tablist" aria-label="Role details"><button type="button" role="tab" id="role-method-tab" aria-selected="true" aria-controls="role-method-panel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14M3 3l10 10M3 13 13 3"/></svg> How I work</button><button type="button" role="tab" id="role-experience-tab" aria-selected="false" aria-controls="role-experience-panel" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v12H2zM2 8h12M8 2v12"/></svg> Where I’ve applied it</button></div>`;
+  const methods=`<section class="role-storyboard__section role-storyboard__method" id="role-method-panel" role="tabpanel" aria-labelledby="role-method-tab" tabindex="0">${role.approachIntro?`<p class="role-storyboard__approach-intro">${e(role.approachIntro)}</p>`:''}${frames?`<ol class="role-storyboard__frames">${frames}</ol>`:'<p class="role-storyboard__pending">Approach forthcoming.</p>'}</section>`;
+  const applied=`<section class="role-storyboard__section role-storyboard__experience" id="role-experience-panel" role="tabpanel" aria-labelledby="role-experience-tab" tabindex="0" hidden>${records?`<ol class="role-storyboard__records">${records}</ol>`:'<p class="role-storyboard__pending">Selected experience forthcoming.</p>'}</section>`;
+  return `<article class="role-storyboard">${header}${intro}<div class="role-storyboard__index">${tabs}<div class="role-storyboard__body">${methods}${applied}</div></div>${configuredPractice?rolePractice(role.practiceMedia):''}${feature}</article>`;
 }
 
 export function roleDetailPanel(title,content,{className=''}={}) {
@@ -44,6 +47,32 @@ export function roleCaseStudyCard(study) {
 }
 
 export function bindRoleUI(root) {
+  const sheet=root.querySelector('.role-storyboard__index');
+  if(sheet){
+    const nav=sheet.querySelector('[role="tablist"]'),tabs=[...nav.querySelectorAll('[role="tab"]')];
+    const compact=matchMedia('(max-width:720px)');
+    function orientation(){nav.setAttribute('aria-orientation',compact.matches?'horizontal':'vertical');}
+    orientation();
+    // Orientation only changes while this route is mounted. A delegated key handler also derives it at use.
+    if(typeof ResizeObserver==='function'){
+      const observer=new ResizeObserver(()=>{if(!sheet.isConnected){observer.disconnect();return;}orientation();});
+      observer.observe(nav);
+    }
+    function select(tab){
+      for(const control of tabs){
+        const selected=control===tab,panel=sheet.querySelector('#'+control.getAttribute('aria-controls'));
+        control.setAttribute('aria-selected',String(selected));control.tabIndex=selected?0:-1;panel.hidden=!selected;
+      }
+    }
+    nav.addEventListener('click',event=>{const current=event.target.closest('[role="tab"]');if(current)select(current);});
+    nav.addEventListener('keydown',event=>{
+      const i=tabs.indexOf(event.target);if(i<0||event.altKey||event.ctrlKey||event.metaKey)return;
+      const horizontal=compact.matches,prev=horizontal?'ArrowLeft':'ArrowUp',next=horizontal?'ArrowRight':'ArrowDown';
+      if(![prev,next,'Home','End'].includes(event.key))return;
+      event.preventDefault();const target=tabs[event.key==='Home'?0:event.key==='End'?tabs.length-1:(i+(event.key===prev?tabs.length-1:1))%tabs.length];select(target);target.focus();
+    });
+  }
+
   const opener=root.querySelector('[data-role-overview]'),dialog=root.querySelector('#roles-overview-dialog');
   if(opener&&dialog){
     const slot=dialog.querySelector('.roles-overview-player'),initialMarkup=slot.innerHTML;
