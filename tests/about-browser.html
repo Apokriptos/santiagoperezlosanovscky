@@ -1,14 +1,13 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>About viewport checks</title><style>body{font:13px monospace}pre{white-space:pre-wrap}iframe{display:block;border:0}</style><pre id="report">Running…</pre><iframe title="About verification"></iframe><script type="module">
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Retired About route and CV checks</title><pre id="report">Running…</pre><iframe title="CV verification" style="display:block;border:0"></iframe><script type="module">
 const frame=document.querySelector('iframe'),report=document.querySelector('#report'),results=[];
+const load=async(width,hash)=>{await new Promise(r=>{frame.onload=r;frame.src='/santiagoperezlosanovscky/?cv-test='+width+'-'+hash.slice(1)+hash;});return frame.contentDocument;};
 try{
- for(const [width,height] of [[1280,720],[1486,825],[768,1024],[390,844],[320,720]]){
-  frame.width=width;frame.height=height;await new Promise(r=>{frame.onload=r;frame.src='/santiagoperezlosanovscky/?about-test='+width+'#games/about';});
-  await new Promise(r=>setTimeout(r,300)); const d=frame.contentDocument,main=d.querySelector('main'),page=d.querySelector('.about-page'),portrait=d.querySelector('.about-photo img');
-  await d.fonts.ready;if(portrait)await portrait.decode();
-  if(!page||(portrait?(!portrait.naturalWidth||!portrait.alt):!page.querySelector(".about-portrait-pending"))||!page.querySelector('.about-biography')||!page.querySelector('.about-metadata'))throw Error('Missing retained About content at '+width);
-  if(page.querySelector('[data-trajectory],.about-skill-chips')||/\bTRAJECTORY\b|\bSKILLS\b/.test(page.innerText))throw Error('Obsolete About section at '+width);
-  if(d.documentElement.scrollWidth>width||main.scrollWidth>main.clientWidth)throw Error('Horizontal overflow at '+width);
-  if(width>1000&&main.scrollHeight>main.clientHeight)throw Error('Desktop vertical overflow at '+width);
+ for(const [width,height] of [[1486,825],[390,844]]){
+  frame.width=width;frame.height=height;
+  const landing=await load(width,'#games');
+  if(landing.querySelector('a[href="#games/about"]')||landing.querySelectorAll('.redline-sheet a[href="#games/cv"]').length!==1)throw Error('Landing/navigation links at '+width);
+  const d=await load(width,'#games/about');
+  if(d.location.hash!=='#games/cv'||!d.querySelector('iframe.cv-document')||d.querySelector('.cv-profile a:not([download])')||!d.querySelector('.cv-profile a[download]'))throw Error('CV redirect, preview, or download at '+width);
   results.push(width+'×'+height+' PASS');
  }
  report.textContent=results.join('\n'); report.dataset.status='pass';

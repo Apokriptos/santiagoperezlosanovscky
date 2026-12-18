@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><title>Global polish viewport checks</title><style>body{font:13px monospace}pre{white-space:pre-wrap}iframe{display:block;border:0}</style><pre id="report">Running…</pre><iframe title="Global fit verification"></iframe><script type="module">
 import {Projects,Roles,CaseStudies} from '../src/data.js';
 const frame=document.querySelector('iframe'),report=document.querySelector('#report'),results=[];
-let routes=['#games','#games/projects',...Projects.map(p=>'#games/projects/'+p.id),'#games/roles',...Roles.map(r=>'#games/roles/'+r.id),'#games/case-studies',...CaseStudies.flatMap(c=>['#games/case-studies/'+c.id,...c.steps.map(s=>'#games/case-studies/'+c.id+'/'+s.id)]),'#games/about','#games/cv','#games/contact'];
-const quick=new URLSearchParams(location.search).has('quick');if(quick)routes=['#games','#games/projects','#games/roles','#games/about'];
+let routes=['#games','#games/projects',...Projects.map(p=>'#games/projects/'+p.id),'#games/roles',...Roles.map(r=>'#games/roles/'+r.id),'#games/case-studies',...CaseStudies.flatMap(c=>['#games/case-studies/'+c.id,...c.steps.map(s=>'#games/case-studies/'+c.id+'/'+s.id)]),'#games/cv','#games/contact'];
+const quick=new URLSearchParams(location.search).has('quick');if(quick)routes=['#games','#games/projects','#games/roles','#games/cv'];
 const tick=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));let seq=0;
 try{
  for(const [width,height] of (quick?[[1280,720],[1440,900],[1600,900]]:[[1280,720],[1366,768],[1440,900],[1600,900],[1920,1080],[2560,1440]])){

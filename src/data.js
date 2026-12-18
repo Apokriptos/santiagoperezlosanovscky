@@ -31,7 +31,7 @@ export const config = {
 };
 export const navigation = [
   ['', 'OVERVIEW'], ['projects', 'PROJECTS'], ['roles', 'ROLES'],
-  ['case-studies', 'CASE STUDIES'], ['about', 'ABOUT ME'], ['cv', 'CV'], ['contact', 'CONTACT'],
+  ['case-studies', 'CASE STUDIES'], ['cv', 'CV'], ['contact', 'CONTACT'],
 ].map(([id, title]) => ({ id, title, href: '#games' + (id ? '/' + id : '') }));
 const placeholder = label => ({ src: null, alt: label, caption: 'Evidence and caption forthcoming.' });
 export const Roles = [

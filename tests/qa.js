@@ -57,7 +57,7 @@ function desktopFrame(label) {
   if(gallery)assert(gallery.getBoundingClientRect().top>=video.getBoundingClientRect().bottom-1,'Project rows overlap');
   desktopMeasurements.push({route:label,result:'PASS',columns:geometry(),clientHeight:main.clientHeight,scrollHeight:main.scrollHeight,overflowY:getComputedStyle(main).overflowY});
 }
-const routes=['#games','#games/projects','#games/roles','#games/case-studies','#games/about','#games/cv','#games/contact',...Projects.map(p=>`#games/projects/${p.id}`),...Roles.map(r=>`#games/roles/${r.id}`),...CaseStudies.flatMap(c=>[`#games/case-studies/${c.id}`,...c.steps.map(s=>`#games/case-studies/${c.id}/${s.id}`)])];
+const routes=['#games','#games/projects','#games/roles','#games/case-studies','#games/cv','#games/contact',...Projects.map(p=>`#games/projects/${p.id}`),...Roles.map(r=>`#games/roles/${r.id}`),...CaseStudies.flatMap(c=>[`#games/case-studies/${c.id}`,...c.steps.map(s=>`#games/case-studies/${c.id}/${s.id}`)])];
 try {
   await load('#games');
   assert(!doc().querySelector('.right-rail'),'Overview must not have a contextual rail');
@@ -75,7 +75,7 @@ try {
   const projectLinks=[...doc().querySelectorAll('.redline-projects > a')];
   assert(projectLinks.length===Projects.length,'All projects from data');
   Projects.forEach(project=>assert(projectLinks.some(a=>a.getAttribute('href')===`#games/projects/${project.id}`),'Project destination '+project.id));
-  for(const family of ['roles','projects','about','cv','contact'])assert(doc().querySelector('.redline-sheet a[href="#games/'+family+'"]'),'Overview '+family+' link');
+  for(const family of ['roles','projects','cv','contact'])assert(doc().querySelector('.redline-sheet a[href="#games/'+family+'"]'),'Overview '+family+' link');
   projectLinks[1].click();await pause();assert(doc().querySelector('h1').textContent===Projects[1].title,'Overview project route');
   await load('#games');
   doc().querySelector('.redline-disciplines > a').click();await pause();
@@ -119,8 +119,8 @@ try {
   results.push({test:'All desktop routes at 1434 × 913',routes:routes.length,withRail:[251,1049,134],withoutRail:[251,1183],overflow:false});
   results.push({test:'Every Case Studies index, cover, and step fits one canonical viewport with no vertical scroll; step rail remains visible',passed:true,measurements:caseMeasurements});
   results.push({test:'Global desktop fit for every required Games page family and configured detail route',passed:true,measurements:desktopMeasurements});
-  await load('#games/about',1434,913,'tests/stress.html?about=populated');desktopFrame('Populated About fixture');
-  assert(!doc().querySelector('.trajectory-track,.about-skill-chips'),'About hides career and skills even with populated data');
+  await load('#games/about');
+  assert(doc().defaultView.location.hash==='#games/cv' && doc().querySelector('.cv-document'),'Legacy About redirects to the CV viewer');
   await load('#games/case-studies');
   assert(doc().querySelectorAll('.case-index-card').length===CaseStudies.length,'Overview case cards from data');
   assert(doc().querySelector('.case-carousel-controls').hidden,'No redundant controls when current cases fit');
