@@ -1,4 +1,3 @@
-import { bindAboutUI } from './about-ui.js';
 import { applyCaseAvailability } from './case-availability.js';
 import { bindRoleUI } from './role-ui.js';
 import { bindProjectSelector } from './project-ui.js';
@@ -28,7 +27,6 @@ function render() {
     document.querySelector('.games-shell').classList.toggle('debug',new URLSearchParams(location.search).has('debug'));
     bindComponents(app);
     bindRoleUI(app);
-    bindAboutUI(app);
     applyCaseAvailability(app);
   }
   // Always release selection media/listeners, including when exiting Games.
