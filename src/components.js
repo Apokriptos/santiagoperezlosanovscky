@@ -48,6 +48,17 @@ export function caseCarousel(items, render) {
 }
 let caseObserver;
 export function bindComponents(root) {
+  root.querySelectorAll('[data-project-video-expand]').forEach(button=>{
+    const stage=root.querySelector('#'+button.getAttribute('aria-controls'));
+    if(!stage)return;
+    button.addEventListener('click',()=>{
+      const expanded=button.getAttribute('aria-expanded')!=='true';
+      button.setAttribute('aria-expanded',String(expanded));
+      button.textContent=expanded?'Collapse video':'Expand video';
+      stage.classList.toggle('is-expanded',expanded);
+    });
+  });
+
   caseObserver?.disconnect();
   root.querySelectorAll('.case-carousel').forEach(node => {
     const track=node.querySelector('.case-track'), cards=[...track.querySelectorAll('.case-index-card')];
