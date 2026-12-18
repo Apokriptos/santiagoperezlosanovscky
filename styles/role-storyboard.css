@@ -87,7 +87,7 @@
  color:#fff8eb;background:#a42128;border-color:#87212a;
  box-shadow:0 2px 0 #711a1e;
 }
-.games-shell .role-storyboard .role-storyboard__tabs button[aria-selected=false]:is(:hover,:focus-visible){background:var(--ui-black);color:#fff;border-color:var(--ui-black)}
+.games-shell .role-storyboard .role-storyboard__tabs button[aria-selected=false]:hover{background:#000;color:#fff;border-color:#000}
 .role-storyboard__body{
  border:1px solid #d7c2a7;border-radius:14px;padding:3px 12px;background:var(--sb-cream);
 }
