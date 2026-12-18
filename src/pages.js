@@ -3,6 +3,7 @@ import { aboutComposition } from './about-ui.js';
 import { caseStudyStep } from './case-ui.js';
 import { roleCard, roleStoryboard, roleOverviewDialog } from './role-ui.js';
 import { projectSelector, projectDetailPanel } from './project-ui.js';
+import { projectSections } from './project-sections.js';
 import { pageTitle, sectionTitle, surface, button, headerPlate, carouselArrow, indexTabs, mediaFrame } from './ui.js';
 import { icon, roleIcon, iconAssets } from './ui-icons.js';
 import { config, Projects, Roles, CaseStudies } from './data.js';
@@ -41,13 +42,15 @@ function projects(project) {
   const maximize=project.gallery.length?`<button type="button" class="night-press__maximize" data-project-image-maximize aria-haspopup="dialog" aria-controls="project-image-dialog">${icon('external-link')} Maximize image</button>`:'';
   const imageDialog=maximize?`<dialog class="night-press__image-dialog" id="project-image-dialog" aria-labelledby="project-image-dialog-title"><div class="night-press__dialog-bar"><h2 id="project-image-dialog-title">Project image</h2><form method="dialog"><button type="submit" autofocus>Close image</button></form></div><img alt="">${project.gallery.length>1?`<div class="night-press__dialog-nav" role="group" aria-label="Image navigation"><button type="button" data-dialog-image-direction="-1" aria-label="Previous image"><span aria-hidden="true">←</span></button><span class="night-press__dialog-count" data-dialog-image-count role="status" aria-atomic="true"></span><button type="button" data-dialog-image-direction="1" aria-label="Next image"><span aria-hidden="true">→</span></button></div>`:''}</dialog>`:'';
   const galleryPanel=surface(`<div class="night-press__gallery-bar">${galleryHeading}${maximize}</div>${projectGallery(project.gallery)}${imageDialog}`,{accent:true,dark:true,className:'project-gallery'});
-  return `<div class="night-press">${poster?`<div class="night-press__backdrop" aria-hidden="true"><img src="${e(assetUrl(poster))}" alt="" decoding="async"></div>`:''}
-    ${projectHeader(project.title,true)}<div class="project-grid">
+  const showcase=`<div class="project-grid">
     ${videoPanel}
     ${projectDetailPanel('The Game',prose+caseActions,{className:'project-description'})}
     ${galleryPanel}
     ${projectDetailPanel('Playable Build',build,{className:'build-panel',footer:note})}
-  </div></div>`;
+  </div>`;
+  return `<div class="night-press">${poster?`<div class="night-press__backdrop" aria-hidden="true"><img src="${e(assetUrl(poster))}" alt="" decoding="async"></div>`:''}
+    ${projectHeader(project.title,true)}${projectSections(project,showcase,related,()=>!config.caseStudies?.comingSoon)}
+  </div>`;
 }
 
 function roles(role) {

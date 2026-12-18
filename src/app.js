@@ -1,14 +1,17 @@
 import { applyCaseAvailability } from './case-availability.js';
 import { bindRoleUI } from './role-ui.js';
 import { bindProjectSelector } from './project-ui.js';
+import { bindProjectSections } from './project-section-ui.js';
 import { config, navigation, Projects, Roles, CaseStudies } from './data.js';
 import { resolveRoute } from './router.js';
 import { gamesShell } from './shell.js';
 import { escape as e, bindComponents } from './components.js';
-import { renderPage } from './pages.js';
+import { renderPage } from './pages.js?v=project-sections-1';
 const app=document.querySelector('#app');
-let initial=true;
+let initial=true,disposeProjectSections=()=>{};
 function render() {
+  disposeProjectSections();
+  disposeProjectSections=()=>{};
   document.querySelectorAll('video').forEach(v=>{v.pause();if(v.closest('.roles-overview-player')){v.removeAttribute('src');v.load();}});
   const r=resolveRoute(location.hash);
   if (r.redirect) history.replaceState(history.state, '', r.redirect);
@@ -28,6 +31,7 @@ function render() {
     document.querySelector('.games-shell').classList.toggle('debug',new URLSearchParams(location.search).has('debug'));
     bindComponents(app);
     bindRoleUI(app);
+    disposeProjectSections=bindProjectSections(app);
     applyCaseAvailability(app);
   }
   // Always release selection media/listeners, including when exiting Games.
