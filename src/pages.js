@@ -86,8 +86,8 @@ function cv() {
       <div class="document-toolbar"><span>CURRICULUM VITAE</span><span>${preview ? 'DOCUMENT PREVIEW' : 'PDF'}</span></div>
       ${url ? (preview ? `<iframe class="pdf-viewer cv-document" src="${e(preview)}" title="Curriculum vitae document" loading="eager"></iframe>` : `<object class="pdf-viewer" data="${e(url)}" type="application/pdf" aria-label="Curriculum vitae"><p>Your browser cannot embed this PDF. ${external(url,'Open CV')}</p></object>`) : `<div class="cv-empty"><div class="document-sheet"><span class="print-slashes" aria-hidden="true">//</span><strong>CV document forthcoming</strong><p>A PDF viewer will appear here when the CV is supplied.</p></div></div>`}
     </section><aside class="cv-profile print-panel"><p class="eyebrow">PROFILE</p><h2>${e(config.name)}</h2><p>${e(config.cv.summary)}</p>
-      ${actions(external(config.cv.url,'View CV')+external(config.cv.url,'Download PDF',true))}
-      <p class="distribution-note">${url ? 'Use the actions above if your browser cannot display the document.' : 'CV file forthcoming.'}</p>
+      ${actions(external(config.cv.url,'Download PDF',true))}
+      <p class="distribution-note">${url ? 'Download the PDF if your browser cannot display the document.' : 'CV file forthcoming.'}</p>
     </aside></div>`;
 }
 

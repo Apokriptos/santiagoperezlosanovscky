@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolveRoute } from '../src/router.js';
-import { config, Projects, Roles, CaseStudies } from '../src/data.js';
+import { config, navigation, Projects, Roles, CaseStudies } from '../src/data.js';
 import { renderPage } from '../src/pages.js';
 const valid=['','#games','#books','#games/about','#games/cv','#games/contact'];
 for (const [family,items] of [['projects',Projects],['roles',Roles],['case-studies',CaseStudies]]) {
@@ -12,6 +12,9 @@ for (const [family,items] of [['projects',Projects],['roles',Roles],['case-studi
   }
 }
 for(const hash of valid) { const r=resolveRoute(hash); assert.notEqual(r.branch,'invalid',hash); if(r.branch==='games') assert.ok(renderPage(r).match(/<h1(?:\s|>)/)); }
+assert.equal(resolveRoute('#games/about').section,'cv');
+assert.equal(resolveRoute('#games/about').redirect,'#games/cv');
+assert.ok(!navigation.some(n=>n.id==='about'));
 for(const hash of ['#other','#games/missing','#games/roles/missing','#games/projects/project-1/extra','#games/case-studies/case-1/missing','#games/about/extra','#%E0%A4%A']) assert.equal(resolveRoute(hash).branch,'invalid',hash);
 // New records and arbitrary step counts must work without changing renderers/router.
 const temporary={...CaseStudies[0],id:'temporary-case',steps:Array.from({length:12},(_,i)=>({id:`s${i}`,title:`Title ${i}`,body:'Test',media:[],captions:[]}))};
@@ -44,7 +47,9 @@ assert.ok(overview.includes('redline-sheet'));
 assert.equal((overview.match(/class="redline-serial"/g)||[]).length,Roles.length);
 for(const role of Roles) assert.ok(overview.includes('href="#games/roles/'+role.id+'"'));
 for(const project of Projects) assert.ok(overview.includes('href="#games/projects/'+project.id+'"'));
-for(const href of ['#games/roles','#games/projects','#games/about','#games/cv','#games/contact']) assert.ok(overview.includes('href="'+href+'"'),href);
+for(const href of ['#games/roles','#games/projects','#games/cv','#games/contact']) assert.ok(overview.includes('href="'+href+'"'),href);
+assert.doesNotMatch(overview,/Trajectory|href="#games\/about"/);
+assert.equal((overview.match(/href="#games\/cv"/g)||[]).length,1);
 assert.ok(overview.includes('redline-seal') && overview.includes('7+') && overview.includes('AOBSCURA GAMES') && overview.includes('IMAGE CAMPUS'));
 assert.ok(overview.includes('width="715" height="1671"'));
 // Configured links must be real actions; missing files remain deliberate empty states.
@@ -55,6 +60,8 @@ config.cv.url='https://example.com/test-cv.pdf';
 const cv=renderPage(resolveRoute('#games/cv'));
 assert.ok(cv.includes('<object class="pdf-viewer"'));
 assert.ok(cv.includes('download'));
+assert.match(cv,/<object[\s\S]*Open CV[\s\S]*<\/object>/);
+assert.doesNotMatch(cv,/View CV/);
 assert.ok(!cv.includes('class="cv-empty"'));
 config.cv.url=null;
 assert.ok(renderPage(resolveRoute('#games/cv')).includes('class="cv-empty"'));
