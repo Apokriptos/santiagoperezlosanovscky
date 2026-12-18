@@ -27,6 +27,7 @@ for(const role of Roles){
  else assert.ok(page.includes('Featured case study forthcoming'));
  for(const item of role.experience) if(item.projectId)assert.ok(page.includes('#games/projects/'+item.projectId));
  assert.ok(page.includes(role.detailTitle||role.title));
+ assert.match(page,/<h1 class="ui-page-title"><span class="ui-plate">/);
 }
 const sparse=roleStoryboard({title:'Test <role>',summary:'Placeholder <safe>',approach:['Prototype'],experience:[],practiceMedia:Projects[0].gallery.slice(0,2)},null);
 assert.ok(sparse.includes('Test &lt;role&gt;')&&sparse.includes('Placeholder &lt;safe&gt;')&&sparse.includes('Selected experience forthcoming'));
