@@ -48,14 +48,20 @@ export function caseCarousel(items, render) {
 }
 let caseObserver;
 export function bindComponents(root) {
-  root.querySelectorAll('[data-project-video-expand]').forEach(button=>{
-    const stage=root.querySelector('#'+button.getAttribute('aria-controls'));
-    if(!stage)return;
+  root.querySelectorAll('[data-project-image-maximize]').forEach(button=>{
+    const gallery=button.closest('.project-gallery'),dialog=gallery?.querySelector('#'+button.getAttribute('aria-controls'));
+    if(!dialog)return;
+    const image=dialog.querySelector('img');
     button.addEventListener('click',()=>{
-      const expanded=button.getAttribute('aria-expanded')!=='true';
-      button.setAttribute('aria-expanded',String(expanded));
-      button.textContent=expanded?'Collapse video':'Expand video';
-      stage.classList.toggle('is-expanded',expanded);
+      const selected=gallery.querySelector('.selected-image img');
+      if(!selected?.src || dialog.open)return;
+      image.src=selected.currentSrc||selected.src;
+      image.alt=selected.alt;
+      dialog.showModal();
+    });
+    dialog.addEventListener('close',()=>{
+      image.removeAttribute('src');
+      if(button.isConnected)button.focus({preventScroll:true});
     });
   });
 
@@ -157,7 +163,7 @@ export function bindComponents(root) {
       event.preventDefault();select(event.key==='Home'?0:event.key==='End'?items.length-1:current+(['ArrowRight','ArrowDown'].includes(event.key)?1:-1),!!thumbnail);
     });
   });
-  root.querySelectorAll('img').forEach(img => img.addEventListener('error', () => { img.parentElement.innerHTML = placeholder('Image unavailable'); }, {once:true}));
+  root.querySelectorAll('img:not(.night-press__image-dialog img)').forEach(img => img.addEventListener('error', () => { img.parentElement.innerHTML = placeholder('Image unavailable'); }, {once:true}));
   bindMediaPlayback(root);
   // A direct link to a late step must reveal its active entry in the local rail,
   // without scrolling the page or assuming a particular number of steps.

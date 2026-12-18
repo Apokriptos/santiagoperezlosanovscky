@@ -31,14 +31,16 @@ function projects(project) {
   const related=project.caseStudies.map(id=>CaseStudies.find(study=>study.id===id)).filter(Boolean);
   const prose=`<div class="project-prose">${(project.description||[project.longDescription]).map(text=>`<p>${e(text)}</p>`).join('')}</div>`;
   const caseActions=related.length?`<div class="project-case-actions">${related.map(study=>button(study.title,{href:route('case-studies',study.id),arrowHousing:true,className:'project-case-link'})).join('')}</div>`:'';
-  const build=`<div class="build-overview"><p class="project-detail-panel__status">${icon('controller')}<span>${e(project.buildStatus)}</span></p>${button('Download build',{href:project.buildUrl,disabled:!project.buildUrl,variant:'primary',iconName:'download',arrowHousing:true,className:'project-build-link',attributes:project.buildUrl?{'data-external-build':'true'}:{}}).replace('data-external-build="true"','target="_blank" rel="noopener noreferrer"')}${project.buildProvider?`<p class="project-provider">${icon('folder')}<span>${e(project.buildProvider)}</span></p>`:''}</div>`;
+  const build=`<div class="build-overview"><p class="project-detail-panel__status">${icon('controller')}<span>${e(project.buildStatus)}</span></p>${button('Download build',{href:project.buildUrl,disabled:!project.buildUrl,variant:'primary',iconName:'download',arrowHousing:true,className:'project-build-link',attributes:project.buildUrl?{'data-external-build':'true'}:{}}).replace('data-external-build="true"','target="_blank" rel="noopener noreferrer"')}</div>`;
   const note=project.buildNote?`<div class="distribution-note">${icon('info')}<p>${project.buildUrl?'<strong>Evaluation build — not for redistribution.</strong> ':''}${e(project.buildNote)}</p></div>`:'';
   const poster=project.backgroundMedia?.poster;
   const gameVideo=mediaFrame(video(project.video,'Gameplay').replace('class="video-start"','class="video-start ui-btn"'),{label:project.title+' gameplay',className:'project-media-panel ui-project-media-frame'});
   const videoHeading=headerPlate('Gameplay',{className:'night-press__video-heading'});
-  const videoToggle=project.video?.src?`<button type="button" class="night-press__expand" data-project-video-expand aria-expanded="false" aria-controls="project-gameplay-frame">Expand video</button>`:'';
-  const videoPanel=surface(`<div class="night-press__video-bar">${videoHeading}${videoToggle}</div><div class="night-press__video-stage" id="project-gameplay-frame">${gameVideo}</div>`,{accent:true,className:'project-video'});
-  const galleryPanel=surface(headerPlate('Gallery')+projectGallery(project.gallery),{accent:true,dark:true,className:'project-gallery'});
+  const videoPanel=surface(`<div class="night-press__video-bar">${videoHeading}</div><div class="night-press__video-stage">${gameVideo}</div>`,{accent:true,className:'project-video'});
+  const galleryHeading=headerPlate('Gallery');
+  const maximize=project.gallery.length?`<button type="button" class="night-press__maximize" data-project-image-maximize aria-haspopup="dialog" aria-controls="project-image-dialog">${icon('external-link')} Maximize image</button>`:'';
+  const imageDialog=maximize?`<dialog class="night-press__image-dialog" id="project-image-dialog" aria-labelledby="project-image-dialog-title"><div class="night-press__dialog-bar"><h2 id="project-image-dialog-title">Project image</h2><form method="dialog"><button type="submit" autofocus>Close image</button></form></div><img alt=""></dialog>`:'';
+  const galleryPanel=surface(`<div class="night-press__gallery-bar">${galleryHeading}${maximize}</div>${projectGallery(project.gallery)}${imageDialog}`,{accent:true,dark:true,className:'project-gallery'});
   return `<div class="night-press">${poster?`<div class="night-press__backdrop" aria-hidden="true"><img src="${e(assetUrl(poster))}" alt="" decoding="async"></div>`:''}
     ${projectHeader(project.title,true)}<div class="project-grid">
     ${videoPanel}
