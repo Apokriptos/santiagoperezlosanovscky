@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "viewBox": "0 0 24 24",
   "strokeWidth": 2.25,
   "entries": [
@@ -7,43 +7,61 @@
       "id": "technical-game-design",
       "family": "roles",
       "label": "Technical Game Design",
-      "path": "assets/ui/roles/ui_role_icon_technical-game-design.svg",
-      "viewBox": "0 0 24 24"
+      "path": "assets/ui/icons/gamedesign.png",
+      "format": "png",
+      "width": 512,
+      "height": 512,
+      "legacyVectorPath": "assets/ui/roles/ui_role_icon_technical-game-design.svg"
     },
     {
       "id": "level-design",
       "family": "roles",
       "label": "Level Design",
-      "path": "assets/ui/roles/ui_role_icon_level-design.svg",
-      "viewBox": "0 0 24 24"
+      "path": "assets/ui/icons/leveldesign.png",
+      "format": "png",
+      "width": 512,
+      "height": 512,
+      "legacyVectorPath": "assets/ui/roles/ui_role_icon_level-design.svg"
     },
     {
       "id": "gameplay-development",
       "family": "roles",
       "label": "Gameplay Development",
-      "path": "assets/ui/roles/ui_role_icon_gameplay-development.svg",
-      "viewBox": "0 0 24 24"
+      "path": "assets/ui/icons/dev.png",
+      "format": "png",
+      "width": 512,
+      "height": 512,
+      "legacyVectorPath": "assets/ui/roles/ui_role_icon_gameplay-development.svg"
     },
     {
       "id": "creative-leadership",
       "family": "roles",
       "label": "Creative Leadership",
-      "path": "assets/ui/roles/ui_role_icon_creative-leadership.svg",
-      "viewBox": "0 0 24 24"
+      "path": "assets/ui/icons/leadership.png",
+      "format": "png",
+      "width": 512,
+      "height": 512,
+      "legacyVectorPath": "assets/ui/roles/ui_role_icon_creative-leadership.svg"
     },
     {
       "id": "technical-animation",
       "family": "roles",
       "label": "Technical Animation",
-      "path": "assets/ui/roles/ui_role_icon_technical-animation.svg",
-      "viewBox": "0 0 24 24"
+      "path": "assets/ui/icons/animation.png",
+      "format": "png",
+      "width": 512,
+      "height": 512,
+      "legacyVectorPath": "assets/ui/roles/ui_role_icon_technical-animation.svg"
     },
     {
       "id": "product-ownership",
       "family": "roles",
       "label": "Product Ownership",
-      "path": "assets/ui/roles/ui_role_icon_product-ownership.svg",
-      "viewBox": "0 0 24 24"
+      "path": "assets/ui/icons/productowner.png",
+      "format": "png",
+      "width": 512,
+      "height": 512,
+      "legacyVectorPath": "assets/ui/roles/ui_role_icon_product-ownership.svg"
     },
     {
       "id": "arrow-right",
@@ -101,5 +119,5 @@
     "controller": "technical-game-design",
     "gamepad": "technical-game-design"
   },
-  "usage": "Inline SVG inherits CSS color. External img does not inherit host CSS color; roles have a cream fallback. Use inline SVG or CSS mask for themeable actions."
+  "usage": "Role PNGs use alpha masks, preserving the host color. Role SVGs are retained as legacy vectors. Action SVGs retain the 24-unit viewBox."
 }

@@ -1,9 +1,9 @@
 import { escape as e, media, video, bindMediaPlayback } from './components.js';
 import { surface, headerPlate, button, icon, roleIcon, mediaFrame, carouselArrow, indexTabs } from './ui.js';
-import { iconAssets } from './ui-icons.js';
+import { hasRoleIcon } from './ui-icons.js';
 
 export function roleCard(role) {
-  const glyph=iconAssets[role.id]?.includes('/roles/')?roleIcon(role.id):'';
+  const glyph=hasRoleIcon(role.id)?roleIcon(role.id):'';
   const accent=/^#[0-9a-f]{6}$/i.test(role.accentColor||'')?role.accentColor:'#3F78A8';
   return surface(`<span class="role-card__icon" style="--role-accent:${accent}" aria-hidden="true">${glyph}</span><div class="role-card__content">${headerPlate(role.title,{level:3,className:'role-card__header'})}<p class="role-card__description">${e(role.subtitle)}</p>${button('View role',{href:'#games/roles/'+role.id,arrowHousing:true,className:'role-card__cta',attributes:{'aria-label':'View '+role.title+' role'}})}</div>`,{tag:'article',accent:true,className:'role-card'});
 }
@@ -11,7 +11,7 @@ export function roleCard(role) {
 // Redline Index: two accessible views of the existing role data.
 export function roleStoryboard(role,study,{comingSoon=false}={}) {
   const title=role.detailTitle||role.title, number=i=>String(i+1).padStart(2,'0');
-  const header=`<header class="role-storyboard__header"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="#games">Games</a><span aria-hidden="true">/</span><a href="#games/roles">Roles</a><span aria-hidden="true">/</span><span aria-current="page">${e(title)}</span></nav><div class="role-storyboard__mast"><div><h1>${e(title)}</h1><p class="role-storyboard__positioning">${e(role.positioning||role.subtitle||'')}</p></div><span class="role-storyboard__badge" aria-hidden="true">${iconAssets[role.id]?.includes('/roles/')?roleIcon(role.id):''}</span></div></header>`;
+  const header=`<header class="role-storyboard__header"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="#games">Games</a><span aria-hidden="true">/</span><a href="#games/roles">Roles</a><span aria-hidden="true">/</span><span aria-current="page">${e(title)}</span></nav><div class="role-storyboard__mast"><div><h1>${e(title)}</h1><p class="role-storyboard__positioning">${e(role.positioning||role.subtitle||'')}</p></div><span class="role-storyboard__badge" aria-hidden="true">${hasRoleIcon(role.id)?roleIcon(role.id):''}</span></div></header>`;
   const intro=`<div class="role-storyboard__intro"><p>${e(role.summary||role.subtitle||'')}</p></div>`;
   const approach=role.approach||[], experience=role.experience||[];
   const frames=approach.map((item,i)=>`<li class="role-storyboard__frame"><span class="role-storyboard__number" aria-hidden="true">${number(i)}</span>${typeof item==='string'?`<p>${e(item)}</p>`:`<h3>${e(item.title)}</h3>${item.body?`<p>${e(item.body)}</p>`:''}`}</li>`).join('');
