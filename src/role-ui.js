@@ -1,10 +1,11 @@
 import { escape as e, media, video, bindMediaPlayback } from './components.js';
 import { surface, pageTitle, headerPlate, button, icon, roleIcon, mediaFrame, carouselArrow, indexTabs } from './ui.js';
 import { hasRoleIcon } from './ui-icons.js';
+const roleAccent=role=>/^#[0-9a-f]{6}$/i.test(role.accentColor||'')?role.accentColor:'#3F78A8';
 
 export function roleCard(role) {
   const glyph=hasRoleIcon(role.id)?roleIcon(role.id):'';
-  const accent=/^#[0-9a-f]{6}$/i.test(role.accentColor||'')?role.accentColor:'#3F78A8';
+  const accent=roleAccent(role);
   return surface(`<span class="role-card__icon" style="--role-accent:${accent}" aria-hidden="true">${glyph}</span><div class="role-card__content">${headerPlate(role.title,{level:3,className:'role-card__header'})}<p class="role-card__description">${e(role.subtitle)}</p>${button('View role',{href:'#games/roles/'+role.id,arrowHousing:true,className:'role-card__cta',attributes:{'aria-label':'View '+role.title+' role'}})}</div>`,{tag:'article',accent:true,className:'role-card'});
 }
 
@@ -21,7 +22,7 @@ export function roleStoryboard(role,study,{comingSoon=false}={}) {
   const tabs=`<div class="role-storyboard__tabs" role="tablist" aria-label="Role details"><button type="button" role="tab" id="role-method-tab" aria-selected="true" aria-controls="role-method-panel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14M3 3l10 10M3 13 13 3"/></svg> How I work</button><button type="button" role="tab" id="role-experience-tab" aria-selected="false" aria-controls="role-experience-panel" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v12H2zM2 8h12M8 2v12"/></svg> Where I’ve applied it</button></div>`;
   const methods=`<section class="role-storyboard__section role-storyboard__method" id="role-method-panel" role="tabpanel" aria-labelledby="role-method-tab" tabindex="0">${role.approachIntro?`<p class="role-storyboard__approach-intro">${e(role.approachIntro)}</p>`:''}${frames?`<ol class="role-storyboard__frames">${frames}</ol>`:'<p class="role-storyboard__pending">Approach forthcoming.</p>'}</section>`;
   const applied=`<section class="role-storyboard__section role-storyboard__experience" id="role-experience-panel" role="tabpanel" aria-labelledby="role-experience-tab" tabindex="0" hidden>${records?`<ol class="role-storyboard__records">${records}</ol>`:'<p class="role-storyboard__pending">Selected experience forthcoming.</p>'}</section>`;
-  return `<article class="role-storyboard">${header}${intro}<div class="role-storyboard__index">${tabs}<div class="role-storyboard__body">${methods}${applied}</div></div>${configuredPractice?rolePractice(role.practiceMedia):''}${feature}</article>`;
+  return `<article class="role-storyboard">${header}${intro}<div class="role-storyboard__index" style="--role-accent:${roleAccent(role)}"><div class="role-storyboard__side">${tabs}${hasRoleIcon(role.id)?`<div class="role-storyboard__side-glyph" aria-hidden="true">${roleIcon(role.id)}</div>`:''}</div><div class="role-storyboard__body">${methods}${applied}</div></div>${configuredPractice?rolePractice(role.practiceMedia):''}${feature}</article>`;
 }
 
 export function roleDetailPanel(title,content,{className=''}={}) {
@@ -50,19 +51,44 @@ export function bindRoleUI(root) {
   const sheet=root.querySelector('.role-storyboard__index');
   if(sheet){
     const nav=sheet.querySelector('[role="tablist"]'),tabs=[...nav.querySelectorAll('[role="tab"]')];
-    const compact=matchMedia('(max-width:720px)');
+    const compact=matchMedia('(max-width:720px)'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    let resizeMotion;
+    function cancelResize(){resizeMotion?.cancel();resizeMotion=undefined;}
     function orientation(){nav.setAttribute('aria-orientation',compact.matches?'horizontal':'vertical');}
     orientation();
     // Orientation only changes while this route is mounted. A delegated key handler also derives it at use.
     if(typeof ResizeObserver==='function'){
-      const observer=new ResizeObserver(()=>{if(!sheet.isConnected){observer.disconnect();return;}orientation();});
-      observer.observe(nav);
+      let width=sheet.getBoundingClientRect().width;
+      const observer=new ResizeObserver(()=>{
+        if(!sheet.isConnected){cancelResize();observer.disconnect();return;}
+        const nextWidth=sheet.getBoundingClientRect().width;
+        if(width!==nextWidth){width=nextWidth;cancelResize();}
+        orientation();
+      });
+      observer.observe(sheet);
     }
     function select(tab){
+      if(tab.getAttribute('aria-selected')==='true')return;
+      const animate=!reduced.matches&&typeof sheet.animate==='function';
+      const from=animate?sheet.getBoundingClientRect().height:0;
+      cancelResize();
       for(const control of tabs){
         const selected=control===tab,panel=sheet.querySelector('#'+control.getAttribute('aria-controls'));
         control.setAttribute('aria-selected',String(selected));control.tabIndex=selected?0:-1;panel.hidden=!selected;
       }
+      if(!animate)return;
+      const to=sheet.getBoundingClientRect().height;
+      if(Math.abs(to-from)<1)return;
+      // The effect owns the temporary height; finishing/cancelling restores natural flow.
+      const motion=sheet.animate([{height:from+'px',overflow:'clip'},{height:to+'px',overflow:'clip'}],{duration:220,easing:'cubic-bezier(.2,.7,.3,1)'});
+      resizeMotion=motion;
+      const stopForReducedMotion=()=>{if(reduced.matches&&resizeMotion===motion)cancelResize();};
+      reduced.addEventListener('change',stopForReducedMotion);
+      const cleanup=()=>{
+        reduced.removeEventListener('change',stopForReducedMotion);
+        if(resizeMotion===motion)resizeMotion=undefined;
+      };
+      motion.finished.then(cleanup,cleanup);
     }
     nav.addEventListener('click',event=>{const current=event.target.closest('[role="tab"]');if(current)select(current);});
     nav.addEventListener('keydown',event=>{

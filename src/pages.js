@@ -107,7 +107,7 @@ function contact() {
     {id:'linkedin',label:'LinkedIn',support:'Professional profile',url:assetUrl(config.contact.linkedin),glyph:'in'},
     {id:'instagram',label:'Instagram',support:'Studio / creative presence',url:assetUrl(config.contact.instagram),glyph:camera},
   ];
-  return `${heading('CONTACT')}<p class="lead contact-intro">${e(config.copy.contact)}</p><div class="contact-composition">
+  return `${heading('CONTACT')}<div class="contact-composition">
     <nav class="contact-methods" aria-label="Direct contact and profiles">${entries.map(item=>{
       const content=`<span class="contact-method__icon contact-method__icon--${item.id}" aria-hidden="true">${item.glyph}</span><span class="contact-method__copy"><strong>${e(item.label)}</strong><span class="contact-method__support">${e(item.support)}</span>${item.value?`<span class="contact-method__value">${e(item.value)}</span>`:''}</span><span class="contact-method__arrow" aria-hidden="true">${icon(item.id==='email'?'arrow-right':'external-link')}</span>`;
       const frame=surface(content,{className:'contact-method__frame',accent:true});
