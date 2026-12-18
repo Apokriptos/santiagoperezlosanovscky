@@ -324,3 +324,66 @@
 .night-press .project-build-link>.ui-icon{width:16px;height:16px}
 .night-press .project-case-link .ui-btn__arrow{min-width:33px}
 .night-press .project-gallery .project-media-panel__gallery .media{aspect-ratio:auto}
+
+/* Project detail only: readable type, fully fused chamfers, and a true-width crop. */
+.games-shell .projects-page.detail-page .night-press h1.ui-page-title{
+ font-weight:400;filter:none;color:#fff4df;
+}
+.games-shell .projects-page.detail-page .night-press h1.ui-page-title .ui-plate{
+ background:transparent;padding-inline:0 5px;clip-path:none;text-shadow:1px 2px 0 #17100d;
+}
+.games-shell .projects-page.detail-page .night-press .ui-header-plate{
+ font-weight:400;letter-spacing:.025em;border-bottom:0;
+}
+.games-shell .projects-page.detail-page .night-press .ui-header-plate .ui-plate{
+ background:transparent;border:0;clip-path:none;text-shadow:none;font-weight:inherit;
+}
+.night-press .project-grid>.ui-surface{
+ --night-header:#251915;
+}
+.night-press .project-grid>.project-video{--night-header:#982421}
+.night-press .project-grid>.ui-surface>.ui-surface__edge{
+ padding:2px;clip-path:polygon(var(--ui-cut) 0,calc(100% - var(--ui-cut)) 0,100% var(--ui-cut),100% calc(100% - var(--ui-cut)),calc(100% - var(--ui-cut)) 100%,var(--ui-cut) 100%,0 calc(100% - var(--ui-cut)),0 var(--ui-cut));
+}
+.night-press .project-grid>.ui-surface>.ui-surface__edge>.ui-surface__body{
+ clip-path:none;overflow:hidden;
+}
+.night-press .project-grid>.ui-surface .ui-header-plate,
+.night-press .night-press__video-bar{
+ background:var(--night-header);color:#fff0d4;
+}
+.night-press .project-grid>.ui-surface:not(.project-video) .ui-header-plate,
+.night-press .night-press__video-bar{border-bottom:2px solid #ad2623}
+.night-press .night-press__video-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.night-press .night-press__expand{
+ border:1px solid #f3d1b0;background:#251915;color:#fff1d8;border-radius:0;box-shadow:none;
+ font:600 12px/1.25 var(--ui-font-body);text-transform:none;letter-spacing:normal;
+ flex:none;min-height:36px;margin:4px 7px 4px 0;padding:6px 9px;cursor:pointer;
+}
+.night-press .night-press__expand:hover{background:#fff1d8;color:#251915}
+.night-press .night-press__expand:focus-visible{outline:3px solid #fff1d8;outline-offset:2px}
+.games-shell .projects-page.detail-page .night-press .project-video,
+.games-shell .projects-page.detail-page .night-press .project-video :is(.ui-surface__edge,.ui-surface__body,.night-press__video-stage,.ui-project-media-frame,.ui-media-frame__viewport,.video-frame){
+ width:100%;max-width:none;min-width:0;box-sizing:border-box;justify-self:stretch;
+}
+.games-shell .projects-page.detail-page .night-press .project-video :is(.ui-project-media-frame,.ui-project-media-frame>.ui-surface__edge,.ui-project-media-frame>.ui-surface__edge>.ui-surface__body,.ui-media-frame__viewport){
+ display:block;min-height:0;height:auto;aspect-ratio:auto;margin:0;padding:0;clip-path:none;box-shadow:none;border-radius:0;background:#1b1311;filter:none;
+}
+.night-press .project-video .ui-project-media-frame::before{display:none}
+.games-shell .projects-page.detail-page .night-press .project-video .video-frame{
+ display:block;position:relative;height:clamp(175px,27vw,274px);min-height:0;aspect-ratio:auto;
+ border:0;border-radius:0;overflow:hidden;margin:0;background:#1b1311;
+}
+.games-shell .projects-page.detail-page .night-press .project-video .video-frame :is(.video-poster,video,iframe){
+ display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center 43%;border:0;
+}
+.games-shell .projects-page.detail-page .night-press .project-video .night-press__video-stage.is-expanded .video-frame{
+ height:auto;aspect-ratio:16/9;
+}
+.games-shell .projects-page.detail-page .night-press .project-video .night-press__video-stage.is-expanded .video-frame :is(.video-poster,video,iframe){
+ position:absolute;inset:0;object-fit:contain;object-position:center;
+}
+@media(max-width:650px){
+ .games-shell .projects-page.detail-page .night-press .project-video .video-frame{height:clamp(145px,46vw,240px)}
+ .night-press .night-press__expand{min-height:44px}
+}

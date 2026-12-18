@@ -35,7 +35,9 @@ function projects(project) {
   const note=project.buildNote?`<div class="distribution-note">${icon('info')}<p>${project.buildUrl?'<strong>Evaluation build — not for redistribution.</strong> ':''}${e(project.buildNote)}</p></div>`:'';
   const poster=project.backgroundMedia?.poster;
   const gameVideo=mediaFrame(video(project.video,'Gameplay').replace('class="video-start"','class="video-start ui-btn"'),{label:project.title+' gameplay',className:'project-media-panel ui-project-media-frame'});
-  const videoPanel=surface(headerPlate('Gameplay')+gameVideo,{accent:true,className:'project-video',overlay:''});
+  const videoHeading=headerPlate('Gameplay',{className:'night-press__video-heading'});
+  const videoToggle=project.video?.src?`<button type="button" class="night-press__expand" data-project-video-expand aria-expanded="false" aria-controls="project-gameplay-frame">Expand video</button>`:'';
+  const videoPanel=surface(`<div class="night-press__video-bar">${videoHeading}${videoToggle}</div><div class="night-press__video-stage" id="project-gameplay-frame">${gameVideo}</div>`,{accent:true,className:'project-video'});
   const galleryPanel=surface(headerPlate('Gallery')+projectGallery(project.gallery),{accent:true,dark:true,className:'project-gallery'});
   return `<div class="night-press">${poster?`<div class="night-press__backdrop" aria-hidden="true"><img src="${e(assetUrl(poster))}" alt="" decoding="async"></div>`:''}
     ${projectHeader(project.title,true)}<div class="project-grid">
