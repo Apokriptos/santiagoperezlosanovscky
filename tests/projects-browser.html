@@ -16,7 +16,7 @@ try{
   assert(!selector.querySelector('[data-ui-index],[data-project-direction],.project-card__cta'),'No overview selection arrows or numbered buttons');
   const positions=()=>cards.map(c=>{const r=c.getBoundingClientRect();return [r.x,r.y,r.width,r.height]});
   const before=JSON.stringify(positions());
-  const choose=i=>{const selected=selector.querySelector('[data-project-card].is-selected');assert(selected===cards[i]&&selected.tabIndex===0,'Selected card');const brief=selector.querySelector('.project-brief__copy.is-active');assert(brief.id===selected.getAttribute('aria-describedby'),'Synchronized separate brief');assert(selector.querySelector('.project-brief').getBoundingClientRect().bottom<=selected.querySelector('.project-card__media').getBoundingClientRect().top,'Brief above image');assert(JSON.stringify(positions())===before,'No card movement or reordering');};
+  const choose=i=>{const selected=selector.querySelector('[data-project-card].is-selected');assert(selected===cards[i]&&selected.tabIndex===0,'Selected card');const brief=selector.querySelector('.project-brief__copy.is-active');assert(brief.id===selected.getAttribute('aria-describedby'),'Synchronized separate brief');const fb=brief.parentElement.getBoundingClientRect(),cb=selected.getBoundingClientRect();assert(fb.bottom<=cb.top&&Math.abs((fb.left+fb.right-cb.left-cb.right)/2)<1,'Brief centered directly above selected card');assert(JSON.stringify(positions())===before,'No card movement or reordering');};
   choose(0);
   for(let i=0;i<Projects.length;i++){
    assert(cards[i].getAttribute('href')==='#games/projects/'+Projects[i].id,'Card destination');

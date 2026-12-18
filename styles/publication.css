@@ -75,7 +75,7 @@
 /* Roles: all cards and experience rows come from their existing data arrays. */
 .publication-page .role-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
 .publication-page .role-card { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 16px; text-decoration: none; padding: 20px; border-top-width: 3px; }
-.publication-page .role-card:hover { border-top-color: var(--games-red); background: var(--games-paper); }
+.publication-page:not(.roles-page) .role-card:hover { border-top-color: var(--games-red); background: var(--games-paper); }
 .publication-page .role-card-media { background: #242423; color: #ff453e; min-height: 82px; display: grid; place-items: center; align-self: start; font: 24px monospace; }
 .publication-page .role-card > div:last-child { display: flex; flex-direction: column; min-width: 0; }
 .publication-page .role-card h3 { font-size: 20px; margin-bottom: 10px; }

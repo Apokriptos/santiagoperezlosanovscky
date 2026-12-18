@@ -20,8 +20,8 @@ export function projectDetailPanel(title,body,{className='',footer=''}={}) {
 
 export function projectSelector(projects) {
   const toggle=backgroundToggleMarkup(projects);
-  const briefs=projects.map((p,i)=>`<div class="project-brief__panel${i===0?' is-active':''}" data-project-brief="${i}" aria-hidden="${i!==0}"><span class="project-brief__label">${e(p.title)} / Project brief</span><p class="project-brief__copy${i===0?' is-active':''}" id="project-summary-${e(p.id)}">${e(projectSummary(p))}</p></div>`).join('');
-  return `${projectBackgroundMarkup(projects)}<section class="project-selector" data-project-selector aria-label="Project selection">${projects.length?`<div class="project-brief">${briefs}</div>`:''}${toggle?`<div class="project-selector__controls">${toggle}</div>`: ''}<div class="project-selector__viewport"><div class="projects-overview__grid">${projects.map((p,i)=>projectCard(p,{selected:i===0,index:i})).join('')}</div></div><p class="project-selection-status" aria-live="polite" aria-atomic="true">${e(projects[0]?.title||'Projects forthcoming')}</p></section>`;
+  const entries=projects.map((p,i)=>`<div class="project-selector__entry"><div class="project-brief__panel${i===0?' is-active':''}" data-project-brief="${i}" aria-hidden="${i!==0}"><span class="project-brief__label">${e(p.title)} / Project brief</span><p class="project-brief__copy${i===0?' is-active':''}" id="project-summary-${e(p.id)}">${e(projectSummary(p))}</p></div>${projectCard(p,{selected:i===0,index:i})}</div>`).join('');
+  return `${projectBackgroundMarkup(projects)}<section class="project-selector" data-project-selector aria-label="Project selection">${toggle?`<div class="project-selector__controls">${toggle}</div>`: ''}<div class="project-selector__viewport"><div class="projects-overview__grid">${entries}</div></div><p class="project-selection-status" aria-live="polite" aria-atomic="true">${e(projects[0]?.title||'Projects forthcoming')}</p></section>`;
 }
 
 let selectionCleanups=[];
