@@ -1,12 +1,12 @@
 import { applyCaseAvailability } from './case-availability.js';
 import { bindRoleUI } from './role-ui.js';
 import { bindProjectSelector } from './project-ui.js';
-import { bindProjectSections } from './project-section-ui.js';
+import { bindProjectSections } from './project-section-ui.js?v=project-focus-1';
 import { config, navigation, Projects, Roles, CaseStudies } from './data.js';
 import { resolveRoute } from './router.js';
 import { gamesShell } from './shell.js';
 import { escape as e, bindComponents } from './components.js';
-import { renderPage } from './pages.js?v=project-sections-1';
+import { renderPage } from './pages.js?v=project-focus-1';
 const app=document.querySelector('#app');
 let initial=true,disposeProjectSections=()=>{};
 function render() {

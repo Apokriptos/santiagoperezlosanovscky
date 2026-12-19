@@ -35,3 +35,14 @@ const unknown=projectSections({id:'test-project',title:'& New'},'<p>Game</p>');
 assert.match(unknown,/Contribution details are not yet available/);
 assert.match(unknown,/Design notes are not yet available/);
 console.log('Project sections: 3 labeled views, bottom index, serializable contribution content, valid contextual images, case links, and empty state passed.');
+
+// Contribution focus mode is sized from the data, and only its case CTA is compact.
+for (const project of Projects) {
+ const result=renderPage(resolveRoute('#games/projects/'+project.id));
+ const count=(projectSectionData[project.id].groups || []).length;
+ assert.equal(result.includes('class="contrib-cards" style="--compact-rows:'+Math.max(1,count-1)+'"'),count>0);
+ assert.match(result,/<h2 class="ui-section-title"><span class="ui-plate">My Contribution<\/span><\/h2>/);
+ assert.equal((result.match(/practice-study--compact/g)||[]).length,project.caseStudies.length);
+ assert.equal((result.match(/practice-study__status/g)||[]).length,project.caseStudies.length);
+}
+console.log('Contribution focus layout and scoped compact case CTA passed.');

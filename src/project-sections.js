@@ -10,8 +10,8 @@ const arrow = '<span aria-hidden="true">›</span>';
 
 function contribution(project, data, studies, caseAvailable) {
   const groups = data.groups || [];
-  return `<header class="project-section-intro"><div>${label(project.title + ' · Project credits')}<h2>My Contribution</h2>${paragraphs(data.scope)}</div></header>
-    ${groups.length ? `<div class="contrib-cards">${groups.map((group, i) => {
+  return `<header class="project-section-intro"><div>${label(project.title + ' · Project credits')}<h2 class="ui-section-title"><span class="ui-plate">My Contribution</span></h2>${paragraphs(data.scope)}</div></header>
+    ${groups.length ? `<div class="contrib-cards" style="--compact-rows:${Math.max(1, groups.length - 1)}">${groups.map((group, i) => {
       const id = `project-module-${project.id}-${i}`;
       const expandable = Boolean(group.detail?.length || group.image?.src);
       return `<article class="contrib-card">
@@ -25,10 +25,15 @@ function contribution(project, data, studies, caseAvailable) {
         ${expandable ? `<div class="contrib-card__detail${group.image?.src ? ' has-image' : ''}" id="${id}" hidden><div class="contrib-card__text">${paragraphs(group.detail)}</div>${figure(group.image)}</div>` : ''}
       </article>`;
     }).join('')}</div>` : '<p class="project-section-empty">Contribution details are not yet available.</p>'}
-    ${relatedStudies(studies, caseAvailable, 'Related work')}`;
+    ${relatedStudies(studies, caseAvailable, 'Related work', true)}`;
 }
 
-function relatedStudies(studies, caseAvailable, heading = 'Related case study') {
+function relatedStudies(studies, caseAvailable, heading = 'Related case study', compact = false) {
+  if (compact) return studies.map(study => {
+    const available = caseAvailable(study);
+    const status = available ? 'View case study' : 'Coming soon';
+    return `<div class="practice-study practice-study--compact"><div>${label(heading)}<p>${e(study.title)}</p><span class="practice-study__status${available ? '' : ' coming-soon-label'}">${status}</span></div><a href="#games/case-studies/${e(study.id)}" aria-label="${e(study.title)}${available ? '' : ' — Coming soon'}">${arrow}</a></div>`;
+  }).join('');
   return studies.map(study => `<div class="practice-study"><div>${label(heading)}<p>${e(study.title)}</p></div><a href="#games/case-studies/${e(study.id)}" aria-label="${e(study.title)}${caseAvailable(study) ? '' : ' — Coming soon'}">${caseAvailable(study) ? 'View case study' : '<span class="coming-soon-label">Coming soon</span>'} ${arrow}</a></div>`).join('');
 }
 
