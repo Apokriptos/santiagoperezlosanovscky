@@ -1,0 +1,23 @@
+.left-rail .button-sound-toggle {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 0 .8em;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: #fbf5e6;
+  color: #1c1b19;
+  font: 600 .75rem/1.1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.left-rail .button-sound-toggle + .studio-link { margin-top: 0; padding-top: .85rem; }
+.button-sound-toggle span::before { content: 'Off'; }
+.button-sound-toggle[aria-pressed="true"] span::before { content: 'On'; }
+.left-rail .button-sound-toggle[aria-pressed="true"] { background: #1c1b19; color: #fbf5e6; }
+.left-rail .button-sound-toggle:focus-visible { outline: 2px solid #a41227; outline-offset: 3px; }
+@media (max-width: 1000px) {
+  .left-rail .button-sound-toggle { margin-top: .65rem; }
+}
