@@ -3,7 +3,7 @@ import { aboutComposition } from './about-ui.js';
 import { caseStudyStep } from './case-ui.js';
 import { roleCard, roleStoryboard, roleOverviewDialog } from './role-ui.js';
 import { projectSelector, projectDetailPanel } from './project-ui.js';
-import { projectSections } from './project-sections.js';
+import { projectSections } from './project-sections.js?v=project-focus-1';
 import { pageTitle, sectionTitle, surface, button, headerPlate, carouselArrow, indexTabs, mediaFrame } from './ui.js';
 import { icon, roleIcon, iconAssets } from './ui-icons.js';
 import { config, Projects, Roles, CaseStudies } from './data.js';

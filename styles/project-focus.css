@@ -1,0 +1,243 @@
+/* Project detail: dark contribution deck and shared section index. */
+.night-press .project-section-view--contribution {
+ --paper:#fff0d9; --ink:#16151a; --charcoal:#25242b; --graphite:#1d1c22;
+ --copy:#f0e5d8; --muted:#d0c2b7; --outline:#b9a892; --signal:#e3212d;
+ --type:Impact,'Arial Narrow','Barlow Condensed','Franklin Gothic Medium',sans-serif;
+}
+.night-press .project-section-view--contribution .project-section-intro{
+ background:#17161be8;border:1px solid #9d8c7d;border-left:4px solid var(--signal);border-radius:16px;
+ box-shadow:0 4px #0c0b0ef0;padding:11px 16px 13px;color:var(--paper);
+}
+.night-press .project-section-view--contribution .project-section-intro h2{
+ color:var(--paper);font:italic 400 clamp(27px,3vw,43px)/1.03 var(--type);letter-spacing:.022em;
+ text-transform:uppercase;margin:3px 0 5px;
+}
+.night-press .project-section-view--contribution .project-section-intro p:not(.project-section-label){color:var(--muted)}
+.night-press .project-section-view--contribution .project-section-label span{color:#ff535b}
+.night-press .project-section-view--contribution .contrib-cards{gap:12px;margin-top:13px}
+.night-press .project-section-view--contribution .contrib-card{
+ background:var(--charcoal);color:var(--paper);border:2px solid var(--outline);border-radius:16px;
+ box-shadow:0 4px 0 #0a090c,0 5px 0 #e8cbb440;transition:border-color 140ms,background-color 140ms;
+}
+.night-press .project-section-view--contribution .contrib-card__body{
+ box-shadow:inset 0 1px #fff1;border-radius:14px;padding:10px 13px 12px;
+}
+.night-press .project-section-view--contribution .contrib-card__header{
+ min-height:36px;gap:10px;
+}
+.night-press .project-section-view--contribution .contrib-num{
+ display:grid;place-items:center;min-width:28px;height:26px;padding:0;
+ background:#0f0f13;border:1px solid #9d8a78;border-radius:7px;color:var(--paper);
+ font:700 11px/1 monospace;letter-spacing:.02em;
+}
+.night-press .project-section-view--contribution .contrib-card h3{
+ color:var(--paper);font:italic 400 clamp(16px,1.48vw,23px)/1.05 var(--type);letter-spacing:.028em;
+ text-transform:uppercase;
+}
+.games-shell .projects-page.detail-page .night-press .project-section-view--contribution .contrib-card h3 button{min-height:36px;align-items:center}
+.night-press .project-section-view--contribution .contrib-card p{color:var(--copy);font-size:14px;line-height:1.4;margin:5px 0 8px}
+.night-press .project-section-view--contribution .contrib-card ul{
+ border-color:#b6a28a54;gap:4px 14px;padding-top:8px;
+}
+.night-press .project-section-view--contribution .contrib-card li{color:var(--muted);font-size:11px;font-weight:500}
+.night-press .project-section-view--contribution .contrib-card li::before{
+ width:4px;height:4px;border-radius:50%;transform:none;background:#ff4853;
+}
+.night-press .project-section-view--contribution .contrib-toggle-icon{
+ color:#151419;background:var(--paper);border:0;box-shadow:0 2px #0a090c;
+ width:26px;height:26px;border-radius:50%;
+}
+.night-press .project-section-view--contribution .contrib-card:has(button:hover),
+.night-press .project-section-view--contribution .contrib-card:has(button:focus-visible){
+ border-color:var(--paper);background:#2d2b33;
+}
+.night-press .project-section-view--contribution .contrib-card:has([aria-expanded=true]){
+ border-color:#f05155;background:#2c232b;box-shadow:0 4px #9e1223;
+}
+.night-press .project-section-view--contribution .contrib-card:has([aria-expanded=true]) .contrib-num{
+ color:#fff;border-color:#ff9698;background:#ad1727;
+}
+.night-press .project-section-view--contribution :is(button:hover,[aria-expanded=true]) .contrib-toggle-icon{
+ color:#fff;background:#c81728;
+}
+.night-press .project-section-view--contribution .contrib-card__detail{
+ margin:0 2px 2px;border-top:1px solid #a16c725e;border-radius:0 0 12px 12px;
+ background:#17161c;padding:13px;color:var(--paper);
+}
+.night-press .project-section-view--contribution .contrib-card__detail .contrib-card__text p{max-width:62ch}
+.night-press .project-section-view--contribution .project-section-figure img{
+ max-height:180px;border:1px solid #b4a087;border-radius:10px;
+}
+.night-press .project-section-view--contribution .project-section-figure figcaption{color:var(--muted)}
+.night-press .project-section-view--contribution :is(.practice-study,.project-section-empty){
+ background:var(--ink);color:var(--paper);border:1px solid #998776;border-radius:13px;
+}
+.night-press .project-section-view--contribution .practice-study a{border-radius:8px}
+.night-press .project-sections:has(.project-section-view--contribution:not([hidden])) .project-section-index{
+ background:#17171c;border:1px solid #a8937e;border-radius:16px;box-shadow:0 3px #07070a;
+}
+.night-press .project-sections:has(.project-section-view--contribution:not([hidden])) .project-section-index [aria-selected=true] .project-section-stop{
+ background:#d2192b;
+}
+body:has(.project-section-view--contribution:not([hidden])){background-color:#100e12}
+@media(prefers-reduced-motion:reduce){.night-press .project-section-view--contribution .contrib-card{transition:none}}
+.night-press .project-section-view--contribution {--outline:#e0c8ac}
+.night-press .project-section-view--contribution .project-section-intro h2::after{
+ content:"";display:inline-block;vertical-align:-.05em;width:.48em;height:.76em;margin-left:.24em;transform:skewX(-15deg);
+ background:linear-gradient(90deg,#eb1827 0 52%,transparent 52% 66%,#eb1827 66% 87%,transparent 87%);
+}
+.night-press .project-section-view--contribution .contrib-toggle-icon {
+ color:white;background:#c51527;border:1px solid #ff7d80;
+}
+.night-press .project-section-view--contribution :is(button:hover,[aria-expanded=true]) .contrib-toggle-icon {
+ color:#1b1419;background:var(--paper);border-color:var(--paper);
+}
+.night-press .project-section-view--contribution .contrib-card:has([aria-expanded=true]) {
+ background:#302329;border-color:#ff4e53;box-shadow:0 4px #a11121;
+}
+
+/* Focus view: the selected module occupies the deck; the others become shortcuts. */
+.night-press .project-section-view--contribution .project-section-intro h2,
+.night-press .project-section-view--contribution .contrib-card h3{
+ font-family:var(--ui-font-display);font-weight:400;font-style:italic;
+}
+.night-press .project-section-view--contribution .project-section-intro h2::after{display:none}
+.night-press .project-section-view--contribution .project-section-intro h2 .ui-plate{
+ --ui-plate-padding:3px 16px 4px;display:inline-block;
+}
+.night-press .project-section-view--contribution .project-section-intro .ui-plate{background:#111014;color:#fff0d9}
+.night-press .project-section-view--contribution .contrib-cards:has([aria-expanded=true]){
+ grid-template-columns:minmax(0,1fr) minmax(144px,24%);
+ grid-template-rows:repeat(var(--compact-rows,5),minmax(42px,1fr));
+ grid-auto-flow:row dense;align-items:stretch;gap:8px 11px;
+}
+.night-press .project-section-view--contribution .contrib-cards:has([aria-expanded=true]) .contrib-card:has([aria-expanded=true]){
+ grid-column:1;grid-row:1 / span var(--compact-rows,5);
+ align-content:stretch;grid-template-rows:auto minmax(0,1fr);
+}
+.night-press .project-section-view--contribution .contrib-cards:has([aria-expanded=true]) .contrib-card:not(:has([aria-expanded=true])){
+ grid-column:2;grid-template-rows:1fr;align-content:stretch;border-radius:100px;border-width:1px;
+ box-shadow:0 2px #0a090c;background:#212027;
+}
+.night-press .project-section-view--contribution .contrib-cards:has([aria-expanded=true]) .contrib-card:not(:has([aria-expanded=true])) .contrib-card__body{
+ justify-content:center;padding:0 13px;box-shadow:none;
+}
+.night-press .project-section-view--contribution .contrib-cards:has([aria-expanded=true]) .contrib-card:not(:has([aria-expanded=true])) :is(.contrib-num,.contrib-toggle-icon,.contrib-card__body>p,.contrib-card__body>ul){display:none}
+.night-press .project-section-view--contribution .contrib-cards:has([aria-expanded=true]) .contrib-card:not(:has([aria-expanded=true])) h3{
+ font-size:clamp(14px,1.3vw,19px);
+}
+.games-shell .projects-page.detail-page .night-press .project-section-view--contribution .contrib-cards:has([aria-expanded=true]) .contrib-card:not(:has([aria-expanded=true])) h3 button{
+ justify-content:center;text-align:center;min-height:40px;padding-block:3px;
+}
+.night-press .project-section-view--contribution .contrib-cards:has([aria-expanded=true]) .contrib-card:not(:has([aria-expanded=true])):has(button:hover){background:#37323c;border-color:var(--paper)}
+.night-press .project-section-view--contribution .contrib-card:has([aria-expanded=true]) .contrib-card__header h3{font-size:clamp(21px,2vw,30px)}
+.night-press .project-section-view--contribution .contrib-card:has([aria-expanded=true]) .contrib-card__detail{align-items:center}
+.night-press .project-section-view--contribution .contrib-card:has([aria-expanded=true]) .contrib-card__detail.has-image{
+ grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;
+}
+.night-press .project-section-view--contribution .contrib-card__detail p{font-size:14px}
+.night-press .project-section-view--contribution .contrib-card__detail img{max-height:145px}
+@media(min-width:1101px){
+ .night-press .project-section-view--contribution .contrib-cards:has(.contrib-card:nth-child(4)){min-height:324px}
+}
+@media(min-width:651px) and (max-width:1100px){
+ .night-press .project-section-view--contribution .contrib-cards:has(.contrib-card:nth-child(4)){min-height:432px}
+ .night-press .project-section-view--contribution .contrib-card:has([aria-expanded=true]) .contrib-card__detail.has-image{
+  grid-template-columns:1fr;gap:7px;align-content:start;
+ }
+}
+@media(max-width:650px){
+ .night-press .project-section-view--contribution .contrib-cards:has([aria-expanded=true]){
+  grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto;
+ }
+ .night-press .project-section-view--contribution .contrib-cards:has([aria-expanded=true]) .contrib-card:has([aria-expanded=true]){grid-column:1/-1;grid-row:1}
+ .night-press .project-section-view--contribution .contrib-cards:has([aria-expanded=true]) .contrib-card:not(:has([aria-expanded=true])){grid-column:auto;min-height:44px}
+ .night-press .project-section-view--contribution .contrib-card:has([aria-expanded=true]) .contrib-card__detail.has-image{grid-template-columns:1fr}
+ .night-press .project-section-view--contribution .contrib-card__detail img{max-height:170px}
+}
+
+/* Shared project index: three discrete labeled stops on one inset track. */
+.night-press .project-sections .project-section-index,
+.night-press .project-sections:has(.project-section-view--contribution:not([hidden])) .project-section-index{
+ width:min(100%,560px);box-sizing:border-box;justify-self:center;align-self:center;
+ padding:4px;gap:4px;background:#121116;border:1px solid #a8917b;border-radius:13px;box-shadow:0 3px #09080b;margin-inline:auto;
+}
+.night-press .project-section-index::before{display:none}
+.games-shell .projects-page.detail-page .night-press .project-section-index button{
+ justify-content:center;flex-direction:row;align-items:center;gap:6px;padding:4px 5px;margin:0;
+ min-height:44px;color:#eee1d1;background:#25232a;border:1px solid transparent;border-radius:8px;
+ font:italic 400 16px/1 var(--ui-font-display);letter-spacing:.045em;
+}
+.games-shell .projects-page.detail-page .night-press .project-section-index button:hover{background:#353039;border-color:#997c70}
+.games-shell .projects-page.detail-page .night-press .project-section-index button[aria-selected=true]{
+ background:#ac1827;border-color:#f16365;color:#fff7e9;box-shadow:inset 0 1px #ff960054,0 1px #531420;
+}
+.night-press .project-section-index .project-section-stop,
+.night-press .project-section-index [aria-selected=true] .project-section-stop,
+.night-press .project-sections:has(.project-section-view--contribution:not([hidden])) .project-section-index [aria-selected=true] .project-section-stop{
+ width:22px;height:20px;flex:0 0 22px;background:#141218;border:1px solid #e5cdb879;border-radius:4px;box-shadow:none;
+ color:#ffedd9;font:600 9px/1 monospace;
+}
+.night-press .project-section-index [aria-selected=true] .project-section-stop{background:#ffeddb;color:#49131a}
+@media(max-width:650px){
+ .games-shell .projects-page.detail-page .night-press .project-section-index button{font-size:14px;gap:4px;letter-spacing:.015em}
+ .night-press .project-section-index .project-section-stop,
+ .night-press .project-section-index [aria-selected=true] .project-section-stop,
+ .night-press .project-sections:has(.project-section-view--contribution:not([hidden])) .project-section-index [aria-selected=true] .project-section-stop{width:16px;flex-basis:16px;height:18px}
+}
+/* Keep the site's display face; add the project title's condensed fallback for non-Windows previews. */
+.night-press .project-section-view--contribution :is(.project-section-intro h2,.contrib-card h3),
+.games-shell .projects-page.detail-page .night-press .project-section-index button{
+ font-family:Impact,'Arial Narrow','Franklin Gothic Medium','Barlow Condensed',sans-serif;
+}
+.night-press .project-section-view--contribution .project-section-intro h2::after{display:block;background:#d4b99456}
+.night-press .project-section-view--contribution .project-section-intro h2 .ui-plate{border-right:3px solid #e3212d}
+@media(min-width:1101px){
+ .night-press .project-section-view--contribution .contrib-cards:has(.contrib-card:nth-child(4)){min-height:340px}
+}
+@media(min-width:651px) and (max-width:1100px){
+ .night-press .project-section-view--contribution .contrib-cards:has(.contrib-card:nth-child(4)){min-height:460px}
+}
+.night-press .project-sections .project-section-index button[aria-selected=true] .project-section-stop{
+ background:#fae6d6;color:#4e1520;border-color:#fee1ca;
+}
+.night-press .project-section-view--contribution .project-section-intro h2::after{
+ width:auto;height:1px;flex:1;margin:0;transform:none;background:#d4b99456;
+}
+.night-press .project-section-view--contribution .project-section-intro h2 .ui-plate{
+ background:linear-gradient(100deg,#110f13 0 96%,#d71826 96%);border-right:0;
+}
+.night-press .project-section-view--contribution .contrib-cards:has([aria-expanded=true]) .contrib-card:not(:has([aria-expanded=true])){min-height:44px}
+@media(min-width:651px){
+ .night-press .project-section-view--contribution .contrib-cards:has(>.contrib-card:nth-child(2):last-child){min-height:340px}
+ .night-press .project-section-view--contribution .contrib-cards:has(>.contrib-card:nth-child(2):last-child):has([aria-expanded=true]) .contrib-card:not(:has([aria-expanded=true])){align-self:start}
+}
+@media(min-width:651px) and (max-width:1100px){
+ .night-press .project-section-view--contribution .contrib-cards:has(.contrib-card:nth-child(4)){min-height:485px}
+}
+.night-press .project-sections:has(.project-section-view--contribution:not([hidden])) .project-section-index [aria-selected=true] .project-section-stop{
+ background:#fae6d6;color:#4e1520;border-color:#fee1ca;
+}
+
+/* Compact related-work action on the Contribution tab only. The visible status
+   remains legible beside the small arrow, with the full title as its name. */
+.night-press .project-section-view--contribution .practice-study--compact{
+ width:clamp(17rem,33.333%,100%);max-width:100%;box-sizing:border-box;
+ align-items:center;flex-wrap:nowrap;gap:12px;position:relative;
+}
+.night-press .project-section-view--contribution .practice-study--compact>div{min-width:0}
+.night-press .project-section-view--contribution .practice-study--compact p{overflow-wrap:anywhere}
+.night-press .project-section-view--contribution .practice-study--compact .practice-study__status{
+ display:block;margin-top:3px;color:#dbccbc;font:500 11px/1.25 var(--ui-font-body,Arial,sans-serif);
+}
+.night-press .project-section-view--contribution .practice-study--compact a{
+ box-sizing:border-box;flex:0 0 34px;width:34px;min-height:44px;padding:0;
+ justify-content:center;color:#231815;font:400 23px/1 Arial,sans-serif;background:#fff0d9;
+}
+.night-press .project-section-view--contribution .practice-study--compact a:hover{color:#fff;background:#aa1928}
+.night-press .project-section-view--contribution .practice-study--compact a::after{
+ content:"";position:absolute;inset:0;border-radius:13px;
+}
+.night-press .project-section-view--contribution .practice-study--compact a:focus-visible::after{
+ outline:2px solid #ff7180;outline-offset:2px;
+}

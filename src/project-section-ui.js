@@ -56,6 +56,14 @@ export function bindProjectSections(root) {
       detail.hidden=!active;
       button.closest('.contrib-card')?.classList.toggle('is-active',active);
     }
+    // On a narrow screen the selected card is promoted above the shortcut pills.
+    if (open) requestAnimationFrame(() => {
+      if (!control.isConnected || control.getAttribute('aria-expanded') !== 'true') return;
+      const bounds = control.getBoundingClientRect();
+      if (bounds.top < 0 || bounds.bottom > wrapper.ownerDocument.documentElement.clientHeight) {
+        control.scrollIntoView({ block: 'center', behavior: 'instant' });
+      }
+    });
   }
 
   sync();
