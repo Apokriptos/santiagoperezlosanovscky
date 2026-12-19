@@ -3,7 +3,7 @@ import { aboutComposition } from './about-ui.js';
 import { caseStudyStep } from './case-ui.js';
 import { roleCard, roleStoryboard, roleOverviewDialog } from './role-ui.js';
 import { projectSelector, projectDetailPanel } from './project-ui.js';
-import { projectSections } from './project-sections.js?v=project-focus-1';
+import { projectSections } from './project-sections.js?v=project-no-case-1';
 import { pageTitle, sectionTitle, surface, button, headerPlate, carouselArrow, indexTabs, mediaFrame } from './ui.js';
 import { icon, roleIcon, iconAssets } from './ui-icons.js';
 import { config, Projects, Roles, CaseStudies } from './data.js';
@@ -29,9 +29,7 @@ const projectIcon = name => icon(name,{className:'project-ui-icon'});
 function projects(project) {
   const projectHeader=(title,detail=false)=>`<header class="projects-header"><nav class="breadcrumb" aria-label="Breadcrumb">${link('#games','Games')}<span>/</span>${detail?`${link(route('projects'),'Projects')}<span>/</span>`:''}<span>${e(detail?title:'Projects')}</span></nav>${pageTitle(title)}</header>`;
   if (!project) return `${projectHeader('GAME PROJECTS')}${projectSelector(Projects)}`;
-  const related=project.caseStudies.map(id=>CaseStudies.find(study=>study.id===id)).filter(Boolean);
   const prose=`<div class="project-prose">${(project.description||[project.longDescription]).map(text=>`<p>${e(text)}</p>`).join('')}</div>`;
-  const caseActions=related.length?`<div class="project-case-actions">${related.map(study=>button(study.title,{href:route('case-studies',study.id),arrowHousing:true,className:'project-case-link'})).join('')}</div>`:'';
   const build=`<div class="build-overview"><p class="project-detail-panel__status">${icon('controller')}<span>${e(project.buildStatus)}</span></p>${button('Download build',{href:project.buildUrl,disabled:!project.buildUrl,variant:'primary',iconName:'download',arrowHousing:true,className:'project-build-link',attributes:project.buildUrl?{'data-external-build':'true'}:{}}).replace('data-external-build="true"','target="_blank" rel="noopener noreferrer"')}</div>`;
   const note=project.buildNote?`<div class="distribution-note">${icon('info')}<p>${project.buildUrl?'<strong>Evaluation build — not for redistribution.</strong> ':''}${e(project.buildNote)}</p></div>`:'';
   const poster=project.backgroundMedia?.poster;
@@ -44,12 +42,12 @@ function projects(project) {
   const galleryPanel=surface(`<div class="night-press__gallery-bar">${galleryHeading}${maximize}</div>${projectGallery(project.gallery)}${imageDialog}`,{accent:true,dark:true,className:'project-gallery'});
   const showcase=`<div class="project-grid">
     ${videoPanel}
-    ${projectDetailPanel('The Game',prose+caseActions,{className:'project-description'})}
+    ${projectDetailPanel('The Game',prose,{className:'project-description'})}
     ${galleryPanel}
     ${projectDetailPanel('Playable Build',build,{className:'build-panel',footer:note})}
   </div>`;
   return `<div class="night-press">${poster?`<div class="night-press__backdrop" aria-hidden="true"><img src="${e(assetUrl(poster))}" alt="" decoding="async"></div>`:''}
-    ${projectHeader(project.title,true)}${projectSections(project,showcase,related,()=>!config.caseStudies?.comingSoon)}
+    ${projectHeader(project.title,true)}${projectSections(project,showcase)}
   </div>`;
 }
 

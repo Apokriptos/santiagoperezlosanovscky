@@ -6,7 +6,7 @@ import { config, navigation, Projects, Roles, CaseStudies } from './data.js';
 import { resolveRoute } from './router.js';
 import { gamesShell } from './shell.js';
 import { escape as e, bindComponents } from './components.js';
-import { renderPage } from './pages.js?v=project-focus-1';
+import { renderPage } from './pages.js?v=project-no-case-1';
 const app=document.querySelector('#app');
 let initial=true,disposeProjectSections=()=>{};
 function render() {
