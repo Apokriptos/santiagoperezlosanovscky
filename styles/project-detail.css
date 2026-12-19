@@ -46,8 +46,8 @@
 .projects-page .project-prose p { font-size:13px; line-height:1.5; margin:0 0 8px; }
 .projects-page .project-prose p:last-child { margin-bottom:0; }
 .project-case-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:16px; padding-top:8px; border-top:1px solid var(--ui-rule); }
-.projects-page .project-case-link { display:inline-flex; width:fit-content; max-width:min(100%,380px); font:italic 16px/1.2 var(--ui-font-display); text-transform:uppercase; text-align:left; gap:10px; }
-.project-case-link .ui-btn__label { padding-right:4px; }
+.projects-page .project-case-link { display:inline-flex; width:fit-content; max-width:min(100%,14rem); min-width:0; min-height:44px; font:italic 16px/1.2 var(--ui-font-display); text-transform:uppercase; text-align:left; gap:10px; }
+.project-case-link .ui-btn__label { min-width:0; padding-right:4px; white-space:normal; overflow-wrap:anywhere; }
 .project-case-link .ui-btn__arrow { flex-shrink:0; }
 .build-overview { display:flex; flex-direction:column; gap:8px; }
 .project-detail-panel__status,.project-provider { display:flex; align-items:center; gap:10px; background:var(--ui-cream-bg); margin:0; padding:10px 12px; font-size:13px; line-height:1.35; }
