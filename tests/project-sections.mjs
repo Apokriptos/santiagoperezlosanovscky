@@ -22,7 +22,11 @@ for (const project of Projects) {
    assert.ok((await stat(new URL('../'+item.src,import.meta.url))).size>0,'actual image');
    assert.match(item.src,/\.(png|webp|jpg|jpeg)$/i);
  }
- for(const id of project.caseStudies) assert.ok(CaseStudies.some(c=>c.id===id)&&html.includes('#games/case-studies/'+id));
+ assert.doesNotMatch(html, /class="(?:project-case-link|project-case-actions|practice-study)|href="#games\/case-studies\//);
+ for(const id of project.caseStudies) {
+   assert.ok(CaseStudies.some(c=>c.id===id));
+   assert.ok(renderPage(resolveRoute('#games/case-studies/'+id)).trim().length>0,'Direct Case Studies route remains available');
+ }
 }
 const group=projectSectionData['project-1'].groups;
 const n=group.length;
@@ -34,15 +38,13 @@ group.pop();
 const unknown=projectSections({id:'test-project',title:'& New'},'<p>Game</p>');
 assert.match(unknown,/Contribution details are not yet available/);
 assert.match(unknown,/Design notes are not yet available/);
-console.log('Project sections: 3 labeled views, bottom index, serializable contribution content, valid contextual images, case links, and empty state passed.');
+console.log('Project sections: 3 labeled views, bottom index, serializable contribution content, valid contextual images, standalone Case Studies, and empty state passed.');
 
-// Contribution focus mode is sized from the data, and only its case CTA is compact.
+// Contribution focus mode is sized from the data.
 for (const project of Projects) {
  const result=renderPage(resolveRoute('#games/projects/'+project.id));
  const count=(projectSectionData[project.id].groups || []).length;
  assert.equal(result.includes('class="contrib-cards" style="--compact-rows:'+Math.max(1,count-1)+'"'),count>0);
  assert.match(result,/<h2 class="ui-section-title"><span class="ui-plate">My Contribution<\/span><\/h2>/);
- assert.equal((result.match(/practice-study--compact/g)||[]).length,project.caseStudies.length);
- assert.equal((result.match(/practice-study__status/g)||[]).length,project.caseStudies.length);
 }
-console.log('Contribution focus layout and scoped compact case CTA passed.');
+console.log('Contribution focus layout passed.');

@@ -69,10 +69,9 @@
  max-height:180px;border:1px solid #b4a087;border-radius:10px;
 }
 .night-press .project-section-view--contribution .project-section-figure figcaption{color:var(--muted)}
-.night-press .project-section-view--contribution :is(.practice-study,.project-section-empty){
+.night-press .project-section-view--contribution .project-section-empty{
  background:var(--ink);color:var(--paper);border:1px solid #998776;border-radius:13px;
 }
-.night-press .project-section-view--contribution .practice-study a{border-radius:8px}
 .night-press .project-sections:has(.project-section-view--contribution:not([hidden])) .project-section-index{
  background:#17171c;border:1px solid #a8937e;border-radius:16px;box-shadow:0 3px #07070a;
 }
@@ -217,27 +216,4 @@ body:has(.project-section-view--contribution:not([hidden])){background-color:#10
 }
 .night-press .project-sections:has(.project-section-view--contribution:not([hidden])) .project-section-index [aria-selected=true] .project-section-stop{
  background:#fae6d6;color:#4e1520;border-color:#fee1ca;
-}
-
-/* Compact related-work action on the Contribution tab only. The visible status
-   remains legible beside the small arrow, with the full title as its name. */
-.night-press .project-section-view--contribution .practice-study--compact{
- width:clamp(17rem,33.333%,100%);max-width:100%;box-sizing:border-box;
- align-items:center;flex-wrap:nowrap;gap:12px;position:relative;
-}
-.night-press .project-section-view--contribution .practice-study--compact>div{min-width:0}
-.night-press .project-section-view--contribution .practice-study--compact p{overflow-wrap:anywhere}
-.night-press .project-section-view--contribution .practice-study--compact .practice-study__status{
- display:block;margin-top:3px;color:#dbccbc;font:500 11px/1.25 var(--ui-font-body,Arial,sans-serif);
-}
-.night-press .project-section-view--contribution .practice-study--compact a{
- box-sizing:border-box;flex:0 0 34px;width:34px;min-height:44px;padding:0;
- justify-content:center;color:#231815;font:400 23px/1 Arial,sans-serif;background:#fff0d9;
-}
-.night-press .project-section-view--contribution .practice-study--compact a:hover{color:#fff;background:#aa1928}
-.night-press .project-section-view--contribution .practice-study--compact a::after{
- content:"";position:absolute;inset:0;border-radius:13px;
-}
-.night-press .project-section-view--contribution .practice-study--compact a:focus-visible::after{
- outline:2px solid #ff7180;outline-offset:2px;
 }
