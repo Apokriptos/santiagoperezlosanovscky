@@ -7,7 +7,9 @@ import { resolveRoute } from './router.js';
 import { gamesShell } from './shell.js';
 import { escape as e, bindComponents } from './components.js';
 import { renderPage } from './pages.js?v=project-no-case-1';
+import { bindButtonSounds, buttonSoundControl } from './button-sounds.js?v=button-sounds-1';
 const app=document.querySelector('#app');
+bindButtonSounds(app);
 let initial=true,disposeProjectSections=()=>{};
 function render() {
   disposeProjectSections();
@@ -21,7 +23,7 @@ function render() {
   else {
     const data={projects:Projects,roles:Roles,'case-studies':CaseStudies}[r.section];
     const context=data ? {kind:r.section,title:r.section.replaceAll('-',' ').toUpperCase(),items:[{title:'Overview',href:`#games/${r.section}`,active:!r.id},...data.map(i=>({title:r.section==='roles'&&r.id?(i.detailTitle||i.title):i.title,href:`#games/${r.section}/${i.id}`,active:r.id===i.id}))]} : null;
-    const left=`<a class="identity" href="#">${e(config.name)}</a><p class="rail-label">GAMES</p><nav class="primary-nav" aria-label="Games">${navigation.map(n=>`<a href="${n.href}" ${n.id===r.section ? 'aria-current="page"' : ''}>${n.title}</a>`).join('')}</nav><a class="studio-link" href="${e(config.studioUrl)}" target="_blank" rel="noopener noreferrer">AOBSCURA GAMES ↗</a>`;
+    const left=`<a class="identity" href="#">${e(config.name)}</a><p class="rail-label">GAMES</p><nav class="primary-nav" aria-label="Games">${navigation.map(n=>`<a href="${n.href}" ${n.id===r.section ? 'aria-current="page"' : ''}>${n.title}</a>`).join('')}</nav>${buttonSoundControl()}<a class="studio-link" href="${e(config.studioUrl)}" target="_blank" rel="noopener noreferrer">AOBSCURA GAMES ↗</a>`;
     app.innerHTML=gamesShell({left,main:renderPage(r)},context);
     document.querySelector('#menu-toggle').addEventListener('click',event=>{
       const open=event.currentTarget.getAttribute('aria-expanded')!=='true';
