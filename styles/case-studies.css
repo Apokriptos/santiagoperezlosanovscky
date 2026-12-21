@@ -43,7 +43,7 @@
 .case-studies-page .step-nav [aria-current='step'] .step-label { background: var(--games-ink); color: var(--games-paper); font-weight: 700; }
 .case-studies-page .step-nav a:focus-visible { outline-color: var(--games-red); outline-offset: -2px; }
 
-@media (min-width:1001px) and (min-height:760px) {
+@media (min-width:1001px) and (min-height:560px) {
   /* A complete Case Studies screen is allocated within MainContent's viewport.
      Content fits by grid budgeting, not by clipping or hiding vertical overflow. */
   .case-studies-page { height: 100%; padding: 24px; }
@@ -72,7 +72,7 @@
   .case-studies-page .evidence figcaption { padding: 6px 0 0; font-size: 11px; }
   .case-studies-page .step-actions { margin: 0; }
 }
-@media (max-width:1000px), (max-height:759px) {
+@media (max-width:1000px), (max-height:559px) {
   /* Ordinary flow is deliberate on mobile and at accessibility-constrained heights. */
   .case-studies-page .case-index-layout, .case-studies-page .case-cover-layout, .case-studies-page .case-step-layout { display: grid; gap: 22px; }
   .case-studies-page .page-header { margin-bottom: 0; }
@@ -83,7 +83,7 @@
   .case-studies-page .step-prose { margin: 0; }
   .case-studies-page .step-nav { position: sticky; bottom: 0; }
 }
-@media (min-width:1001px) and (max-width:1200px) and (min-height:760px) {
+@media (min-width:1001px) and (max-width:1200px) and (min-height:560px) {
   .case-studies-page .case-index-intro { grid-template-columns: minmax(0,1fr) 200px; gap: 16px; padding: 12px 16px; }
   .case-studies-page .case-index-intro .media { width: 200px; }
   .case-studies-page .case-index-intro h2 { font-size: 25px; margin-bottom: 8px; }
