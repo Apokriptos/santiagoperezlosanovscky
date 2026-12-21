@@ -1,0 +1,141 @@
+/* Keep the intended paper/ink canvas behind every screen, including overscroll
+   and any content that needs its accessible scroll fallback. */
+html { background:#171513; }
+.games-shell .main-content:has(>.detail-page>.night-press) { background:#211815; }
+.games-shell .main-content { scrollbar-color:#8c7664 var(--games-cream); }
+.games-shell .main-content:has(.night-press) { scrollbar-color:#927568 #211815; }
+
+@media (min-width:1001px) {
+ .games-shell .main-content { overflow-y:auto; }
+ .games-shell .page { --fit-pad:clamp(12px,1.8dvh,25px); }
+ .games-shell .projects-page.detail-page .night-press .project-video .video-frame {
+   height:clamp(128px,calc(100dvh - 580px),274px);
+ }
+ /* Retain the project tabs and toolbar in the same composition at laptop heights. */
+ .night-press { padding:var(--fit-pad,16px); }
+ .games-shell .projects-page.detail-page .night-press:has(.project-sections) { display:flex; flex-direction:column; }
+ .night-press .project-sections { flex:1 0 auto; display:flex; flex-direction:column; }
+ .night-press .project-section-index { margin-top:auto; }
+}
+
+@media (min-width:1001px) and (max-height:830px) {
+ .games-shell .page { --fit-gap:9px; --fit-pad:12px; }
+ .overview-page .overview-editorial.redline-sheet { padding:12px; }
+ .redline-hero { padding-block:7px; }
+ .redline-hero-badges { gap:7px; }
+ .redline-hero-badges .redline-seal { width:67px; }
+ .redline-unreal-mark { width:38px; height:38px; }
+ .redline-disciplines > a { min-height:32px; }
+ .redline-projects > a { min-height:40px; }
+ .redline-projects img { height:36px; }
+ .redline-jobs { padding-block:6px; }
+
+ .projects-page.index-page .project-selector .project-card__media { height:clamp(160px,35dvh,310px); }
+ .night-press .projects-header { margin-bottom:8px; }
+ .night-press .project-sections { gap:8px; }
+ .night-press .practice-context img { max-height:25dvh; }
+ .night-press .project-section-view--contribution .contrib-cards:has(.contrib-card:nth-child(4)) { min-height:0; }
+ .night-press .project-section-view--contribution .contrib-cards:has(>.contrib-card:nth-child(2):last-child) { min-height:0; }
+ .night-press .project-section-view--contribution .contrib-card { padding:6px 9px; }
+ .night-press .project-section-view--contribution .contrib-card ul { gap:2px 8px; padding-top:4px; }
+ .night-press .project-section-view--contribution .contrib-card p { margin-block:3px 5px; }
+ .night-press .project-section-view--contribution .project-section-copy { padding-block:7px; }
+
+ .case-studies-page .case-index-layout { grid-template-rows:auto auto minmax(0,1fr); gap:10px; }
+ .case-studies-page .case-index-intro { padding:10px 14px; }
+ .case-studies-page .case-cover-layout .case-hero { min-height:80px; max-height:21dvh; }
+ .case-step-page .case-study-step-shell__content { gap:10px; }
+ .case-step-page .case-study-step-shell > .ui-surface__edge > .ui-surface__body { gap:9px; }
+ .case-step-page .case-study-step-shell__footer .step-nav { min-height:62px; }
+ .case-step-page .case-study-step-shell__footer .step-nav a { padding-top:19px; }
+}
+@media (min-width:1001px) and (max-height:710px) {
+ .overview-page .redline-hero h1 { font-size:clamp(27px,4.7dvh,37px); }
+ .overview-page .overview-grid { grid-template-columns:minmax(0,1fr) minmax(155px,.27fr); gap:12px; }
+ .night-press .project-gallery .project-media-panel__gallery { grid-template-rows:minmax(85px,1fr) auto auto; }
+ .night-press .project-description .project-detail-panel__body { padding:8px 10px; }
+ .night-press .build-panel .project-detail-panel__footer { padding-block:6px; }
+ .games-shell .projects-page.detail-page .night-press .ui-page-title { font-size:clamp(31px,5.5dvh,42px); }
+ .games-shell .projects-page.detail-page .night-press .project-grid { gap:8px; }
+ .case-studies-page .case-index-intro .media { max-width:120px; }
+ .case-studies-page .case-index-card .media { max-width:155px; }
+}
+
+@media (min-width:1001px) and (max-height:710px) {
+ .games-shell .projects-page.detail-page .night-press .project-video .video-frame { height:clamp(106px,calc(100dvh - 515px),175px); }
+ .night-press .project-section-view--contribution .contrib-cards { gap:6px; margin-top:7px; }
+ .night-press .project-section-view--contribution .contrib-card__detail { padding:7px 9px; }
+ .night-press .practice-body { gap:8px; margin-top:8px; }
+ .night-press .practice-body.has-context { grid-template-columns:minmax(0,2.25fr) minmax(0,1fr); }
+ .night-press .practice-decisions { gap:7px; }
+ .night-press .practice-decision header { padding:5px 8px; }
+ .night-press .practice-decision dl { padding:6px 8px; gap:8px; }
+ .night-press .practice-decision dl>div+div { padding-left:8px; }
+ .games-shell .roles-page.detail-page:has(>.role-storyboard) { padding:12px; }
+ .role-storyboard { gap:8px; }
+ .role-storyboard__header { padding-block:5px 7px; }
+ .role-storyboard__index { padding:7px; }
+ .role-storyboard :is(.role-storyboard__frame,.role-storyboard__record) { padding-block:7px; }
+ .case-step-page .case-step-layout { gap:6px; }
+ .case-step-page .case-study-step-shell { --ui-surface-padding:9px; }
+ .case-step-page .case-study-step-shell__footer .step-nav { min-height:49px; }
+}
+@media (min-width:1001px) and (max-width:1199px) and (max-height:710px) {
+ .overview-page .redline-hero h1 { font-size:27px; }
+ .overview-page .overview-editorial.redline-sheet { padding:9px; }
+ .redline-disciplines > a { min-height:30px; }
+ .redline-projects > a { min-height:36px; }
+ .redline-projects img { height:31px; }
+ .projects-page.index-page .project-selector .project-card__media { height:clamp(144px,28dvh,210px); }
+ .games-shell .projects-page.detail-page .night-press .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .night-press .project-video { grid-column:auto; }
+ .night-press .project-section-view--contribution .contrib-cards:not(:has([aria-expanded=true])) { grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:none; }
+ .night-press .practice-body.has-context { grid-template-columns:minmax(0,1fr); }
+ .night-press .practice-context img { max-height:104px; min-height:0; }
+ .roles-page .role-card__content { padding:6px; }
+ .roles-page .roles-overview-section { margin-top:8px; }
+ .roles-page .role-card h3.ui-header-plate { min-height:0; }
+ .role-storyboard__frames { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:8px; }
+ .role-storyboard__frames .role-storyboard__frame:nth-child(2) { border-top:0; }
+ .role-storyboard__mast .ui-page-title { overflow-wrap:anywhere; }
+ .case-step-page .case-study-step-shell__content { grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); }
+ .case-step-page .case-study-step-shell__footer .step-nav a { flex-basis:0; }
+}
+
+@media (min-width:1001px) and (max-height:710px) {
+ .night-press .projects-header .breadcrumb { margin:0 0 4px; padding-bottom:4px; }
+ .night-press .projects-header .ui-page-title .ui-plate { padding-block:0 3px; }
+ .night-press .project-section-intro { padding:8px 12px; gap:8px; }
+ .night-press .project-section-intro h2 { font-size:clamp(25px,4.6dvh,34px); }
+ .night-press .project-section-index { padding:2px; }
+ .roles-page.index-page .roles-header { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; align-items:center; }
+ .roles-page.index-page .roles-header .breadcrumb { grid-column:1/-1; margin-bottom:2px; }
+ .roles-page.index-page .roles-header > p { grid-column:1/-1; grid-row:3; margin:3px 0 0; }
+ .roles-page.index-page .roles-header > .ui-btn { grid-column:2; grid-row:2; justify-self:end; }
+ .roles-page.index-page .roles-overview-section { margin-top:8px; }
+ .roles-page.index-page .roles-overview__grid { grid-template-rows:repeat(2,minmax(max-content,1fr)); }
+ .roles-page.index-page .role-card > .ui-surface__edge > .ui-surface__body { min-height:0; }
+ .roles-page.index-page .role-card__icon { min-height:0; }
+ .roles-page.index-page .role-card .role-card__description { font-size:13px; line-height:1.3; }
+ .role-storyboard__records { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:9px; }
+ .role-storyboard__records .role-storyboard__record:nth-child(2) { border-top:0; }
+}
+@media (min-width:1001px) and (max-width:1199px) and (max-height:710px) {
+ .projects-page.index-page .project-selector .project-card__media { height:clamp(138px,25dvh,198px); }
+ .night-press .practice-body.has-context { grid-template-columns:minmax(0,2.3fr) minmax(0,1fr); }
+ .night-press .practice-decision dl { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .night-press .practice-decision dl>div:last-child { grid-column:1/-1; border:0; padding:0; }
+ .night-press .project-section-view--contribution .contrib-card p { font-size:13px; line-height:1.3; }
+ .roles-page.index-page .role-card__content { padding:0; }
+ .roles-page.index-page .role-card .role-card__description { font-size:12px; }
+ .roles-page.index-page .role-card > .ui-surface__edge > .ui-surface__body { grid-template-columns:13% minmax(0,1fr); gap:5px; }
+ .roles-page.index-page .role-card h3.ui-header-plate { font-size:17px; line-height:1.1; }
+}
+
+@media (min-width:1001px) and (max-width:1433px) {
+ .games-shell .left-rail .identity { font-size:clamp(17px,1.65vw,24px); }
+}
+@media (min-width:1001px) and (max-height:710px) {
+ .case-step-page .case-study-step-panel { --ui-surface-padding:10px; }
+ .case-step-page .case-study-step-panel__body { line-height:1.48; }
+}

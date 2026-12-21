@@ -49,7 +49,7 @@
 .roles-page .role-card .role-card__cta .ui-btn__arrow { min-width:38px; }
 .roles-page .role-card .role-card__cta:focus-visible { background:var(--ui-red); color:var(--ui-surface); }
 /* Desktop/laptop fitting uses component geometry, never page scaling or clipping. */
-@media(min-width:1001px) and (min-height:700px) {
+@media(min-width:1001px) and (min-height:560px) {
  .games-shell .main-content { overflow:visible; }
  .games-shell .page { --fit-gap:clamp(10px,1.5dvh,20px); --fit-pad:clamp(14px,2dvh,24px); padding:var(--fit-pad); height:100dvh; min-height:0; }
  .games-shell .page :is(.projects-header,.roles-header,.page-header) { margin:0 0 var(--fit-gap); padding-bottom:10px; }
