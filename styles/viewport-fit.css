@@ -139,3 +139,12 @@ html { background:#171513; }
  .case-step-page .case-study-step-panel { --ui-surface-padding:10px; }
  .case-step-page .case-study-step-panel__body { line-height:1.48; }
 }
+
+@media (min-width:1001px) {
+ /* A min-height of 100% on the child counts the frame's padding twice. */
+ .case-step-page .case-step-layout { min-height:0; }
+}
+@media (min-width:1001px) and (min-height:711px) and (max-height:830px) {
+ .role-storyboard__records { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:9px; }
+ .role-storyboard__records .role-storyboard__record:nth-child(2) { border-top:0; }
+}
